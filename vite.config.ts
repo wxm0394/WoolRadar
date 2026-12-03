@@ -4,8 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command, mode}) => {
   return {
+    // GitHub Pages project site: https://wxm0394.github.io/WoolRadar/
+    // Build and preview use the subpath; local dev stays at the root.
+    base: command === 'build' || mode === 'production' ? '/WoolRadar/' : '/',
     plugins: [
       react(),
       tailwindcss(),

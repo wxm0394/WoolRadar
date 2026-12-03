@@ -11,13 +11,23 @@ import {
 import {
   WoolItem,
   getDeadlineState,
+  getItemExpiresAt,
   formatDeadlineLabel,
   buildTelegramDigestText,
-  REFERENCE_NOW_ISO,
+  countRecentWoolItems,
 } from '../data/woolData';
+import {
+  formatShanghaiClock,
+  formatShanghaiDate,
+  formatShanghaiDateTime,
+  formatShanghaiMonthDayWeek,
+} from '../data/shanghaiTime';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface TelegramDigestViewProps {
   items: WoolItem[];
+  /** 当前时间（ISO），用于实时计算剩余天数与“即将到期” */
+  nowIso: string;
   onNavigateToFiltered: (options: {
     deadlineFilter?: '全部' | '即将到期';
     verificationStatus?: '全部' | '官方已核验';
@@ -25,11 +35,22 @@ interface TelegramDigestViewProps {
   onNavigateToBookmarks: () => void;
 }
 
+const VERIFICATION_ORDER: Record<WoolItem['verificationStatus'], number> = {
+  官方已核验: 0,
+  社区线索: 1,
+  未核验: 2,
+};
+
 export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
   items,
+  nowIso,
   onNavigateToFiltered,
   onNavigateToBookmarks,
 }) => {
+  const displayDate = formatShanghaiDate(nowIso);
+  const displayDateTime = formatShanghaiDateTime(nowIso);
+  const displayWeekday = formatShanghaiMonthDayWeek(nowIso);
+
   const [onlyVerified, setOnlyVerified] = useState<boolean>(false);
   const [includeExpiringSection, setIncludeExpiringSection] = useState<boolean>(true);
   const [templateStyle, setTemplateStyle] = useState<'detailed' | 'compact'>('detailed');
@@ -39,20 +60,39 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
   >([]);
 
   const validItems = useMemo(() => {
-    return items.filter((item) => {
-      const st = getDeadlineState(item.deadline, REFERENCE_NOW_ISO);
-      if (st === 'expired') return false;
-      if (onlyVerified && item.verificationStatus !== '官方已核验') return false;
-      return true;
-    });
-  }, [items, onlyVerified]);
+    return items
+      .filter((item) => {
+        const st = getDeadlineState(getItemExpiresAt(item), nowIso);
+        if (st === 'expired') return false;
+        if (onlyVerified && item.verificationStatus !== '官方已核验') return false;
+        return true;
+      })
+      .sort((a, b) => {
+        // 改按核验状态与截止时间排序，不再使用预估价值
+        const verifyDiff =
+          VERIFICATION_ORDER[a.verificationStatus] - VERIFICATION_ORDER[b.verificationStatus];
+        if (verifyDiff !== 0) return verifyDiff;
+        const aExpires = getItemExpiresAt(a);
+        const bExpires = getItemExpiresAt(b);
+        return (
+          (aExpires ? new Date(aExpires).getTime() : Number.MAX_SAFE_INTEGER) -
+          (bExpires ? new Date(bExpires).getTime() : Number.MAX_SAFE_INTEGER)
+        );
+      });
+  }, [items, onlyVerified, nowIso]);
 
   const expiringItems = useMemo(
     () =>
-      validItems.filter(
-        (item) => getDeadlineState(item.deadline, REFERENCE_NOW_ISO) === 'expiring_soon'
-      ),
-    [validItems]
+      validItems
+        .filter(
+          (item) => getDeadlineState(getItemExpiresAt(item), nowIso) === 'expiring_soon'
+        )
+        .sort(
+          (a, b) =>
+            new Date(getItemExpiresAt(a)!).getTime() -
+            new Date(getItemExpiresAt(b)!).getTime()
+        ),
+    [validItems, nowIso]
   );
 
   const featuredVerified = useMemo(
@@ -63,32 +103,54 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
     [validItems]
   );
 
-  const plainDigestText = useMemo(
-    () =>
-      buildTelegramDigestText(items, {
-        onlyVerified,
-        includeExpiringSection,
-        templateStyle,
-      }),
-    [items, onlyVerified, includeExpiringSection, templateStyle]
+  const recentAddedCount = useMemo(
+    () => countRecentWoolItems(items, nowIso, 24),
+    [items, nowIso]
   );
 
-  const handleCopyDigest = () => {
-    navigator.clipboard?.writeText(plainDigestText).catch(() => {});
+  const plainDigestText = useMemo(
+    () => {
+      // 传给文本生成器的列表也按核验状态与截止时间排序
+      const sorted = [...items].sort((a, b) => {
+        const verifyDiff =
+          VERIFICATION_ORDER[a.verificationStatus] - VERIFICATION_ORDER[b.verificationStatus];
+        if (verifyDiff !== 0) return verifyDiff;
+        const aExpires = getItemExpiresAt(a);
+        const bExpires = getItemExpiresAt(b);
+        return (
+          (aExpires ? new Date(aExpires).getTime() : Number.MAX_SAFE_INTEGER) -
+          (bExpires ? new Date(bExpires).getTime() : Number.MAX_SAFE_INTEGER)
+        );
+      });
+      return buildTelegramDigestText(
+        sorted,
+        {
+          onlyVerified,
+          includeExpiringSection,
+          templateStyle,
+        },
+        nowIso
+      );
+    },
+    [items, onlyVerified, includeExpiringSection, templateStyle, nowIso]
+  );
+
+  const handleCopyDigest = async () => {
+    const result = await copyToClipboard(plainDigestText);
+    if (!result.success) {
+      console.warn('剪贴板复制失败：', result.error);
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSimulatePush = () => {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const ss = String(now.getSeconds()).padStart(2, '0');
+    const time = formatShanghaiClock(nowIso, true);
     setSimulatedMessages((prev) => [
       ...prev,
       {
-        id: `sim-${Date.now()}`,
-        time: `${hh}:${mm}:${ss}`,
+        id: `sim-${nowIso}-${prev.length}`,
+        time,
         note: `已按「${templateStyle === 'detailed' ? '详细版' : '精简版'} · ${
           onlyVerified ? '仅官方已核验' : '全量有效线索'
         }」生成快照并投递至本地预览流（共包含 ${validItems.length} 条有效羊毛）。`,
@@ -235,13 +297,16 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                 </span>
               </div>
               <div className="text-xs text-slate-500 dark:text-[#6C7883] tabular-nums">
-                本地单用户情报频道 · 实时编译自 25 条本地数据源
+                本地单用户情报频道 · 实时编译自 {items.length} 条本地数据源
               </div>
             </div>
           </div>
 
-          <div className="text-xs font-mono text-slate-500 dark:text-[#6C7883] tabular-nums">
-            2026-11-17
+          <div
+            className="text-xs font-mono text-slate-500 dark:text-[#6C7883] tabular-nums"
+            title="生成时间（Asia/Shanghai）"
+          >
+            {displayDateTime}
           </div>
         </div>
 
@@ -250,7 +315,7 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
           {/* Date Separator in Telegram */}
           <div className="flex justify-center">
             <span className="px-3 py-0.5 text-xs font-medium rounded-full bg-slate-900/15 dark:bg-black/35 text-slate-700 dark:text-slate-200 tabular-nums">
-              11月17日 星期二
+              {displayWeekday}
             </span>
           </div>
 
@@ -263,10 +328,10 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                   WoolRadar 羊毛雷达 · 每日早报
                 </div>
                 <div className="text-base font-bold leading-snug">
-                  📡 【WoolRadar 羊毛情报汇总】2026-11-17
+                  📡 【WoolRadar 羊毛情报汇总】{displayDate}
                 </div>
                 <div className="mt-1.5 text-xs text-slate-600 dark:text-[#8E9BA8] font-mono tabular-nums">
-                  有效情报：{validItems.length} 条 · 72h 内即将截止：{expiringItems.length} 条 · 官方已核验：{featuredVerified.length} 条
+                  有效情报：{validItems.length} 条 · 72h 内即将截止：{expiringItems.length} 条 · 官方已核验：{featuredVerified.length} 条 · 最近 24 小时新增：{recentAddedCount} 条
                 </div>
               </div>
 
@@ -278,7 +343,7 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                   </div>
                   <div className="space-y-2.5">
                     {expiringItems.map((item, idx) => {
-                      const dl = formatDeadlineLabel(item.deadline, REFERENCE_NOW_ISO);
+                      const dl = formatDeadlineLabel(getItemExpiresAt(item), nowIso);
                       return (
                         <div
                           key={item.id}
@@ -304,9 +369,6 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                             <span className="text-teal-700 dark:text-[#5AC8FA] font-semibold">
                               {item.reward}
                             </span>{' '}
-                            <span className="font-mono text-xs opacity-80">
-                              (约 {item.estimatedValue})
-                            </span>
                           </div>
                           {templateStyle === 'detailed' && (
                             <div className="text-xs text-slate-500 dark:text-[#9AA7B4]">
@@ -330,7 +392,7 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                 </div>
                 <div className="space-y-2.5">
                   {featuredVerified.map((item, idx) => {
-                    const dl = formatDeadlineLabel(item.deadline, REFERENCE_NOW_ISO);
+                    const dl = formatDeadlineLabel(getItemExpiresAt(item), nowIso);
                     return (
                       <div
                         key={item.id}
@@ -341,10 +403,7 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
                         </div>
                         <div className="text-slate-700 dark:text-[#D1D9E0]">
                           🎁 <strong>可得：</strong>
-                          {item.reward}{' '}
-                          <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
-                            [{item.estimatedValue}]
-                          </span>
+                          {item.reward}
                         </div>
                         {templateStyle === 'detailed' && (
                           <div className="text-xs text-slate-500 dark:text-[#9AA7B4]">
@@ -379,8 +438,8 @@ export const TelegramDigestView: React.FC<TelegramDigestViewProps> = ({
               {/* Telegram Footer Timestamp & Views */}
               <div className="pt-2 border-t border-slate-100 dark:border-[#243447] flex items-center justify-between text-[11px] text-slate-400 dark:text-[#6C7883] font-mono tabular-nums">
                 <span>💡 领完试用订阅后请检查自动续费设置，防反撸</span>
-                <span className="inline-flex items-center gap-1">
-                  <span>08:30</span>
+                <span className="inline-flex items-center gap-1" title="生成时间（Asia/Shanghai）">
+                  <span>{formatShanghaiClock(nowIso, true)}</span>
                   <CheckCheck className="w-3.5 h-3.5 text-[#2AABEE]" />
                 </span>
               </div>

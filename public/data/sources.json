@@ -1,0 +1,24 @@
+{
+  "source": "free-llm-intel 公开订阅",
+  "sourceUrl": "https://free-llm-intel.aishort.top/",
+  "fetchedAt": "2026-11-19T09:20:14.851Z",
+  "count": 2,
+  "sources": [
+    {
+      "id": "src-fli-changes",
+      "name": "免费额度/活动变化",
+      "type": "额度/活动变化",
+      "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
+      "entryCount": 66,
+      "fetchedAt": "2026-11-19T09:20:14.851Z"
+    },
+    {
+      "id": "src-fli-news",
+      "name": "厂商新闻",
+      "type": "厂商新闻",
+      "url": "https://free-llm-intel.aishort.top/feeds/llm-news-all.xml",
+      "entryCount": 100,
+      "fetchedAt": "2026-11-19T09:20:14.851Z"
+    }
+  ]
+}
