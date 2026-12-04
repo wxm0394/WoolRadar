@@ -8,6 +8,7 @@ import {
 } from './shanghaiTime';
 import { materializeSeedData } from './woolSeed';
 import type { EvidenceRecord } from './evidence';
+import type { EndpointProbeResult } from './liveProbe';
 
 export type WoolCategory =
   | 'AI 与大模型'
@@ -94,6 +95,8 @@ export interface WoolItem {
   dupCount?: number;
   /** 跨源合并涉及的来源名称列表 */
   duplicateSources?: string[];
+  /** VPS 实时探测到的厂商 API 端点存活状态与响应延迟 */
+  liveProbe?: EndpointProbeResult | null;
 }
 
 export interface SourceChannel {

@@ -1,0 +1,178 @@
+/**
+ * LLM 与免费福利端点实时存活与延迟探测器（借鉴 wxm0394/free-tier-probe 与 Switchyard）
+ *
+ * 在 VPS 服务端（如法国 France-2 节点）定时对主流免费 API 端点发起轻量探测，
+ * 判断端点当前是否存活（online）、限流（rate_limited，HTTP 429）或不可达（offline），
+ * 并测量真实 HTTP 响应延迟（latencyMs）。
+ */
+
+export type ProbeStatus = 'online' | 'rate_limited' | 'offline';
+
+export interface ProbeTarget {
+  id: string;
+  vendorName: string;
+  /** 用于匹配 WoolItem.title 或 WoolItem.sourceName 的别名集合（小写） */
+  matchKeywords: string[];
+  url: string;
+  method?: 'GET' | 'HEAD';
+}
+
+export interface EndpointProbeResult {
+  id: string;
+  vendorName: string;
+  url: string;
+  status: ProbeStatus;
+  httpStatus: number | null;
+  latencyMs: number | null;
+  checkedAt: string;
+  note?: string;
+}
+
+export const PROBE_TARGETS: ProbeTarget[] = [
+  {
+    id: 'probe-openrouter',
+    vendorName: 'OpenRouter',
+    matchKeywords: ['openrouter'],
+    url: 'https://openrouter.ai/api/v1/models',
+  },
+  {
+    id: 'probe-mistral',
+    vendorName: 'Mistral AI',
+    matchKeywords: ['mistral', 'codestral'],
+    url: 'https://api.mistral.ai/v1/models',
+  },
+  {
+    id: 'probe-groq',
+    vendorName: 'Groq',
+    matchKeywords: ['groq'],
+    url: 'https://api.groq.com/openai/v1/models',
+  },
+  {
+    id: 'probe-gemini',
+    vendorName: 'Google Gemini',
+    matchKeywords: ['gemini', 'google ai', 'ai studio'],
+    url: 'https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta',
+  },
+  {
+    id: 'probe-siliconflow',
+    vendorName: 'SiliconFlow 硅基流动',
+    matchKeywords: ['siliconflow', '硅基流动'],
+    url: 'https://api.siliconflow.cn/v1/models',
+  },
+  {
+    id: 'probe-cerebras',
+    vendorName: 'Cerebras',
+    matchKeywords: ['cerebras'],
+    url: 'https://api.cerebras.ai/v1/models',
+  },
+  {
+    id: 'probe-nvidia',
+    vendorName: 'NVIDIA NIM',
+    matchKeywords: ['nvidia', 'nim'],
+    url: 'https://integrate.api.nvidia.com/v1/models',
+  },
+  {
+    id: 'probe-epic',
+    vendorName: 'Epic Games',
+    matchKeywords: ['epic games', 'epic 商城', 'epic喜加一'],
+    url: 'https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN',
+  },
+];
+
+const DEFAULT_UA =
+  'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)';
+
+/**
+ * 根据 HTTP 状态码分类端点存活状态：
+ * - 200..299 或 401/403（鉴权网关正常响应，说明 API 端点在线且未 5xx 宕机）：online
+ * - 429：rate_limited
+ * - 其余（5xx 或网络异常）：offline
+ */
+export function classifyHttpProbeStatus(httpStatus: number | null): ProbeStatus {
+  if (httpStatus === null) return 'offline';
+  if (httpStatus === 429) return 'rate_limited';
+  if ((httpStatus >= 200 && httpStatus < 400) || httpStatus === 401 || httpStatus === 403) {
+    return 'online';
+  }
+  return 'offline';
+}
+
+/** 探测单个目标端点，带超时保护。 */
+export async function probeSingleTarget(
+  target: ProbeTarget,
+  timeoutMs = 6000,
+  nowIso = new Date().toISOString()
+): Promise<EndpointProbeResult> {
+  const start = Date.now();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(target.url, {
+      method: target.method ?? 'GET',
+      headers: {
+        'User-Agent': DEFAULT_UA,
+        Accept: 'application/json, text/plain, */*',
+      },
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    const latencyMs = Math.max(1, Date.now() - start);
+    const status = classifyHttpProbeStatus(res.status);
+    return {
+      id: target.id,
+      vendorName: target.vendorName,
+      url: target.url,
+      status,
+      httpStatus: res.status,
+      latencyMs,
+      checkedAt: nowIso,
+      note:
+        status === 'online'
+          ? `HTTP ${res.status} (${latencyMs}ms)`
+          : status === 'rate_limited'
+          ? `HTTP 429 限流 (${latencyMs}ms)`
+          : `HTTP ${res.status}`,
+    };
+  } catch (err) {
+    return {
+      id: target.id,
+      vendorName: target.vendorName,
+      url: target.url,
+      status: 'offline',
+      httpStatus: null,
+      latencyMs: null,
+      checkedAt: nowIso,
+      note: err instanceof Error ? err.message : String(err),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** 并发探测所有配置的目标端点。 */
+export async function probeAllTargets(
+  targets: ProbeTarget[] = PROBE_TARGETS,
+  timeoutMs = 6000
+): Promise<EndpointProbeResult[]> {
+  const nowIso = new Date().toISOString();
+  return Promise.all(targets.map((t) => probeSingleTarget(t, timeoutMs, nowIso)));
+}
+
+/** 根据条目标题或来源名称匹配对应的端点探测结果。 */
+export function matchProbeForWoolItem(
+  item: { title: string; sourceName: string },
+  results: EndpointProbeResult[],
+  targets: ProbeTarget[] = PROBE_TARGETS
+): EndpointProbeResult | null {
+  if (!results || results.length === 0) return null;
+  const hay = `${item.sourceName} ${item.title}`.toLowerCase();
+  const byId = new Map(results.map((r) => [r.id, r]));
+
+  for (const target of targets) {
+    if (target.matchKeywords.some((kw) => hay.includes(kw.toLowerCase()))) {
+      return byId.get(target.id) ?? null;
+    }
+  }
+  return null;
+}

@@ -222,6 +222,37 @@ export const WoolCard: React.FC<WoolCardProps> = ({
               </span>
             )}
 
+            {/* VPS 实时厂商端点存活与延迟徽标 */}
+            {item.liveProbe && (
+              <span
+                title={`VPS 端点探测 (${item.liveProbe.vendorName}): ${item.liveProbe.note || item.liveProbe.status} · ${item.liveProbe.url}`}
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-mono font-semibold whitespace-nowrap shrink-0 ${
+                  item.liveProbe.status === 'online'
+                    ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                    : item.liveProbe.status === 'rate_limited'
+                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                    : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    item.liveProbe.status === 'online'
+                      ? 'bg-emerald-500'
+                      : item.liveProbe.status === 'rate_limited'
+                      ? 'bg-amber-500'
+                      : 'bg-rose-500'
+                  }`}
+                />
+                <span>
+                  {item.liveProbe.status === 'online'
+                    ? `端点存活${item.liveProbe.latencyMs ? ` ${item.liveProbe.latencyMs}ms` : ''}`
+                    : item.liveProbe.status === 'rate_limited'
+                    ? '429 限流中'
+                    : '端点离线'}
+                </span>
+              </span>
+            )}
+
             {/* 新增 / 已更新标记（查看或超时后淡化） */}
             {isNew && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold whitespace-nowrap">
