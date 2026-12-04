@@ -110,6 +110,12 @@ function normalizeItem(it: unknown, index: number): WoolItem {
     deadlineHint: (seed.deadlineHint as string | undefined) || undefined,
     intelSource: (seed.intelSource as string | undefined) || undefined,
     linkText: (seed.linkText as string | undefined) || undefined,
+    promoCode: (seed.promoCode as string | undefined) || undefined,
+    obtainMode: (seed.obtainMode as WoolItem['obtainMode']) || undefined,
+    dupCount: typeof seed.dupCount === 'number' ? seed.dupCount : undefined,
+    duplicateSources: Array.isArray(seed.duplicateSources)
+      ? (seed.duplicateSources as string[])
+      : undefined,
   };
 }
 

@@ -10,10 +10,19 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 
 import type { ItemDirection, ItemKind, WoolItem } from '../src/data/woolData';
+import {
+  classifySignals,
+  extractCodes,
+  extractPrice,
+  guessObtain,
+  obtainToClaimMethod,
+} from '../src/data/enrich';
 
 const CHANGES_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml';
 const NEWS_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-news-all.xml';
 const README_URL = 'https://raw.githubusercontent.com/rockbenben/free-llm-intel/main/README.md';
+export const QUOTAS_JSON_URL = 'https://free-llm-intel.aishort.top/feeds/quotas.json';
+export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 const WOOL_JSON_PATH = 'public/data/wool.json';
 const NEWS_JSON_PATH = 'public/data/news.json';
 const SOURCES_JSON_PATH = 'public/data/sources.json';
@@ -240,6 +249,129 @@ function normalizeName(name: string): string[] {
     .split(/\s+/)
     .filter((t) => t.length > 0);
   return tokens;
+}
+
+
+export interface QuotasJsonVendor {
+  id: string;
+  name: string;
+  homepage?: string;
+  free_quota?: string;
+  validity?: string;
+  tier_caveats?: string[];
+  preconditions?: string;
+  promotions?: string;
+  links?: Array<[string, string]>;
+  reviewed?: string;
+}
+
+/** 解析 free-llm-intel 结构化 quotas.json 厂商目录，补充或替代 README 正则解析。 */
+export function parseQuotasJson(jsonText: string): Map<string, ReadmeVendor> {
+  const map = new Map<string, ReadmeVendor>();
+  if (!jsonText || !jsonText.trim()) return map;
+  try {
+    const parsed = JSON.parse(jsonText) as { vendors?: QuotasJsonVendor[] };
+    const vendors = Array.isArray(parsed?.vendors) ? parsed.vendors : [];
+    for (const v of vendors) {
+      if (!v || typeof v.name !== 'string') continue;
+      const rawName = v.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      if (!rawName) continue;
+      const officialLinks: OfficialLink[] = [];
+      if (Array.isArray(v.links)) {
+        for (const pair of v.links) {
+          if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'string') {
+            officialLinks.push({ text: pair[0].trim(), url: pair[1].trim() });
+          }
+        }
+      }
+      if (officialLinks.length === 0 && typeof v.homepage === 'string' && v.homepage.trim()) {
+        officialLinks.push({ text: '官方主页', url: v.homepage.trim() });
+      }
+      const key = normalizeName(rawName).join(' ');
+      if (key) {
+        map.set(key, { name: rawName, officialLinks });
+      }
+    }
+  } catch {
+    // ignore malformed json
+  }
+  return map;
+}
+
+export interface OpenRouterModelEntry {
+  id: string;
+  name?: string;
+  description?: string;
+  created?: number;
+  context_length?: number;
+  pricing?: { prompt?: string; completion?: string };
+}
+
+/**
+ * 解析 OpenRouter /api/v1/models 响应，提取近期（默认 14 天内）上线且 prompt/completion 均为 0 的免费模型。
+ * 移植自 wxm0394/freebie-radar/src/server/collectors/openrouter.ts。
+ */
+export function parseOpenRouterFreeModels(
+  jsonText: string,
+  nowMs = Date.now(),
+  maxAgeDays = 14
+): WoolItem[] {
+  if (!jsonText || !jsonText.trim()) return [];
+  try {
+    const parsed = JSON.parse(jsonText) as { data?: OpenRouterModelEntry[] };
+    const models = Array.isArray(parsed?.data) ? parsed.data : [];
+    const cutoffSec = Math.floor(nowMs / 1000) - Math.min(Math.max(maxAgeDays, 1), 90) * 86_400;
+
+    return models
+      .filter((m) => {
+        if (!m || typeof m.id !== 'string' || !m.id) return false;
+        const isFreePrice =
+          m.id.endsWith(':free') ||
+          (Number(m.pricing?.prompt ?? '1') === 0 && Number(m.pricing?.completion ?? '1') === 0);
+        if (!isFreePrice) return false;
+        if (typeof m.created === 'number' && m.created < cutoffSec) return false;
+        return true;
+      })
+      .sort((a, b) => (b.created ?? 0) - (a.created ?? 0))
+      .map((m) => {
+        const publishedAt = m.created
+          ? new Date(m.created * 1000).toISOString()
+          : new Date(nowMs).toISOString();
+        const ctxLen = m.context_length ? `${Math.round(m.context_length / 1024)}K 上下文` : '免费 API 调用';
+        const title = `额度变化 · OpenRouter：新增免费模型 ${m.name || m.id}（${ctxLen}）`;
+        return {
+          id: `or-${stableId(m.id)}`,
+          title,
+          reward: `${m.name || m.id} 零费率调用（${ctxLen}）`,
+          estimatedValue: '$0/1M tokens',
+          estimatedValueRmb: 0,
+          condition: '注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制',
+          category: 'AI 与大模型',
+          claimMethod: '直接领取',
+          obtainMode: 'free',
+          verificationStatus: '未核验',
+          verificationNote: '来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。',
+          expiresAt: null,
+          deadline: null,
+          publishedAt,
+          createdAt: publishedAt,
+          updatedAt: publishedAt,
+          isNew: isWithinRecentHours(publishedAt, RECENT_HOURS_MS),
+          isUpdated: false,
+          sourceId: 'src-openrouter-free',
+          sourceName: 'OpenRouter',
+          sourceUrl: `https://openrouter.ai/${m.id}`,
+          steps: ['登录 OpenRouter 获取 API Key', `调用模型 ID: ${m.id}`],
+          riskNotes: '免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。',
+          tags: ['OpenRouter', '免费模型', ctxLen],
+          kind: 'deal',
+          direction: 'positive',
+          hasOfficialLink: true,
+        };
+      });
+  } catch {
+    return [];
+  }
 }
 
 /** 抓取上游 README 并解析出各厂商的“官方直达”链接映射（保留链接文字）。 */
@@ -513,16 +645,22 @@ export function convertToWoolItem(
   const reward = extractReward(rss.title);
   const direction = classifyDirection(rss);
   const isNew = isWithinRecentHours(publishedAt, RECENT_HOURS_MS);
+  const obtainMode = guessObtain(rss.title, rss.description);
+  const codes = extractCodes(rss.title, rss.description);
+  const priceInfo = extractPrice(rss.title, rss.description);
+  const signalClass = classifySignals(rss.title, rss.description, vendorName);
 
   return {
     id: `fli-${stableId(rss.guid || rss.link || rss.title)}`,
     title: rss.title,
     reward,
-    estimatedValue: null,
-    estimatedValueRmb: null,
+    estimatedValue: priceInfo.rewardDisplay,
+    estimatedValueRmb: priceInfo.rewardValueRmb,
     condition: null,
-    category: mapCategory(vendorName),
-    claimMethod: null,
+    category: signalClass.woolCategory || mapCategory(vendorName),
+    claimMethod: obtainToClaimMethod(obtainMode, `${rss.title} ${rss.description ?? ''}`, codes.length > 0),
+    obtainMode,
+    ...(codes.length > 0 ? { promoCode: codes[0] } : {}),
     verificationStatus: '未核验',
     verificationNote:
       '来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。',

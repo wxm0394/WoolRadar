@@ -35,6 +35,14 @@ const DOMAIN_INTERVAL_MS = 1_000;
 const MAX_CONCURRENCY = 4;
 const MAX_PAGE_CHARS = 2_000_000;
 
+/** 构造 Jina Reader 渲染回退地址（移植自 PerkRadar/src/lib/source-defs.ts）。 */
+export function buildJinaReaderUrl(targetUrl: string): string {
+  const clean = (targetUrl || '').trim();
+  if (!clean) return '';
+  if (clean.startsWith('https://r.jina.ai/')) return clean;
+  return `https://r.jina.ai/${clean}`;
+}
+
 interface RobotsGroup {
   agents: string[];
   rules: Array<{ type: 'allow' | 'disallow'; path: string }>;

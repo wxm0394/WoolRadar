@@ -29,6 +29,9 @@ import {
   WoolItem,
 } from './data/woolData';
 import { formatShanghaiDateTime } from './data/shanghaiTime';
+import { clusterWoolItems } from './data/dedup';
+import { computeHotWordTrends } from './data/hotTrends';
+import { loadPersonalState, savePersonalState, toggleClaimedId } from './data/personalStorage';
 import { useWools } from './hooks/useWools';
 import { TopNav, ActiveTab } from './components/TopNav';
 import { FilterBar } from './components/FilterBar';
@@ -84,7 +87,7 @@ export default function App() {
     source,
   } = useWools();
 
-  // Bookmarks State
+  // Bookmarks & Claimed State (migrated with PerkRadar personalStorage)
   const [bookmarkIds, setBookmarkIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('woolradar_bookmarks');
@@ -94,6 +97,16 @@ export default function App() {
     }
     return getDefaultBookmarkIds();
   });
+
+  const [claimedIds, setClaimedIds] = useState<string[]>(() => {
+    try {
+      return loadPersonalState(localStorage).claimed;
+    } catch {
+      return [];
+    }
+  });
+
+  const [hideClaimed, setHideClaimed] = useState<boolean>(false);
 
   // 收藏快照：条目过期或从来源消失后，收藏页仍可展示
   const [bookmarkSnapshots, setBookmarkSnapshots] = useState<Record<string, WoolItem>>(() => {
@@ -137,10 +150,22 @@ export default function App() {
     }
   }, [bookmarkSnapshots]);
 
+  useEffect(() => {
+    try {
+      savePersonalState(localStorage, { claimed: claimedIds, favorites: bookmarkIds });
+    } catch {
+      // ignore
+    }
+  }, [claimedIds, bookmarkIds]);
+
   const handleToggleBookmark = (id: string) => {
     setBookmarkIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev]
     );
+  };
+
+  const handleToggleClaimed = (id: string) => {
+    setClaimedIds((prev) => toggleClaimedId(prev, id));
   };
 
   // 来源通道状态来自 useWools（已从 sources.json 加载）
@@ -188,10 +213,17 @@ export default function App() {
     setSortBy('recommended');
   };
 
+  const deduplicatedItems = useMemo(() => clusterWoolItems(allItems), [allItems]);
+
+  const hotTrends = useMemo(
+    () => computeHotWordTrends(deduplicatedItems, nowIso, 72, 6),
+    [deduplicatedItems, nowIso]
+  );
+
   const allFilteredItems = useMemo(
     () =>
       filterAndSortWoolItems(
-        allItems,
+        deduplicatedItems,
         {
           searchQuery,
           category,
@@ -202,9 +234,9 @@ export default function App() {
           sortBy,
         },
         nowIso
-      ),
+      ).filter((item) => (hideClaimed ? !claimedIds.includes(item.id) : true)),
     [
-      allItems,
+      deduplicatedItems,
       nowIso,
       searchQuery,
       category,
@@ -213,6 +245,8 @@ export default function App() {
       verificationStatus,
       sourceIdFilter,
       sortBy,
+      hideClaimed,
+      claimedIds,
     ]
   );
 
@@ -222,7 +256,7 @@ export default function App() {
   );
 
   // 线索分区：非官方已核验（社区线索 + 未核验），默认折叠
-  const clueItems = allItems.filter(
+  const clueItems = allFilteredItems.filter(
     (i) => i.verificationStatus !== '官方已核验'
   );
 
@@ -413,8 +447,54 @@ export default function App() {
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
 
               <span className="text-slate-500 dark:text-slate-400">
-                共 <strong className="font-mono tabular-nums">{allItems.length}</strong> 条
+                共 <strong className="font-mono tabular-nums">{deduplicatedItems.length}</strong> 条
               </span>
+
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
+
+              <button
+                type="button"
+                onClick={() => setHideClaimed((prev) => !prev)}
+                className={`inline-flex items-center gap-1 font-medium transition-colors cursor-pointer ${
+                  hideClaimed
+                    ? 'text-teal-600 dark:text-teal-400 font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400'
+                }`}
+              >
+                <Check className="w-3.5 h-3.5" />
+                <span>{hideClaimed ? '已隐藏已领' : '隐藏已领'}</span>
+                <strong className="font-mono tabular-nums">({claimedIds.length})</strong>
+              </button>
+
+              {hotTrends.length > 0 && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
+                  <div className="inline-flex flex-wrap items-center gap-1.5">
+                    <span className="text-slate-400 dark:text-slate-500">热词:</span>
+                    {hotTrends.map((t) => (
+                      <button
+                        key={t.word}
+                        type="button"
+                        onClick={() =>
+                          setSearchQuery(searchQuery === t.word ? '' : t.word)
+                        }
+                        className={`px-1.5 py-0.5 rounded font-mono text-[11px] transition-colors cursor-pointer ${
+                          searchQuery === t.word
+                            ? 'bg-teal-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }`}
+                      >
+                        {t.word}
+                        {t.delta > 0 && (
+                          <span className="ml-0.5 text-emerald-600 dark:text-emerald-400">
+                            +{t.delta}
+                          </span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
 
               {source.kind === 'mock' && (
                 <div className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -501,6 +581,8 @@ export default function App() {
                       item={item}
                       isBookmarked={bookmarkIds.includes(item.id)}
                       onToggleBookmark={handleToggleBookmark}
+                      isClaimed={claimedIds.includes(item.id)}
+                      onToggleClaimed={handleToggleClaimed}
                       onFilterBySource={(srcId) => setSourceIdFilter(srcId)}
                       nowIso={nowIso}
                       isNew={marks.isNew}
@@ -556,6 +638,8 @@ export default function App() {
                       item={item}
                       isBookmarked={bookmarkIds.includes(item.id)}
                       onToggleBookmark={handleToggleBookmark}
+                      isClaimed={claimedIds.includes(item.id)}
+                      onToggleClaimed={handleToggleClaimed}
                       onFilterBySource={(srcId) => setSourceIdFilter(srcId)}
                       nowIso={nowIso}
                       isNew={marks.isNew}
@@ -664,6 +748,8 @@ export default function App() {
                       item={item}
                       isBookmarked={true}
                       onToggleBookmark={handleToggleBookmark}
+                      isClaimed={claimedIds.includes(item.id)}
+                      onToggleClaimed={handleToggleClaimed}
                       onFilterBySource={(srcId) => {
                         handleResetFilters();
                         setSourceIdFilter(srcId);

@@ -88,6 +88,12 @@ export interface WoolItem {
   linkText?: string;
   /** 官方页面摘录（evidence.json）；仅作佐证，不改变 verificationStatus。 */
   evidence?: EvidenceRecord | null;
+  /** 获取方式六级正交分类（移植自 freebie-radar）：free / conditional / lottery / trial / promo / paid */
+  obtainMode?: 'free' | 'conditional' | 'lottery' | 'trial' | 'promo' | 'paid';
+  /** 跨源并查集去重合并的报道数量 */
+  dupCount?: number;
+  /** 跨源合并涉及的来源名称列表 */
+  duplicateSources?: string[];
 }
 
 export interface SourceChannel {
