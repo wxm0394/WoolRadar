@@ -31,7 +31,16 @@ import {
 import { formatShanghaiDateTime } from './data/shanghaiTime';
 import { clusterWoolItems } from './data/dedup';
 import { computeHotWordTrends } from './data/hotTrends';
-import { loadPersonalState, savePersonalState, toggleClaimedId } from './data/personalStorage';
+import {
+  loadPersonalState,
+  savePersonalState,
+  toggleClaimedId,
+  mergePersonalState,
+  fetchRemotePersonalState,
+  pushRemotePersonalState,
+  type VpsTelegramMeta,
+} from './data/personalStorage';
+import { matchProbeForWoolItem, type EndpointProbeResult } from './data/liveProbe';
 import { useWools } from './hooks/useWools';
 import { TopNav, ActiveTab } from './components/TopNav';
 import { FilterBar } from './components/FilterBar';
@@ -107,6 +116,10 @@ export default function App() {
   });
 
   const [hideClaimed, setHideClaimed] = useState<boolean>(false);
+  const [vpsConnected, setVpsConnected] = useState<boolean>(false);
+  const [vpsRefreshing, setVpsRefreshing] = useState<boolean>(false);
+  const [vpsTelegramMeta, setVpsTelegramMeta] = useState<VpsTelegramMeta | null>(null);
+  const [probeResults, setProbeResults] = useState<EndpointProbeResult[]>([]);
 
   // 收藏快照：条目过期或从来源消失后，收藏页仍可展示
   const [bookmarkSnapshots, setBookmarkSnapshots] = useState<Record<string, WoolItem>>(() => {
@@ -158,14 +171,85 @@ export default function App() {
     }
   }, [claimedIds, bookmarkIds]);
 
+  // 自动探测 VPS 全栈后端 (/api/state 与 /api/probe)，静态 GitHub Pages 下自动回退至纯本地模式
+  useEffect(() => {
+    let cancelled = false;
+    fetchRemotePersonalState('./api/state').then((remote) => {
+      if (cancelled || !remote) return;
+      setVpsConnected(true);
+      if (remote.telegram) setVpsTelegramMeta(remote.telegram);
+      const merged = mergePersonalState(
+        { claimed: claimedIds, favorites: bookmarkIds },
+        remote
+      );
+      setClaimedIds(merged.claimed);
+      setBookmarkIds(merged.favorites);
+      if (remote.pushSettings) {
+        setPushSettings(remote.pushSettings);
+      }
+    });
+    fetch('./api/probe', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.results)) {
+          setProbeResults(data.results);
+        }
+      })
+      .catch(() => {
+        // ignore on static Pages
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleToggleBookmark = (id: string) => {
-    setBookmarkIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev]
-    );
+    setBookmarkIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev];
+      if (vpsConnected) {
+        void pushRemotePersonalState({
+          claimed: claimedIds,
+          favorites: next,
+          exactOverride: true,
+        } as any);
+      }
+      return next;
+    });
   };
 
   const handleToggleClaimed = (id: string) => {
-    setClaimedIds((prev) => toggleClaimedId(prev, id));
+    setClaimedIds((prev) => {
+      const next = toggleClaimedId(prev, id);
+      if (vpsConnected) {
+        void pushRemotePersonalState({
+          claimed: next,
+          favorites: bookmarkIds,
+          exactOverride: true,
+        } as any);
+      }
+      return next;
+    });
+  };
+
+  const handleVpsMultiRefresh = async () => {
+    setVpsRefreshing(true);
+    try {
+      const res = await fetch('./api/refresh', { method: 'POST' });
+      if (res.ok) {
+        const data = (await res.json().catch(() => ({}))) as {
+          probes?: EndpointProbeResult[];
+        };
+        if (Array.isArray(data.probes)) {
+          setProbeResults(data.probes);
+        }
+      }
+    } catch {
+      // static fallback
+    } finally {
+      trigger();
+      setVpsRefreshing(false);
+    }
   };
 
   // 来源通道状态来自 useWools（已从 sources.json 加载）
@@ -188,6 +272,22 @@ export default function App() {
       localStorage.setItem('woolradar_push_settings', JSON.stringify(next));
     } catch {
       // ignore
+    }
+    if (vpsConnected) {
+      void pushRemotePersonalState({ pushSettings: next });
+    }
+  };
+
+  const handleSaveTelegramConfig = async (cfg: {
+    enabled: boolean;
+    botToken: string;
+    chatId: string;
+    autoPushNew: boolean;
+    siteUrl: string;
+  }) => {
+    const updated = await pushRemotePersonalState({ telegram: cfg });
+    if (updated?.telegram) {
+      setVpsTelegramMeta(updated.telegram);
     }
   };
 
@@ -213,7 +313,19 @@ export default function App() {
     setSortBy('recommended');
   };
 
-  const deduplicatedItems = useMemo(() => clusterWoolItems(allItems), [allItems]);
+  const itemsWithProbes = useMemo(
+    () =>
+      allItems.map((item) => {
+        const liveProbe = matchProbeForWoolItem(item, probeResults);
+        return liveProbe ? { ...item, liveProbe } : item;
+      }),
+    [allItems, probeResults]
+  );
+
+  const deduplicatedItems = useMemo(
+    () => clusterWoolItems(itemsWithProbes),
+    [itemsWithProbes]
+  );
 
   const hotTrends = useMemo(
     () => computeHotWordTrends(deduplicatedItems, nowIso, 72, 6),
@@ -382,6 +494,22 @@ export default function App() {
                 </span>
               </>
             )}
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              {vpsConnected && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">
+                  🟢 VPS 云同步 & 实时探测 ({probeResults.filter((p) => p.status === 'online').length}/{probeResults.length || 8} 存活)
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleVpsMultiRefresh}
+                disabled={vpsRefreshing || source.loading}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-semibold text-xs transition-colors cursor-pointer"
+              >
+                <Zap className="w-3.5 h-3.5" />
+                <span>{vpsRefreshing ? '5 源并发采集中…' : '立即多源刷新'}</span>
+              </button>
+            </div>
           </section>
         )}
         {/* TAB 1: 今日羊毛 */}
@@ -681,7 +809,7 @@ export default function App() {
           />
         )}
 
-        {/* TAB 4: 推送设置（仅界面） */}
+        {/* TAB 4: 推送设置（支持 VPS 真实 Telegram Bot 投递） */}
         {activeTab === 'settings' && (
           <PushSettingsView
             settings={pushSettings}
@@ -689,6 +817,9 @@ export default function App() {
             onResetDefaults={() => handleSavePushSettings(DEFAULT_PUSH_SETTINGS)}
             items={allItems}
             nowIso={nowIso}
+            vpsConnected={vpsConnected}
+            vpsTelegramMeta={vpsTelegramMeta}
+            onSaveTelegramConfig={handleSaveTelegramConfig}
           />
         )}
 

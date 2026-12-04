@@ -5,10 +5,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(({command, mode}) => {
+  // Adaptive base path: default to relative './' in production builds so the exact
+  // same bundle works on both GitHub Pages (https://wxm0394.github.io/WoolRadar/)
+  // and root-mounted VPS ports (http://fr2.switched.cloud:26777/).
+  const prodBase = process.env.VITE_BASE_PATH || './';
   return {
-    // GitHub Pages project site: https://wxm0394.github.io/WoolRadar/
-    // Build and preview use the subpath; local dev stays at the root.
-    base: command === 'build' || mode === 'production' ? '/WoolRadar/' : '/',
+    base: command === 'build' || mode === 'production' ? prodBase : '/',
     plugins: [
       react(),
       tailwindcss(),

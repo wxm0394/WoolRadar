@@ -796,8 +796,402 @@ export async function main(): Promise<void> {
   console.log(`[fetch-source] 已写入 ${WOOL_JSON_PATH}、${NEWS_JSON_PATH} 与 ${SOURCES_JSON_PATH}`);
 }
 
+
+export const EPIC_FREE_GAMES_URL =
+  'https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN';
+export const REDDIT_FREEGAMES_URL =
+  'https://www.reddit.com/r/FreeGameFindings/new.json?limit=20';
+export const REDDIT_LOCALLLAMA_URL =
+  'https://www.reddit.com/r/LocalLLaMA/search.json?q=free+api+OR+credits+OR+tier&sort=new&restrict_sr=on&limit=15';
+
+interface EpicOffer {
+  startDate?: string;
+  endDate?: string;
+  discountSetting?: { discountPercentage?: number };
+}
+interface EpicPromotionGroup {
+  promotionalOffers?: EpicOffer[];
+}
+interface EpicElement {
+  id: string;
+  title?: string;
+  description?: string;
+  productSlug?: string | null;
+  urlSlug?: string | null;
+  offerMappings?: Array<{ pageSlug?: string }>;
+  price?: {
+    totalPrice?: {
+      discountPrice?: number;
+      originalPrice?: number;
+      fmtPrice?: { originalPrice?: string };
+    };
+  };
+  promotions?: {
+    promotionalOffers?: EpicPromotionGroup[];
+    upcomingPromotionalOffers?: EpicPromotionGroup[];
+  };
+}
+
+/**
+ * 解析 Epic Games 官方周免喜加一接口响应（移植自 wxm0394/freebie-radar/src/server/collectors/epic.ts）。
+ */
+export function parseEpicFreeGames(jsonText: string, nowMs = Date.now()): WoolItem[] {
+  if (!jsonText || !jsonText.trim()) return [];
+  try {
+    const parsed = JSON.parse(jsonText) as {
+      data?: { Catalog?: { searchStore?: { elements?: EpicElement[] } } };
+    };
+    const elements = parsed?.data?.Catalog?.searchStore?.elements ?? [];
+    const items: WoolItem[] = [];
+
+    for (const e of elements) {
+      if (!e || typeof e.id !== 'string') continue;
+      const currentOffers = (e.promotions?.promotionalOffers ?? [])
+        .flatMap((g) => g.promotionalOffers ?? [])
+        .filter((o) => Number(o.discountSetting?.discountPercentage ?? -1) === 0);
+      if (currentOffers.length === 0) continue;
+
+      const origNum = e.price?.totalPrice?.originalPrice;
+      if (typeof origNum === 'number' && origNum === 0) continue;
+
+      const rawSlug =
+        e.productSlug || e.urlSlug || e.offerMappings?.[0]?.pageSlug || '';
+      const slug = rawSlug.replace(/\/home$/, '');
+      const window0 = currentOffers[0] ?? {};
+      const fmtOrig = e.price?.totalPrice?.fmtPrice?.originalPrice ?? '';
+      const publishedAt = window0.startDate
+        ? toIso(window0.startDate)
+        : new Date(nowMs).toISOString();
+      const expiresAt = window0.endDate ? toIso(window0.endDate) : null;
+      const priceInfo = extractPrice(e.title ?? '', fmtOrig);
+
+      items.push({
+        id: `epic-${stableId(e.id)}`,
+        title: `【Epic 本周喜加一】${e.title ?? '免费游戏'}${fmtOrig ? `（原价 ${fmtOrig}）` : ''}`,
+        reward: `永久入库《${e.title ?? 'Epic 限免游戏'}》${fmtOrig ? `（原价 ${fmtOrig}）` : ''}`,
+        estimatedValue: fmtOrig || priceInfo.rewardDisplay || '限免入库',
+        estimatedValueRmb: priceInfo.rewardValueRmb,
+        condition: '登录 Epic Games 商城账号即可直接一键领取永久入库',
+        category: '数字会员与影音',
+        claimMethod: '直接领取',
+        obtainMode: 'free',
+        verificationStatus: '官方已核验',
+        verificationNote: '来自 Epic Games Store 官方 freeGamesPromotions 实时接口。',
+        expiresAt,
+        deadline: expiresAt,
+        publishedAt,
+        createdAt: publishedAt,
+        updatedAt: publishedAt,
+        isNew: isWithinRecentHours(publishedAt, RECENT_HOURS_MS),
+        isUpdated: false,
+        sourceId: 'src-epic-free',
+        sourceName: 'Epic Games',
+        sourceUrl: `https://store.epicgames.com/zh-CN/p/${slug || e.id}`,
+        steps: ['打开 Epic Games 商城页面并登录账号', '点击“获取”完成 0 元下单永久入库'],
+        riskNotes: '限免窗口截止后恢复原价，请在截止时间前完成入库。',
+        tags: ['Epic Games', '喜加一', '官方直领'],
+        kind: 'deal',
+        direction: 'positive',
+        hasOfficialLink: true,
+      });
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+interface RedditChildData {
+  id?: string;
+  title?: string;
+  url?: string;
+  permalink?: string;
+  selftext?: string;
+  created_utc?: number;
+  link_flair_text?: string | null;
+  subreddit?: string;
+}
+
+/**
+ * 解析 Reddit 社区 JSON Feed（如 r/FreeGameFindings 与 r/LocalLLaMA 免费 API 线索），
+ * 自动过滤 Expired/二手交易/求购噪音并提取优惠码与门槛。
+ */
+export function parseRedditFreebies(
+  jsonText: string,
+  subreddit = 'FreeGameFindings',
+  nowMs = Date.now()
+): WoolItem[] {
+  if (!jsonText || !jsonText.trim()) return [];
+  try {
+    const parsed = JSON.parse(jsonText) as {
+      data?: { children?: Array<{ data?: RedditChildData }> };
+    };
+    const children = Array.isArray(parsed?.data?.children) ? parsed.data.children : [];
+    const items: WoolItem[] = [];
+
+    for (const child of children) {
+      const d = child?.data;
+      if (!d || typeof d.title !== 'string' || !d.title.trim()) continue;
+      const flair = (d.link_flair_text || '').toLowerCase();
+      if (flair.includes('expired') || flair.includes('已过期')) continue;
+
+      const summary = (d.selftext || '').slice(0, 320);
+      const signal = classifySignals(d.title, summary, subreddit);
+      if (signal.contentType === 'discussion' || signal.score < 0) continue;
+
+      const obtainMode = guessObtain(d.title, summary);
+      if (obtainMode === 'paid') continue;
+
+      const codes = extractCodes(d.title, summary);
+      const priceInfo = extractPrice(d.title, summary);
+      const publishedAt =
+        typeof d.created_utc === 'number' && d.created_utc > 0
+          ? new Date(d.created_utc * 1000).toISOString()
+          : new Date(nowMs).toISOString();
+      const permalinkUrl = d.permalink
+        ? `https://www.reddit.com${d.permalink}`
+        : `https://www.reddit.com/r/${subreddit}`;
+      const targetUrl =
+        d.url && !d.url.includes('reddit.com') ? d.url : permalinkUrl;
+      const isLlmSub = subreddit.toLowerCase().includes('llama') || subreddit.toLowerCase().includes('ai');
+
+      items.push({
+        id: `rd-${stableId(d.id || d.permalink || d.title)}`,
+        title: d.title.trim(),
+        reward: d.title.trim().slice(0, 80),
+        estimatedValue: priceInfo.rewardDisplay,
+        estimatedValueRmb: priceInfo.rewardValueRmb,
+        condition: summary ? summary.slice(0, 120) : `来自 Reddit r/${subreddit} 社区实测线索`,
+        category: isLlmSub ? 'AI 与大模型' : signal.woolCategory,
+        claimMethod: obtainToClaimMethod(obtainMode, `${d.title} ${summary}`, codes.length > 0),
+        obtainMode,
+        ...(codes.length > 0 ? { promoCode: codes[0] } : {}),
+        verificationStatus: '社区线索',
+        verificationNote: `来自 Reddit r/${subreddit} 社区实时线索，请以目标页面规则为准。`,
+        expiresAt: null,
+        deadline: null,
+        publishedAt,
+        createdAt: publishedAt,
+        updatedAt: publishedAt,
+        isNew: isWithinRecentHours(publishedAt, RECENT_HOURS_MS),
+        isUpdated: false,
+        sourceId: `src-reddit-${vendorSlug(subreddit)}`,
+        sourceName: `Reddit r/${subreddit}`,
+        sourceUrl: targetUrl,
+        intelSource: permalinkUrl,
+        steps: ['打开目标活动链接核对规则', '按社区帖文说明完成领取'],
+        riskNotes: '社区线索时效性较强，若遇区域限制或领完请以官方提示为准。',
+        tags: [`r/${subreddit}`, '社区线索'],
+        kind: 'deal',
+        direction: 'positive',
+        hasOfficialLink: Boolean(d.url && !d.url.includes('reddit.com')),
+      });
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+export interface MultiSourceRefreshResult {
+  fetchedAt: string;
+  totalCount: number;
+  addedIds: string[];
+  sources: SourceInfo[];
+}
+
+const DEFAULT_FETCH_UA =
+  'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)';
+
+async function safeFetchText(url: string, timeoutMs = 10000): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': DEFAULT_FETCH_UA,
+        Accept: 'application/json, application/xml, text/xml, text/plain, */*',
+      },
+    });
+    if (!res.ok) return '';
+    return await res.text();
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * 5 大实时源并发采集主流程（供 VPS 全栈服务端 `/api/refresh` 与 `fetch-source.ts --multi` 调用）：
+ * 1. free-llm-intel 额度变化 RSS + quotas.json 85 家厂商官方直达映射
+ * 2. free-llm-intel 厂商新闻 RSS
+ * 3. OpenRouter /api/v1/models 实时零成本 (:free) 模型
+ * 4. Epic Games Store 官方周免喜加一接口
+ * 5. Reddit r/FreeGameFindings 与 r/LocalLLaMA 社区高优羊毛
+ */
+export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSourceRefreshResult> {
+  let previousIds = new Set<string>();
+  if (existsSync(WOOL_JSON_PATH)) {
+    try {
+      const oldJson = JSON.parse(readFileSync(WOOL_JSON_PATH, 'utf8')) as { items?: WoolItem[] };
+      previousIds = new Set((oldJson.items ?? []).map((i) => i.id));
+    } catch {
+      previousIds = new Set();
+    }
+  }
+
+  const [
+    readmeMap,
+    quotasText,
+    changesXml,
+    newsXml,
+    openRouterText,
+    epicText,
+    redditGamesText,
+    redditLlamaText,
+  ] = await Promise.all([
+    fetchReadmeVendors(),
+    safeFetchText(QUOTAS_JSON_URL),
+    safeFetchText(CHANGES_RSS_URL),
+    safeFetchText(NEWS_RSS_URL),
+    safeFetchText(OPENROUTER_MODELS_URL),
+    safeFetchText(EPIC_FREE_GAMES_URL),
+    safeFetchText(REDDIT_FREEGAMES_URL),
+    safeFetchText(REDDIT_LOCALLLAMA_URL),
+  ]);
+
+  const quotasMap = parseQuotasJson(quotasText);
+  const vendorMap = new Map<string, ReadmeVendor>([...readmeMap, ...quotasMap]);
+
+  const changesRss = changesXml ? parseRss(changesXml) : [];
+  const fliItems: WoolItem[] = [];
+  for (const r of changesRss) {
+    const vendor = parseVendorFromTitle(r.title);
+    const selectedLink = selectOfficialLink(vendor, vendorMap);
+    const kind = classifyKind(r);
+    const deadlineHint = extractDeadlineHint(r.title);
+    if (shouldEnterToday(kind)) {
+      fliItems.push(convertToWoolItem(r, kind, nowMs, vendor, selectedLink, deadlineHint));
+    }
+  }
+
+  const openRouterItems = parseOpenRouterFreeModels(openRouterText, nowMs, 21).slice(0, 12);
+  const epicItems = parseEpicFreeGames(epicText, nowMs);
+  const redditGameItems = parseRedditFreebies(redditGamesText, 'FreeGameFindings', nowMs).slice(0, 10);
+  const redditLlamaItems = parseRedditFreebies(redditLlamaText, 'LocalLLaMA', nowMs).slice(0, 8);
+
+  const combinedItems = deduplicate([
+    ...epicItems,
+    ...openRouterItems,
+    ...fliItems,
+    ...redditLlamaItems,
+    ...redditGameItems,
+  ]);
+
+  // 如果因为网络波动所有远程源都为空，保留本地已有 wool.json 数据，防止清空线上快照
+  let finalItems = combinedItems;
+  if (finalItems.length === 0 && existsSync(WOOL_JSON_PATH)) {
+    try {
+      const fallback = JSON.parse(readFileSync(WOOL_JSON_PATH, 'utf8')) as { items?: WoolItem[] };
+      if (Array.isArray(fallback.items) && fallback.items.length > 0) {
+        finalItems = fallback.items;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const finalStats: FetchStats = {
+    unknownVendorCount: finalItems.filter((i) => i.sourceName === '未知厂商').length,
+    noOfficialLinkCount: finalItems.filter((i) => !i.hasOfficialLink).length,
+    kindCount: { deal: 0, price_change: 0, change: 0, news: 0 },
+    directionCount: { positive: 0, negative: 0, neutral: 0 },
+    kindPct: { deal: 0, price_change: 0, change: 0, news: 0 },
+    directionPct: { positive: 0, negative: 0, neutral: 0 },
+  };
+  for (const it of finalItems) {
+    finalStats.kindCount[it.kind ?? 'deal'] += 1;
+    finalStats.directionCount[it.direction ?? 'positive'] += 1;
+  }
+  const total = finalItems.length;
+  for (const k of ['deal', 'price_change', 'change', 'news'] as const) {
+    finalStats.kindPct[k] = total > 0 ? Math.round((finalStats.kindCount[k] / total) * 100) : 0;
+  }
+  for (const d of ['positive', 'negative', 'neutral'] as const) {
+    finalStats.directionPct[d] = total > 0 ? Math.round((finalStats.directionCount[d] / total) * 100) : 0;
+  }
+
+  writeWoolJson(WOOL_JSON_PATH, finalItems, nowMs, finalStats);
+
+  const newsRss = newsXml ? parseRss(newsXml) : [];
+  const newsItems = deduplicate(
+    newsRss.map((r) => convertToWoolItem(r, 'news', nowMs, null, null, null))
+  );
+  if (newsItems.length > 0 || !existsSync(NEWS_JSON_PATH)) {
+    writeWoolJson(NEWS_JSON_PATH, newsItems, nowMs);
+  }
+
+  const fetchedAt = new Date(nowMs).toISOString();
+  const sources: SourceInfo[] = [
+    {
+      id: 'src-fli-changes',
+      name: 'free-llm-intel 额度变化 & Quotas',
+      type: '额度/活动变化',
+      url: CHANGES_RSS_URL,
+      entryCount: fliItems.length,
+      fetchedAt,
+    },
+    {
+      id: 'src-openrouter-free',
+      name: 'OpenRouter 官方零费率模型 (:free)',
+      type: 'LLM 官方 API',
+      url: OPENROUTER_MODELS_URL,
+      entryCount: openRouterItems.length,
+      fetchedAt,
+    },
+    {
+      id: 'src-epic-free',
+      name: 'Epic Games 官方周免喜加一',
+      type: '游戏/数字福利',
+      url: EPIC_FREE_GAMES_URL,
+      entryCount: epicItems.length,
+      fetchedAt,
+    },
+    {
+      id: 'src-reddit-multi',
+      name: 'Reddit (r/FreeGameFindings & r/LocalLLaMA)',
+      type: '社区实测线索',
+      url: REDDIT_FREEGAMES_URL,
+      entryCount: redditGameItems.length + redditLlamaItems.length,
+      fetchedAt,
+    },
+    {
+      id: 'src-fli-news',
+      name: 'LLM 厂商新闻动态',
+      type: '厂商新闻',
+      url: NEWS_RSS_URL,
+      entryCount: newsItems.length,
+      fetchedAt,
+    },
+  ];
+  writeSourceJson(SOURCES_JSON_PATH, sources, nowMs);
+
+  const addedIds = finalItems.map((i) => i.id).filter((id) => !previousIds.has(id));
+  return {
+    fetchedAt,
+    totalCount: finalItems.length,
+    addedIds,
+    sources,
+  };
+}
+
 if (typeof process !== 'undefined' && process.argv[1] && process.argv[1].endsWith('fetch-source.ts')) {
-  main().catch((e) => {
+  const isMulti = process.argv.includes('--multi') || process.env.WOOLRADAR_MULTI_SOURCE === '1';
+  const runner = isMulti ? () => runMultiSourceFetch().then(() => undefined) : main;
+  runner().catch((e) => {
     // eslint-disable-next-line no-console
     console.error('[fetch-source] 失败：', e);
     process.exit(1);

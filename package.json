@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/data/*.test.ts src/components/*.test.tsx"
+    "test": "tsx --test src/data/*.test.ts src/components/*.test.tsx",
+    "fetch:source": "tsx scripts/fetch-source.ts",
+    "fetch:multi": "tsx scripts/fetch-source.ts --multi",
+    "verify:sources": "tsx scripts/verify-sources.ts",
+    "start:vps": "tsx scripts/vps-server.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

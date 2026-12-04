@@ -1,0 +1,259 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import type { AddressInfo } from 'node:net';
+import {
+  parseEpicFreeGames,
+  parseRedditFreebies,
+} from '../../scripts/fetch-source';
+import {
+  classifyHttpProbeStatus,
+  matchProbeForWoolItem,
+  type EndpointProbeResult,
+} from './liveProbe';
+import {
+  filterItemsForTelegramPush,
+  formatTelegramHtmlDigest,
+  maskBotToken,
+} from './telegramPush';
+import { mergePersonalState } from './personalStorage';
+import { DEFAULT_PUSH_SETTINGS, type WoolItem } from './woolData';
+import { createVpsHttpServer } from '../../scripts/vps-server';
+
+function makeTestItem(overrides: Partial<WoolItem> = {}): WoolItem {
+  return {
+    id: 'test-vps-1',
+    title: '额度变化 · Mistral AI：免费开放 Codestral 25.01 API 调用',
+    reward: '免费调用 Codestral 25.01',
+    estimatedValue: '$10',
+    estimatedValueRmb: 72,
+    condition: '注册账号即可',
+    category: 'AI 与大模型',
+    claimMethod: '直接领取',
+    obtainMode: 'free',
+    verificationStatus: '官方已核验',
+    verificationNote: '官方确认',
+    expiresAt: null,
+    deadline: null,
+    publishedAt: '2026-12-04T00:00:00.000Z',
+    sourceId: 'src-fli-mistral',
+    sourceName: 'Mistral AI',
+    sourceUrl: 'https://console.mistral.ai/',
+    steps: ['访问官网'],
+    tags: ['Mistral'],
+    hasOfficialLink: true,
+    ...overrides,
+  };
+}
+
+test('parseEpicFreeGames 提取当前 100% 折扣周免游戏并跳过原价 0 的常驻免费网游', () => {
+  const sampleJson = JSON.stringify({
+    data: {
+      Catalog: {
+        searchStore: {
+          elements: [
+            {
+              id: 'epic-game-1',
+              title: 'Ghostrunner 2',
+              productSlug: 'ghostrunner-2/home',
+              price: {
+                totalPrice: {
+                  discountPrice: 0,
+                  originalPrice: 16900,
+                  fmtPrice: { originalPrice: '¥169.00' },
+                },
+              },
+              promotions: {
+                promotionalOffers: [
+                  {
+                    promotionalOffers: [
+                      {
+                        startDate: '2026-12-03T15:00:00.000Z',
+                        endDate: '2026-12-10T15:00:00.000Z',
+                        discountSetting: { discountPercentage: 0 },
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              id: 'epic-f2p-game',
+              title: 'Fortnite',
+              price: {
+                totalPrice: {
+                  discountPrice: 0,
+                  originalPrice: 0,
+                  fmtPrice: { originalPrice: '0' },
+                },
+              },
+              promotions: {
+                promotionalOffers: [
+                  {
+                    promotionalOffers: [
+                      {
+                        discountSetting: { discountPercentage: 0 },
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    },
+  });
+
+  const items = parseEpicFreeGames(sampleJson, Date.parse('2026-12-04T00:00:00Z'));
+  assert.equal(items.length, 1);
+  assert.ok(items[0].title.includes('Ghostrunner 2'));
+  assert.equal(items[0].verificationStatus, '官方已核验');
+  assert.equal(items[0].sourceUrl, 'https://store.epicgames.com/zh-CN/p/ghostrunner-2');
+  assert.equal(items[0].expiresAt, '2026-12-10T15:00:00.000Z');
+});
+
+test('parseRedditFreebies 提取有效社区羊毛、识别优惠码并过滤 Expired 与二手噪音', () => {
+  const sampleReddit = JSON.stringify({
+    data: {
+      children: [
+        {
+          data: {
+            id: 'rd1',
+            title: '[Steam] (Game) Metro 2033 Redux Free 100% Off with code: METRO2026',
+            url: 'https://store.steampowered.com/app/286690/',
+            permalink: '/r/FreeGameFindings/comments/rd1/metro/',
+            selftext: 'Claim before Sunday using code: METRO2026',
+            created_utc: 1764800000,
+            link_flair_text: 'Active',
+          },
+        },
+        {
+          data: {
+            id: 'rd2',
+            title: '[Steam] (Game) Old Expired Game',
+            link_flair_text: 'Expired',
+          },
+        },
+        {
+          data: {
+            id: 'rd3',
+            title: '出闲置 API 账号 50 元转让',
+            selftext: '私聊咸鱼交易',
+          },
+        },
+      ],
+    },
+  });
+
+  const items = parseRedditFreebies(sampleReddit, 'FreeGameFindings');
+  assert.equal(items.length, 1);
+  assert.equal(items[0].promoCode, 'METRO2026');
+  assert.equal(items[0].verificationStatus, '社区线索');
+  assert.equal(items[0].hasOfficialLink, true);
+});
+
+test('classifyHttpProbeStatus 与 matchProbeForWoolItem 准确分类端点状态并关联卡片', () => {
+  assert.equal(classifyHttpProbeStatus(200), 'online');
+  assert.equal(classifyHttpProbeStatus(401), 'online');
+  assert.equal(classifyHttpProbeStatus(429), 'rate_limited');
+  assert.equal(classifyHttpProbeStatus(503), 'offline');
+  assert.equal(classifyHttpProbeStatus(null), 'offline');
+
+  const probes: EndpointProbeResult[] = [
+    {
+      id: 'probe-mistral',
+      vendorName: 'Mistral AI',
+      url: 'https://api.mistral.ai/v1/models',
+      status: 'online',
+      httpStatus: 401,
+      latencyMs: 19,
+      checkedAt: '2026-12-04T00:00:00.000Z',
+    },
+  ];
+  const item = makeTestItem();
+  const matched = matchProbeForWoolItem(item, probes);
+  assert.ok(matched);
+  assert.equal(matched?.latencyMs, 19);
+  assert.equal(matched?.status, 'online');
+});
+
+test('mergePersonalState 跨设备合并已领与收藏并集', () => {
+  const merged = mergePersonalState(
+    { claimed: ['a', 'b'], favorites: ['f1'] },
+    { claimed: ['b', 'c'], favorites: ['f2', 'f1'] }
+  );
+  assert.deepEqual(merged.claimed, ['b', 'c', 'a']);
+  assert.deepEqual(merged.favorites, ['f2', 'f1']);
+});
+
+test('filterItemsForTelegramPush 与 formatTelegramHtmlDigest 生成带门槛和兑换码的 HTML 简报', () => {
+  const item = makeTestItem({ promoCode: 'MISTRAL-FREE' });
+  const filtered = filterItemsForTelegramPush(
+    [item],
+    DEFAULT_PUSH_SETTINGS,
+    '2026-12-04T02:00:00.000Z',
+    new Set()
+  );
+  assert.equal(filtered.length, 1);
+
+  const html = formatTelegramHtmlDigest(filtered, {
+    siteUrl: 'http://fr2.switched.cloud:26777',
+  });
+  assert.ok(html.includes('<b>[直接白嫖]</b>'));
+  assert.ok(html.includes('<code>MISTRAL-FREE</code>'));
+  assert.ok(html.includes('http://fr2.switched.cloud:26777'));
+  assert.equal(maskBotToken('123456789:ABCdefGHIjklMNOpqrSTU'), '123456...rSTU');
+});
+
+test('createVpsHttpServer 提供 /api/health 与 GET/POST /api/state 跨设备同步接口', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'woolradar-vps-test-'));
+  const stateFilePath = path.join(tmpDir, 'vps-state.json');
+
+  const { server } = createVpsHttpServer({
+    stateFilePath,
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = (server.address() as AddressInfo).port;
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  try {
+    const healthRes = await fetch(`${baseUrl}/api/health`);
+    assert.equal(healthRes.status, 200);
+    const health = (await healthRes.json()) as { ok: boolean; mode: string };
+    assert.equal(health.ok, true);
+    assert.equal(health.mode, 'vps-fullstack');
+
+    const postRes = await fetch(`${baseUrl}/api/state`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        claimed: ['item-101'],
+        favorites: ['fav-202'],
+        telegram: {
+          enabled: true,
+          botToken: '123456789:ABCDEF1234567890TOKEN',
+          chatId: '-100998877',
+          autoPushNew: true,
+        },
+      }),
+    });
+    assert.equal(postRes.status, 200);
+    const savedState = (await postRes.json()) as {
+      claimed: string[];
+      favorites: string[];
+      telegram: { hasBotToken: boolean; botTokenMasked: string; chatId: string };
+    };
+    assert.deepEqual(savedState.claimed, ['item-101']);
+    assert.deepEqual(savedState.favorites, ['fav-202']);
+    assert.equal(savedState.telegram.hasBotToken, true);
+    assert.equal(savedState.telegram.botTokenMasked, '123456...OKEN');
+    assert.equal(savedState.telegram.chatId, '-100998877');
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
