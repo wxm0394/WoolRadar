@@ -21,6 +21,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
+import { guessObtain, OBTAIN_HINT, OBTAIN_LABEL, type ObtainMode } from '../data/enrich';
 import { formatShanghaiDateTime } from '../data/shanghaiTime';
 import {
   WoolItem,
@@ -34,6 +35,8 @@ interface WoolCardProps {
   item: WoolItem;
   isBookmarked: boolean;
   onToggleBookmark: (id: string) => void;
+  isClaimed?: boolean;
+  onToggleClaimed?: (id: string) => void;
   onFilterBySource?: (sourceId: string) => void;
   /** 当前时间（ISO），由 useWools 每分钟刷新 */
   nowIso: string;
@@ -70,6 +73,8 @@ export const WoolCard: React.FC<WoolCardProps> = ({
   item,
   isBookmarked,
   onToggleBookmark,
+  isClaimed = false,
+  onToggleClaimed,
   onFilterBySource,
   nowIso,
   isNew = false,
@@ -184,6 +189,39 @@ export const WoolCard: React.FC<WoolCardProps> = ({
               {directionLabel}
             </span>
 
+            {/* 获取方式六级正交标签（非 free 时醒目提醒抽奖/试用/推广钩子） */}
+            {(() => {
+              const mode: ObtainMode =
+                item.obtainMode ?? guessObtain(item.title, item.reward || item.condition || '');
+              if (mode === 'free') return null;
+              const badgeStyle =
+                mode === 'lottery'
+                  ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300'
+                  : mode === 'trial'
+                  ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                  : mode === 'promo' || mode === 'paid'
+                  ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                  : 'bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300';
+              return (
+                <span
+                  title={OBTAIN_HINT[mode]}
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 ${badgeStyle}`}
+                >
+                  {OBTAIN_LABEL[mode]}
+                </span>
+              );
+            })()}
+
+            {/* 跨源并查集聚合计数 */}
+            {item.dupCount && item.dupCount > 1 && (
+              <span
+                title={`已合并 ${item.dupCount} 条跨源重复报道：${(item.duplicateSources ?? []).join('、')}`}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-semibold whitespace-nowrap shrink-0"
+              >
+                多源 ×{item.dupCount}
+              </span>
+            )}
+
             {/* 新增 / 已更新标记（查看或超时后淡化） */}
             {isNew && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold whitespace-nowrap">
@@ -224,6 +262,22 @@ export const WoolCard: React.FC<WoolCardProps> = ({
                 <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>{deadlineInfo.badgeText}</span>
               </span>
+            )}
+
+            {onToggleClaimed && (
+              <button
+                type="button"
+                onClick={() => onToggleClaimed(item.id)}
+                aria-label={isClaimed ? `取消已领标记 ${item.title}` : `标记已领取 ${item.title}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isClaimed
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                <Check className="w-3.5 h-3.5" />
+                <span>{isClaimed ? '已领取' : '标记已领'}</span>
+              </button>
             )}
 
             <button
