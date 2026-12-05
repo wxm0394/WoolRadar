@@ -19,6 +19,8 @@ import {
   maskBotToken,
 } from './telegramPush';
 import { mergePersonalState } from './personalStorage';
+import { classifySignals, extractPrice, guessObtain } from './enrich';
+import { clusterWoolItems, extractAliasPairs } from './dedup';
 import { DEFAULT_PUSH_SETTINGS, type WoolItem } from './woolData';
 import { createVpsHttpServer } from '../../scripts/vps-server';
 
@@ -256,4 +258,46 @@ test('createVpsHttpServer 提供 /api/health 与 GET/POST /api/state 跨设备�
     await new Promise<void>((resolve) => server.close(() => resolve()));
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+
+test('freebie-radar v1.3.0 同步升级：REVOKED_FREE 拦截、否定条件消歧、盗版/已领完过滤与双语正文别名桥接', () => {
+  // 1. REVOKED_FREE: 撤销免费不再判为 free
+  assert.equal(guessObtain('额度变化 · X：官方宣布取消免费额度，改为全量付费'), 'paid');
+  assert.equal(guessObtain('X API free tier has been discontinued'), 'paid');
+
+  // 2. 无需注册/免绑卡不应被误判为 conditional
+  assert.equal(guessObtain('开源模型在线体验：无需注册、不用绑定手机号直接领'), 'free');
+
+  // 3. 英文原价语境 (normally $49 / valued at $20) 不应误判为实付价格
+  const p = extractPrice('Free API Credits (normally $49, valued at $49)');
+  assert.equal(p.isFree, true);
+  assert.equal(p.priceRmb, 0);
+
+  // 4. 绿色版/破解包与（已无，后续…）已领完后缀拦截为 discussion 噪音
+  assert.equal(classifySignals('某某软件 v5.2 直装解锁专业版 绿色版下载').contentType, 'discussion');
+  assert.equal(classifySignals('免费领 100 元代金券（已无，后续补货未知）').contentType, 'discussion');
+
+  // 5. extractAliasPairs 从描述学习「英文名，中文名」并在 clusterWoolItems 中跨源合并
+  const pairs = extractAliasPairs('原价47的Bread & Fred，中文名面包和年糕，今日限免');
+  assert.equal(pairs.length, 1);
+  assert.equal(pairs[0].cjk, '面包和年糕');
+
+  const itemEn = makeTestItem({
+    id: 'alias-1',
+    title: 'Steam 喜加一：原价47的Bread & Fred限时免费',
+    condition: 'Bread & Fred，中文名面包和年糕',
+    category: '数字会员与影音',
+    sourceName: 'Reddit',
+  });
+  const itemCn = makeTestItem({
+    id: 'alias-2',
+    title: '【喜加一】《面包和年糕》免费领取永久入库',
+    condition: '直接入库',
+    category: '数字会员与影音',
+    sourceName: 'Linux.do',
+  });
+  const clustered = clusterWoolItems([itemEn, itemCn]);
+  assert.equal(clustered.length, 1);
+  assert.equal(clustered[0].dupCount, 2);
 });

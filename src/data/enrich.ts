@@ -34,8 +34,23 @@ export const CLEAN_OBTAIN: ObtainMode[] = ['free'];
  * 判定获取方式（优先级：抽奖 > 推广/充值钩子 > 试用 > 有条件 > 直接白嫖）。
  * 移植自 freebie-radar/src/server/enrich/obtain.ts。
  */
+export const REVOKED_FREE_RE =
+  /(?:取消|撤销|停止|终止|暂停|关闭|下线)(?:了|掉|原有|所有|其|的|提供|供应|开放|使用|支持|现有|原先|此前|全部|\s){0,4}(?:免费(?:额度|层|服务|试用|使用|访问)?|白嫖|限免|福利)|不再(?:提供|开放|支持|有|享受)?\s*(?:免费|白嫖|限免)|(?:免费(?:额度|层|服务|试用)|白嫖|限免)(?:已|已经)?\s*(?:取消|撤销|停止|结束|到期|下线|不再提供)|免费\s*(?:已|已经|被)\s*(?:取消|撤销|停止|结束|到期|下线)|free\s+(?:tier|credits?|quota|access|plan)\s+(?:(?:has|is|was)\s+)?(?:been\s+)?(?:cancelled|canceled|ended|discontinued|removed)/i;
+
+export const PIRATED_BUILD_RE =
+  /(?:绿色版|修改版|精简版|破解版|直装解锁(?:高级版|专业版|VIP)?|解锁专业版|捐赠专业版|免激活绿色|去广告修改版)/i;
+
+export const SOLD_OUT_TITLE_RE =
+  /(?:[（(【\[]\s*(?:已无|已领完|已结束|已失效|名额已满|已空|已截止)[^）)】\]]*[）)】\]]|(?<!未)(?:已领完|名额已满|已抢完|已售罄))/i;
+
+export const CONSUMER_WARNING_RE =
+  /陷阱|骗局|诈骗|杀猪盘|乱扣费|维权|投诉|跑路|暴雷|警惕|曝光|被坑/;
+
 export function guessObtain(title: string, summary = ''): ObtainMode {
   const t = `${title} ${summary}`;
+  if (REVOKED_FREE_RE.test(t)) {
+    return 'paid';
+  }
 
   if (/抽奖|抽\s*\d+\s*(?:份|个|名|位)|抽取|随机送|开奖|中奖|摇号|锦鲤|抽\s*\d+|名额有限.*抽|抽名额/.test(t)) {
     return 'lottery';
@@ -54,9 +69,13 @@ export function guessObtain(title: string, summary = ''): ObtainMode {
   ) {
     return 'trial';
   }
+  const condText = t.replace(
+    /(?:无需|无须|不用|不必|不需要|免)\s*(?:(?:注册(?:账号|账户)?|验证(?:邮箱|手机(?:号)?|短信)|绑定(?:手机(?:号)?|邮箱|信用卡|银行卡)|绑卡|实名|登录|充值|下单|关注)(?:\s*(?:或|和|及|并|、)\s*)?)+/gi,
+    ' '
+  );
   if (
-    /回帖|盖楼|转发|关注.*领取|邀请|拉新|实名|绑卡|下单|首单|充值|发帖|评论.*领取|签到.*领|分享.*得|教育邮箱|学生认证|开源维护者/.test(
-      t
+    /回帖|盖楼|转发|关注.*领取|邀请|拉新|实名|绑卡|绑定信用卡|下单|首单|充值|发帖|评论.*领取|签到.*领|分享.*得|教育邮箱|学生认证|开源维护者|验证邮箱|邮箱验证|验证手机|绑定手机/.test(
+      condText
     )
   ) {
     return 'conditional';
@@ -167,7 +186,8 @@ const REWARD_VALUE_PATTERNS: Array<{ re: RegExp; currency: 'CNY' | 'USD'; multip
 export function extractPrice(title: string, summary?: string | null): PriceInfo {
   const text = `${title} ${summary ?? ''}`;
   const strippedTitle = title.replace(FAKE_FREE_RE, ' ');
-  const isFree = FREE_RE.test(strippedTitle);
+  const revoked = REVOKED_FREE_RE.test(text);
+  const isFree = !revoked && FREE_RE.test(strippedTitle);
 
   let bestPrice: { value: number; currency: 'CNY' | 'USD' } | null = null;
   for (const { re, currency } of PRICE_PATTERNS) {
@@ -177,7 +197,15 @@ export function extractPrice(title: string, summary?: string | null): PriceInfo 
       const raw = Number(m[1]);
       if (!Number.isFinite(raw) || raw <= 0 || raw > 1_000_000) continue;
       const before = text.slice(Math.max(0, m.index - 8), m.index);
-      if (NEGATIVE_PRICE_CONTEXT.test(before)) continue;
+      const beforeEn = text.slice(Math.max(0, m.index - 36), m.index);
+      const isEnNeg =
+        /(?:original(?:\s+price)?|normally|worth|valued\s+at|(?:retail|regular)(?:\s+price)?|value\s*(?:of|:)?)\s*$/i.test(
+          beforeEn
+        ) ||
+        /^(?:[$￥¥]\s*)?\d+(?:\.\d+)?\s*(?:美元|USD)?\s*(?:价值|\bvalue\b|\bworth\b)/i.test(
+          text.slice(m.index, m.index + 60)
+        );
+      if (NEGATIVE_PRICE_CONTEXT.test(before) || isEnNeg) continue;
       const cny = currency === 'USD' ? raw * USD_TO_CNY : raw;
       if (!bestPrice || cny < bestPrice.value) bestPrice = { value: cny, currency };
     }
@@ -245,7 +273,12 @@ export function classifySignals(title: string, summary = '', sourceId = ''): Sig
   const full = `${title} ${summary}`;
   const strong = STRONG_DEAL_RE.test(full);
   const medium = MEDIUM_DEAL_RE.test(full);
-  const hardNoise = /求购|收购|求助/.test(title) || REQUEST_NOISE_RE.test(title);
+  const hardNoise =
+    /求购|收购|求助/.test(title) ||
+    REQUEST_NOISE_RE.test(title) ||
+    PIRATED_BUILD_RE.test(title) ||
+    SOLD_OUT_TITLE_RE.test(title) ||
+    CONSUMER_WARNING_RE.test(title);
   const trade = TRADE_NOISE_RE.test(title);
   const editorial = /闲聊|讨论|评测|测评|避雷|吐槽|预测/.test(title);
   const question = QUESTION_NOISE_RE.test(title);
