@@ -67,7 +67,52 @@ function extractCjkKey(text: string): string {
 /**
  * 从标题中抽取 1～2 个跨源去重指纹键（支持中英双语《》桥接）。
  */
-export function extractMergeKeys(title: string): string[] {
+
+export function normalizeDedupSynonyms(title: string): string {
+  return title
+    .replace(/(?:哔哩哔哩|bilibili|小破站)/gi, 'b站')
+    .replace(/免费赠送|赠送/g, '送')
+    .replace(/七天/g, '7天')
+    .replace(/三天/g, '3天')
+    .replace(/五天/g, '5天')
+    .replace(/一个月/g, '1个月')
+    .replace(/一年/g, '1年')
+    .replace(/(?:原价|(?<!剩余)价值|总价值|售价|定价|官方价|市价)\s*[¥￥$]?\s*\d+(?:\.\d+)?/g, ' ');
+}
+
+const ALIAS_LATIN = "(?:[A-Za-z][A-Za-z0-9&'’\\-]*|&)";
+const ALIAS_LATIN_NAME = `${ALIAS_LATIN}(?:\\s*${ALIAS_LATIN}){0,4}`;
+const ALIAS_CN_KEY = '(?:中文名(?!字)|中文名称|官方译名|官方中文名|中文译名|中译名|译名|又名|中文叫)';
+const ALIAS_EN_KEY = '(?:英文名(?!字)|英文名称|英文名字|外文名|原名)';
+const ALIAS_LATIN_FIRST_RE = new RegExp(
+  `(${ALIAS_LATIN_NAME})[\\s，,（(、:：》]*${ALIAS_CN_KEY}\\s*[:：]?\\s*([\\u4e00-\\u9fff·]{2,12}?)(?=[\\s，,。；;、！!？?)）》]|$)`,
+  'g'
+);
+const ALIAS_CJK_FIRST_RE = new RegExp(
+  `([\\u4e00-\\u9fff·]{2,12}?)[》》）)]?\\s*[，,（(、:：]\\s*${ALIAS_EN_KEY}\\s*[:：]?\\s*[（(]?(${ALIAS_LATIN_NAME})`,
+  'g'
+);
+
+/**
+ * 从标题/正文里学习「英文名 + 中文名」双语对照（移植自 freebie-radar v1.3.0 dedup.ts Commit 6f0c131）。
+ */
+export function extractAliasPairs(text: string): Array<{ latin: string; cjk: string }> {
+  const out: Array<{ latin: string; cjk: string }> = [];
+  if (!text) return out;
+  const push = (latin: string, cjk: string) => {
+    const l = latin.replace(/\s+/g, ' ').trim();
+    const c = cjk.trim();
+    if (!l || !c) return;
+    if (out.some((p) => p.latin === l && p.cjk === c)) return;
+    out.push({ latin: l, cjk: c });
+  };
+  for (const m of text.matchAll(ALIAS_LATIN_FIRST_RE)) push(m[1] ?? '', m[2] ?? '');
+  for (const m of text.matchAll(ALIAS_CJK_FIRST_RE)) push(m[2] ?? '', m[1] ?? '');
+  return out;
+}
+
+export function extractMergeKeys(rawTitle: string): string[] {
+  const title = normalizeDedupSynonyms(rawTitle);
   const keys: string[] = [];
   const addKey = (k: string) => {
     if (isValidKey(k) && !keys.includes(k)) keys.push(k);
@@ -121,12 +166,25 @@ export function clusterWoolItems(items: WoolItem[]): WoolItem[] {
     }
   };
 
+  // 第一轮：从所有条目的标题与描述/条件中学习中英双语别名映射（cjkKey -> latinKey）
+  const aliasMap = new Map<string, string>();
+  for (const item of items) {
+    const text = `${item.title} ${item.reward || ''} ${item.condition || ''}`;
+    for (const { latin, cjk } of extractAliasPairs(text)) {
+      const lKey = extractLatinKey(latin);
+      const cKey = extractCjkKey(cjk);
+      if (isValidKey(lKey) && isValidKey(cKey) && lKey !== cKey) {
+        aliasMap.set(cKey, lKey);
+      }
+    }
+  }
+
   const keyOwner = new Map<string, number>();
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    // 不同厂商且双方都有明确非未知厂商名时，僅在去重键完全一致且同源/跨社区时合并
     const keys = extractMergeKeys(item.title);
-    for (const k of keys) {
+    for (const rawKey of keys) {
+      const k = aliasMap.get(rawKey) ?? rawKey;
       const scopedKey = `${item.category}::${k}`;
       const prev = keyOwner.get(scopedKey);
       if (prev !== undefined) {
