@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-06T03:50:47.621Z",
+  "fetchedAt": "2026-12-06T21:18:50.301Z",
   "count": 111,
   "stats": {
     "unknownVendorCount": 0,
@@ -47,7 +47,7 @@
       "publishedAt": "2026-12-03T16:00:00.000Z",
       "createdAt": "2026-12-03T16:00:00.000Z",
       "updatedAt": "2026-12-03T16:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-epic-free",
       "sourceName": "Epic Games",

@@ -1,12 +1,12 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-06T03:50:47.621Z",
+  "fetchedAt": "2026-12-06T21:18:50.301Z",
   "count": 100,
   "items": [
     {
       "id": "fli-2793abcf",
-      "title": "[OpenAI] OpenAI和Anthropic关于密码学近期进展的联合声明",
+      "title": "[OpenAI] OpenAI 与 Anthropic 关于密码学近期进展的联合声明",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -78,7 +78,7 @@
     },
     {
       "id": "fli-3680bd6b",
-      "title": "[Together AI] StepFun Step 5 API：定价、上下文窗口和代码",
+      "title": "[Together AI] StepFun Step 5 API：定价、上下文窗口与代码",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -259,7 +259,7 @@
     },
     {
       "id": "fli-73fc6031",
-      "title": "[Inference.net] OpenRouter 替代方案：直连的 Serverless 推理提供商",
+      "title": "[Inference.net] OpenRouter 替代方案：直接 serverless inference 服务商",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -295,7 +295,7 @@
     },
     {
       "id": "fli-5afc21c5",
-      "title": "[OpenAI] 扩大加州公务员的人工智能使用范围",
+      "title": "[OpenAI] 让加州公务员更广泛地使用 AI",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -331,7 +331,7 @@
     },
     {
       "id": "fli-1c61b052",
-      "title": "[OpenAI] Sierra 在 2 天内完成了 Codex 3 个月的工作",
+      "title": "[OpenAI] Sierra 借助 Codex 在 2 天内完成 3 个月的工作",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -511,7 +511,7 @@
     },
     {
       "id": "fli-53a05550",
-      "title": "[Hugging Face] 欢迎Qwen 4：尖端智能设备",
+      "title": "[Hugging Face] 欢迎 Qwen 4：端侧前沿智能",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -655,7 +655,7 @@
     },
     {
       "id": "fli-576c65ad",
-      "title": "[OpenRouter] OpenRouter 的后量子密码学方法",
+      "title": "[OpenRouter] OpenRouter 的后量子密码学方案",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -691,7 +691,7 @@
     },
     {
       "id": "fli-44377485",
-      "title": "[Inference.net] DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 Agent",
+      "title": "[Inference.net] DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -763,7 +763,7 @@
     },
     {
       "id": "fli-2cb286ca",
-      "title": "[OpenAI] 我们如何衡量一致性",
+      "title": "[OpenAI] 我们如何衡量 alignment",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -799,7 +799,7 @@
     },
     {
       "id": "fli-0947d8e8",
-      "title": "[OpenAI] Intuit 和 OpenAI 构建 NightFalcon 以保护复杂的工作流程",
+      "title": "[OpenAI] Intuit 与 OpenAI 构建 NightFalcon，保障复杂工作流安全",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -835,7 +835,7 @@
     },
     {
       "id": "fli-5064d0fd",
-      "title": "[OpenAI] Pillsbury 正在重新考虑获取其集体法律知识的途径",
+      "title": "[OpenAI] Pillsbury 正在重新思考如何获取全所积累的法律知识",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "fli-5f7a8e2a",
-      "title": "[Mistral AI] 介绍Mistral碰撞动力学。",
+      "title": "[Mistral AI] 推出 Mistral Crash Dynamics。",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1051,7 +1051,7 @@
     },
     {
       "id": "fli-06005e48",
-      "title": "[Meta Llama] Muse Charm，首款专为您的 Muse 打造的设备",
+      "title": "[Meta Llama] 认识 Muse Charm：首款专为你的 Muse 打造的设备",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "fli-450e2507",
-      "title": "[Hugging Face] Molmo 3: Bringing 3D understanding and grounding to an open…",
+      "title": "[Hugging Face] Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1123,7 +1123,7 @@
     },
     {
       "id": "fli-1fb7b978",
-      "title": "[Hugging Face] VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "title": "[Hugging Face] VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1159,14 +1159,14 @@
     },
     {
       "id": "fli-0262c76e",
-      "title": "[OpenRouter] RAG 与 MCP：您的代理应该使用哪一种？",
+      "title": "[OpenRouter] RAG 与 MCP：你的 agent 应该用哪一种？",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
       "condition": null,
       "category": "AI 与大模型",
-      "claimMethod": "注册认证",
-      "obtainMode": "promo",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
       "verificationStatus": "未核验",
       "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
       "expiresAt": null,
@@ -1231,14 +1231,14 @@
     },
     {
       "id": "fli-2e83cb87",
-      "title": "[OpenRouter] 文本到 SQL 代理：它的工作原理以及它的准确性的原因",
+      "title": "[OpenRouter] Text-to-SQL Agent：工作原理与准确性的关键",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
       "condition": null,
       "category": "AI 与大模型",
-      "claimMethod": "注册认证",
-      "obtainMode": "promo",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
       "verificationStatus": "未核验",
       "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
       "expiresAt": null,
@@ -1267,7 +1267,7 @@
     },
     {
       "id": "fli-71d4e9cd",
-      "title": "[OpenAI] 对前沿情报的需求",
+      "title": "[OpenAI] 对前沿智能的需求",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1303,7 +1303,7 @@
     },
     {
       "id": "fli-6aa4264f",
-      "title": "[OpenAI] Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片",
+      "title": "[OpenAI] Leave a Nest 的 CIO 如何借助自己的 dot 发现一页内容过时的幻灯片",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1339,7 +1339,7 @@
     },
     {
       "id": "fli-75b2206c",
-      "title": "[OpenAI] OpenAI 和 Salesforce 扩大合作伙伴关系，将 Salesforce 工作流程引入 ChatGPT 和 d…",
+      "title": "[OpenAI] OpenAI 与 Salesforce 扩大合作，将 Salesforce 工作流程引入 ChatGPT 和 dots",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1447,7 +1447,7 @@
     },
     {
       "id": "fli-61b0e3cf",
-      "title": "[OpenAI] Momentic 构建可适应产品变化的软件测试",
+      "title": "[OpenAI] Momentic 构建随产品变化而调整的软件测试",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1843,7 +1843,7 @@
     },
     {
       "id": "fli-5632f469",
-      "title": "[Meta Llama] 使用 Instagram 建立您的 Facebook 约会资料",
+      "title": "[Meta Llama] 用 Instagram 打造你的 Facebook Dating 个人资料",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -1915,7 +1915,7 @@
     },
     {
       "id": "fli-7e87d500",
-      "title": "[Hugging Face] Voice Code Bench 加入开放 ASR 排行榜",
+      "title": "[Hugging Face] Voice Code Bench 加入 Open ASR Leaderboard",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -2960,14 +2960,14 @@
     },
     {
       "id": "fli-4b5c40e2",
-      "title": "[Hugging Face] 完全在 Hub 上评估代理",
+      "title": "[Hugging Face] 完全在 Hub 上评测 agent",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
       "condition": null,
       "category": "AI 与大模型",
-      "claimMethod": "注册认证",
-      "obtainMode": "promo",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
       "verificationStatus": "未核验",
       "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
       "expiresAt": null,

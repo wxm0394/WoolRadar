@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-06T03:50:47.621Z",
+  "fetchedAt": "2026-12-06T21:18:50.301Z",
   "count": 5,
   "sources": [
     {
@@ -10,7 +10,7 @@
       "type": "额度/活动变化",
       "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
       "entryCount": 98,
-      "fetchedAt": "2026-12-06T03:50:47.621Z"
+      "fetchedAt": "2026-12-06T21:18:50.301Z"
     },
     {
       "id": "src-openrouter-free",
@@ -18,7 +18,7 @@
       "type": "LLM 官方 API",
       "url": "https://openrouter.ai/api/v1/models",
       "entryCount": 12,
-      "fetchedAt": "2026-12-06T03:50:47.621Z"
+      "fetchedAt": "2026-12-06T21:18:50.301Z"
     },
     {
       "id": "src-epic-free",
@@ -26,7 +26,7 @@
       "type": "游戏/数字福利",
       "url": "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN",
       "entryCount": 1,
-      "fetchedAt": "2026-12-06T03:50:47.621Z"
+      "fetchedAt": "2026-12-06T21:18:50.301Z"
     },
     {
       "id": "src-reddit-multi",
@@ -34,7 +34,7 @@
       "type": "社区实测线索",
       "url": "https://www.reddit.com/r/FreeGameFindings/new.json?limit=20",
       "entryCount": 0,
-      "fetchedAt": "2026-12-06T03:50:47.621Z"
+      "fetchedAt": "2026-12-06T21:18:50.301Z"
     },
     {
       "id": "src-fli-news",
@@ -42,7 +42,7 @@
       "type": "厂商新闻",
       "url": "https://free-llm-intel.aishort.top/feeds/llm-news-all.xml",
       "entryCount": 100,
-      "fetchedAt": "2026-12-06T03:50:47.621Z"
+      "fetchedAt": "2026-12-06T21:18:50.301Z"
     }
   ]
 }
