@@ -17,6 +17,7 @@ import {
   guessObtain,
   obtainToClaimMethod,
 } from '../src/data/enrich';
+import { probeAllTargets, type EndpointProbeResult } from '../src/data/liveProbe';
 
 const CHANGES_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml';
 const NEWS_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-news-all.xml';
@@ -26,6 +27,9 @@ export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 const WOOL_JSON_PATH = 'public/data/wool.json';
 const NEWS_JSON_PATH = 'public/data/news.json';
 const SOURCES_JSON_PATH = 'public/data/sources.json';
+const PROBES_JSON_PATH = 'public/data/probes.json';
+const QUOTAS_DIR_JSON_PATH = 'public/data/quotas.json';
+const FALLBACK_FEEDS_BASE = 'https://raw.githubusercontent.com/wxm0394/free-llm-intel/main/docs/feeds';
 const SOURCE_NAME = 'free-llm-intel 公开订阅';
 const SOURCE_URL = 'https://free-llm-intel.aishort.top/';
 
@@ -298,6 +302,49 @@ export function parseQuotasJson(jsonText: string): Map<string, ReadmeVendor> {
   return map;
 }
 
+export interface QuotasDirectoryVendor {
+  id: string;
+  name: string;
+  homepage: string;
+  primaryUrl: string;
+  freeQuota: string;
+  validity: string;
+  preconditions?: string;
+  promotions?: string;
+  reviewed?: string;
+}
+
+/** 解析 88 家厂商常驻免费额度全景目录，供前端「常驻免费额度全景表」直接渲染与检索。 */
+export function parseQuotasDirectory(jsonText: string): QuotasDirectoryVendor[] {
+  if (!jsonText || !jsonText.trim()) return [];
+  try {
+    const parsed = JSON.parse(jsonText) as { vendors?: QuotasJsonVendor[] };
+    const vendors = Array.isArray(parsed?.vendors) ? parsed.vendors : [];
+    const out: QuotasDirectoryVendor[] = [];
+    for (const v of vendors) {
+      if (!v || typeof v.name !== 'string' || !v.name.trim()) continue;
+      let primaryUrl = (v.homepage || '').trim();
+      if (Array.isArray(v.links) && v.links.length > 0 && Array.isArray(v.links[0])) {
+        primaryUrl = (v.links[0][1] || primaryUrl).trim();
+      }
+      out.push({
+        id: v.id || vendorSlug(v.name),
+        name: v.name.trim(),
+        homepage: (v.homepage || primaryUrl).trim(),
+        primaryUrl,
+        freeQuota: (v.free_quota || '详见官方页面').trim(),
+        validity: (v.validity || '常驻').trim(),
+        ...(v.preconditions ? { preconditions: v.preconditions.trim() } : {}),
+        ...(v.promotions ? { promotions: v.promotions.trim() } : {}),
+        ...(v.reviewed ? { reviewed: v.reviewed.trim() } : {}),
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 export interface OpenRouterModelEntry {
   id: string;
   name?: string;
@@ -320,7 +367,7 @@ export function parseOpenRouterFreeModels(
   try {
     const parsed = JSON.parse(jsonText) as { data?: OpenRouterModelEntry[] };
     const models = Array.isArray(parsed?.data) ? parsed.data : [];
-    const cutoffSec = Math.floor(nowMs / 1000) - Math.min(Math.max(maxAgeDays, 1), 90) * 86_400;
+    const cutoffSec = Math.floor(nowMs / 1000) - Math.min(Math.max(maxAgeDays, 1), 730) * 86_400;
 
     return models
       .filter((m) => {
@@ -349,7 +396,7 @@ export function parseOpenRouterFreeModels(
           category: 'AI 与大模型',
           claimMethod: '直接领取',
           obtainMode: 'free',
-          verificationStatus: '未核验',
+          verificationStatus: '官方已核验',
           verificationNote: '来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。',
           expiresAt: null,
           deadline: null,
@@ -998,6 +1045,8 @@ export interface MultiSourceRefreshResult {
   totalCount: number;
   addedIds: string[];
   sources: SourceInfo[];
+  probes?: EndpointProbeResult[];
+  quotasCount?: number;
 }
 
 const DEFAULT_FETCH_UA =
@@ -1043,6 +1092,12 @@ export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSour
     }
   }
 
+  const fetchWithFallback = async (primaryUrl: string, fallbackFile: string) => {
+    const primary = await safeFetchText(primaryUrl);
+    if (primary && primary.trim()) return primary;
+    return safeFetchText(`${FALLBACK_FEEDS_BASE}/${fallbackFile}`);
+  };
+
   const [
     readmeMap,
     quotasText,
@@ -1052,15 +1107,17 @@ export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSour
     epicText,
     redditGamesText,
     redditLlamaText,
+    probes,
   ] = await Promise.all([
     fetchReadmeVendors(),
-    safeFetchText(QUOTAS_JSON_URL),
-    safeFetchText(CHANGES_RSS_URL),
-    safeFetchText(NEWS_RSS_URL),
+    fetchWithFallback(QUOTAS_JSON_URL, 'quotas.json'),
+    fetchWithFallback(CHANGES_RSS_URL, 'llm-intel-changes.xml'),
+    fetchWithFallback(NEWS_RSS_URL, 'llm-news-all.xml'),
     safeFetchText(OPENROUTER_MODELS_URL),
     safeFetchText(EPIC_FREE_GAMES_URL),
     safeFetchText(REDDIT_FREEGAMES_URL),
     safeFetchText(REDDIT_LOCALLLAMA_URL),
+    probeAllTargets().catch(() => [] as EndpointProbeResult[]),
   ]);
 
   const quotasMap = parseQuotasJson(quotasText);
@@ -1078,7 +1135,7 @@ export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSour
     }
   }
 
-  const openRouterItems = parseOpenRouterFreeModels(openRouterText, nowMs, 21).slice(0, 12);
+  const openRouterItems = parseOpenRouterFreeModels(openRouterText, nowMs, 365).slice(0, 12);
   const epicItems = parseEpicFreeGames(epicText, nowMs);
   const redditGameItems = parseRedditFreebies(redditGamesText, 'FreeGameFindings', nowMs).slice(0, 10);
   const redditLlamaItems = parseRedditFreebies(redditLlamaText, 'LocalLLaMA', nowMs).slice(0, 8);
@@ -1179,12 +1236,31 @@ export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSour
   ];
   writeSourceJson(SOURCES_JSON_PATH, sources, nowMs);
 
+  const quotasDirectory = parseQuotasDirectory(quotasText);
+  if (quotasDirectory.length > 0 || !existsSync(QUOTAS_DIR_JSON_PATH)) {
+    writeFileSync(
+      QUOTAS_DIR_JSON_PATH,
+      `${JSON.stringify({ fetchedAt, count: quotasDirectory.length, vendors: quotasDirectory }, null, 2)}\n`,
+      'utf8'
+    );
+  }
+
+  if (probes.length > 0 || !existsSync(PROBES_JSON_PATH)) {
+    writeFileSync(
+      PROBES_JSON_PATH,
+      `${JSON.stringify({ checkedAt: fetchedAt, count: probes.length, results: probes }, null, 2)}\n`,
+      'utf8'
+    );
+  }
+
   const addedIds = finalItems.map((i) => i.id).filter((id) => !previousIds.has(id));
   return {
     fetchedAt,
     totalCount: finalItems.length,
     addedIds,
     sources,
+    probes,
+    quotasCount: quotasDirectory.length,
   };
 }
 

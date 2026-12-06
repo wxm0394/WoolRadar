@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-06T03:50:47.621Z",
+  "count": 8,
+  "results": [
+    {
+      "id": "probe-openrouter",
+      "vendorName": "OpenRouter",
+      "url": "https://openrouter.ai/api/v1/models",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 591,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 200 (591ms)"
+    },
+    {
+      "id": "probe-mistral",
+      "vendorName": "Mistral AI",
+      "url": "https://api.mistral.ai/v1/models",
+      "status": "online",
+      "httpStatus": 401,
+      "latencyMs": 508,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 401 (508ms)"
+    },
+    {
+      "id": "probe-groq",
+      "vendorName": "Groq",
+      "url": "https://api.groq.com/openai/v1/models",
+      "status": "online",
+      "httpStatus": 401,
+      "latencyMs": 645,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 401 (645ms)"
+    },
+    {
+      "id": "probe-gemini",
+      "vendorName": "Google Gemini",
+      "url": "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 292,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 200 (292ms)"
+    },
+    {
+      "id": "probe-siliconflow",
+      "vendorName": "SiliconFlow 硅基流动",
+      "url": "https://api.siliconflow.cn/v1/models",
+      "status": "online",
+      "httpStatus": 401,
+      "latencyMs": 914,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 401 (914ms)"
+    },
+    {
+      "id": "probe-cerebras",
+      "vendorName": "Cerebras",
+      "url": "https://api.cerebras.ai/v1/models",
+      "status": "online",
+      "httpStatus": 403,
+      "latencyMs": 811,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 403 (811ms)"
+    },
+    {
+      "id": "probe-nvidia",
+      "vendorName": "NVIDIA NIM",
+      "url": "https://integrate.api.nvidia.com/v1/models",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 733,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 200 (733ms)"
+    },
+    {
+      "id": "probe-epic",
+      "vendorName": "Epic Games",
+      "url": "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 454,
+      "checkedAt": "2026-12-06T03:50:47.709Z",
+      "note": "HTTP 200 (454ms)"
+    }
+  ]
+}
