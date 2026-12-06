@@ -7,7 +7,17 @@ import type { AddressInfo } from 'node:net';
 import {
   parseEpicFreeGames,
   parseRedditFreebies,
+  parseQuotasDirectory,
 } from '../../scripts/fetch-source';
+import {
+  expandBilingualQueryTerms,
+  filterAndSortWoolItems,
+} from './woolData';
+import {
+  mapWoolItemToFleetResource,
+  buildFleetCurlCommand,
+  DEFAULT_FLEET_SERVER_URL,
+} from './fleetBridge';
 import {
   classifyHttpProbeStatus,
   matchProbeForWoolItem,
@@ -300,4 +310,72 @@ test('freebie-radar v1.3.0 同步升级：REVOKED_FREE 拦截、否定条件消�
   const clustered = clusterWoolItems([itemEn, itemCn]);
   assert.equal(clustered.length, 1);
   assert.equal(clustered[0].dupCount, 2);
+});
+
+test('P0/P1/P2 升级：88 家常驻目录解析、中英双语互通检索与 PVE Fleet 台账一键入库桥接', () => {
+  // 1. parseQuotasDirectory 解析结构化常驻免费额度目录
+  const dirList = parseQuotasDirectory(
+    JSON.stringify({
+      vendors: [
+        {
+          id: 'siliconflow',
+          name: 'SiliconFlow (硅基流动)',
+          homepage: 'https://siliconflow.cn/',
+          free_quota: '新用户注册赠 2000 万 Tokens',
+          validity: '长期有效',
+          preconditions: '手机号实名注册',
+          links: [['官方定价', 'https://siliconflow.cn/pricing']],
+        },
+      ],
+    })
+  );
+  assert.equal(dirList.length, 1);
+  assert.equal(dirList[0].id, 'siliconflow');
+  assert.equal(dirList[0].freeQuota, '新用户注册赠 2000 万 Tokens');
+  assert.equal(dirList[0].primaryUrl, 'https://siliconflow.cn/pricing');
+
+  // 2. expandBilingualQueryTerms + filterAndSortWoolItems 中英双语互通检索
+  const sfItem = makeTestItem({
+    id: 'sf-1',
+    title: '额度变化 · SiliconFlow：免费开放 Qwen2.5-7B 调用',
+    sourceName: 'SiliconFlow',
+    condition: '注册即享',
+  });
+  const gameItem = makeTestItem({
+    id: 'game-1',
+    title: 'Steam 喜加一：Bread & Fred 限时免费',
+    condition: '原价47的Bread & Fred，中文名面包和年糕',
+  });
+
+  const termsSf = expandBilingualQueryTerms('硅基流动', [sfItem, gameItem]);
+  assert.ok(termsSf.includes('siliconflow'));
+
+  const matchedSf = filterAndSortWoolItems(
+    [sfItem, gameItem],
+    { searchQuery: '硅基流动' },
+    '2026-12-05T00:00:00.000Z'
+  );
+  assert.equal(matchedSf.length, 1);
+  assert.equal(matchedSf[0].id, 'sf-1');
+
+  const matchedGame = filterAndSortWoolItems(
+    [sfItem, gameItem],
+    { searchQuery: '面包和年糕' },
+    '2026-12-05T00:00:00.000Z'
+  );
+  assert.equal(matchedGame.length, 1);
+  assert.equal(matchedGame[0].id, 'game-1');
+
+  // 3. mapWoolItemToFleetResource & buildFleetCurlCommand 生成 PVE 192.168.71.210:8080 入库载荷
+  const payload = mapWoolItemToFleetResource(sfItem);
+  assert.equal(payload.category, 'Tokens·API');
+  assert.equal(payload.status, '待领');
+  assert.ok(payload.name.includes('SiliconFlow'));
+
+  const curlCmd = buildFleetCurlCommand(payload, {
+    serverUrl: DEFAULT_FLEET_SERVER_URL,
+    adminKey: 'pve-secret-123',
+  });
+  assert.ok(curlCmd.includes('http://192.168.71.210:8080/api/v1/resources'));
+  assert.ok(curlCmd.includes('X-Admin-Key: pve-secret-123'));
 });

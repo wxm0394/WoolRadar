@@ -9,6 +9,60 @@ import {
 import { materializeSeedData } from './woolSeed';
 import type { EvidenceRecord } from './evidence';
 import type { EndpointProbeResult } from './liveProbe';
+import { extractAliasPairs } from './dedup';
+
+const BUILTIN_BILINGUAL_ALIASES: ReadonlyArray<readonly string[]> = [
+  ['硅基流动', 'siliconflow'],
+  ['阶跃星辰', 'stepfun'],
+  ['月之暗面', 'moonshot', 'kimi'],
+  ['通义千问', '阿里云', 'qwen', 'aliyun', 'dashscope'],
+  ['智谱', '智谱清言', 'zhipu', 'glm', 'bigmodel'],
+  ['火山引擎', '豆包', 'volcengine', 'doubao'],
+  ['深度求索', 'deepseek'],
+  ['百川智能', '百川', 'baichuan'],
+  ['零一万物', '01ai', 'yi'],
+  ['腾讯混元', '混元', 'hunyuan'],
+  ['百度千帆', '文心一言', 'qianfan', 'ernie'],
+  ['无问芯穹', 'infini', 'infinigence'],
+  ['商汤', '日日新', 'sensetime', 'sensenova'],
+  ['科大讯飞', '星火', 'iflytek', 'spark'],
+];
+
+/**
+ * 结合内置厂商中英词典与 extractAliasPairs 正文自学习别名对，
+ * 将搜索词扩展为双语等价词集合（如搜“硅基流动”同时匹配“siliconflow”，搜“面包和年糕”同时匹配“bread & fred”）。
+ */
+export function expandBilingualQueryTerms(query: string, items: WoolItem[] = []): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const terms = new Set<string>([q]);
+
+  for (const group of BUILTIN_BILINGUAL_ALIASES) {
+    if (group.some((alias) => alias.includes(q) || q.includes(alias))) {
+      for (const alias of group) {
+        terms.add(alias.toLowerCase());
+      }
+    }
+  }
+
+  for (const it of items) {
+    const pairs = extractAliasPairs(`${it.title}\n${it.condition || ''}\n${it.reward || ''}`);
+    for (const pair of pairs) {
+      const cjk = pair.cjk.toLowerCase();
+      const latin = pair.latin.toLowerCase();
+      const enTokens = latin.split(/[^a-z0-9]+/).filter((t) => t.length >= 3);
+      if (cjk.includes(q) || q.includes(cjk) || latin.includes(q) || enTokens.some((t) => t === q)) {
+        terms.add(cjk);
+        if (latin) terms.add(latin);
+        for (const t of enTokens) {
+          terms.add(t);
+        }
+      }
+    }
+  }
+
+  return Array.from(terms);
+}
 
 export type WoolCategory =
   | 'AI 与大模型'
@@ -327,6 +381,7 @@ export function filterAndSortWoolItems(
   } = criteria;
 
   const q = searchQuery.trim().toLowerCase();
+  const queryTerms = q ? expandBilingualQueryTerms(q, items) : [];
 
   const filtered = items.filter((item) => {
     if (category !== '全部' && item.category !== category) {
@@ -368,7 +423,7 @@ export function filterAndSortWoolItems(
       ]
         .join(' ')
         .toLowerCase();
-      if (!haystack.includes(q)) {
+      if (!queryTerms.some((term) => haystack.includes(term))) {
         return false;
       }
     }

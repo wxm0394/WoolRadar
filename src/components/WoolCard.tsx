@@ -46,6 +46,8 @@ interface WoolCardProps {
   isUpdated?: boolean;
   /** 展开详情时回调，用于淡化新增/已更新标记 */
   onViewed?: (id: string) => void;
+  /** 一键推送入库到 PVE fleet-management (http://192.168.71.210:8080/api/v1/resources) */
+  onPushToFleet?: (item: WoolItem) => void;
 }
 
 /** 按标点符号或空格截断文本，避免在词或数字中间截断，并保留完整金额。 */
@@ -80,6 +82,7 @@ export const WoolCard: React.FC<WoolCardProps> = ({
   isNew = false,
   isUpdated = false,
   onViewed,
+  onPushToFleet,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -553,6 +556,17 @@ export const WoolCard: React.FC<WoolCardProps> = ({
                 情报出处：暂无官方链接
               </span>
             </>
+          )}
+
+          {onPushToFleet && (
+            <button
+              type="button"
+              onClick={() => onPushToFleet(item)}
+              title="一键推送入库到家里 PVE LXC 110 Fleet Management 台账"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>⚡ 入库 PVE</span>
+            </button>
           )}
 
           <button

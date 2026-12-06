@@ -1,24 +1,48 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-05T03:23:03.882Z",
-  "count": 2,
+  "fetchedAt": "2026-12-06T03:50:47.621Z",
+  "count": 5,
   "sources": [
     {
       "id": "src-fli-changes",
-      "name": "免费额度/活动变化",
+      "name": "free-llm-intel 额度变化 & Quotas",
       "type": "额度/活动变化",
       "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
-      "entryCount": 95,
-      "fetchedAt": "2026-12-05T03:23:03.882Z"
+      "entryCount": 98,
+      "fetchedAt": "2026-12-06T03:50:47.621Z"
+    },
+    {
+      "id": "src-openrouter-free",
+      "name": "OpenRouter 官方零费率模型 (:free)",
+      "type": "LLM 官方 API",
+      "url": "https://openrouter.ai/api/v1/models",
+      "entryCount": 12,
+      "fetchedAt": "2026-12-06T03:50:47.621Z"
+    },
+    {
+      "id": "src-epic-free",
+      "name": "Epic Games 官方周免喜加一",
+      "type": "游戏/数字福利",
+      "url": "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN",
+      "entryCount": 1,
+      "fetchedAt": "2026-12-06T03:50:47.621Z"
+    },
+    {
+      "id": "src-reddit-multi",
+      "name": "Reddit (r/FreeGameFindings & r/LocalLLaMA)",
+      "type": "社区实测线索",
+      "url": "https://www.reddit.com/r/FreeGameFindings/new.json?limit=20",
+      "entryCount": 0,
+      "fetchedAt": "2026-12-06T03:50:47.621Z"
     },
     {
       "id": "src-fli-news",
-      "name": "厂商新闻",
+      "name": "LLM 厂商新闻动态",
       "type": "厂商新闻",
       "url": "https://free-llm-intel.aishort.top/feeds/llm-news-all.xml",
       "entryCount": 100,
-      "fetchedAt": "2026-12-05T03:23:03.882Z"
+      "fetchedAt": "2026-12-06T03:50:47.621Z"
     }
   ]
 }

@@ -1,9 +1,9 @@
 /**
  * LLM 与免费福利端点实时存活与延迟探测器（借鉴 wxm0394/free-tier-probe 与 Switchyard）
  *
- * 在 VPS 服务端（如法国 France-2 节点）定时对主流免费 API 端点发起轻量探测，
+ * 在 VPS 服务端（如法国 France-2 节点）或采集流水线中对主流免费 API 端点发起轻量探测，
  * 判断端点当前是否存活（online）、限流（rate_limited，HTTP 429）或不可达（offline），
- * 并测量真实 HTTP 响应延迟（latencyMs）。
+ * 并测量真实 HTTP 响应延迟（latencyMs）。同时支持静态 GitHub Pages 下的浏览器端 CORS 实时测速。
  */
 
 export type ProbeStatus = 'online' | 'rate_limited' | 'offline';
@@ -15,6 +15,8 @@ export interface ProbeTarget {
   matchKeywords: string[];
   url: string;
   method?: 'GET' | 'HEAD';
+  /** 是否支持浏览器端直接跨域 CORS 探测（用于 GitHub Pages 静态模式） */
+  corsFriendly?: boolean;
 }
 
 export interface EndpointProbeResult {
@@ -34,6 +36,7 @@ export const PROBE_TARGETS: ProbeTarget[] = [
     vendorName: 'OpenRouter',
     matchKeywords: ['openrouter'],
     url: 'https://openrouter.ai/api/v1/models',
+    corsFriendly: true,
   },
   {
     id: 'probe-mistral',
@@ -52,6 +55,7 @@ export const PROBE_TARGETS: ProbeTarget[] = [
     vendorName: 'Google Gemini',
     matchKeywords: ['gemini', 'google ai', 'ai studio'],
     url: 'https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta',
+    corsFriendly: true,
   },
   {
     id: 'probe-siliconflow',
@@ -157,6 +161,59 @@ export async function probeAllTargets(
 ): Promise<EndpointProbeResult[]> {
   const nowIso = new Date().toISOString();
   return Promise.all(targets.map((t) => probeSingleTarget(t, timeoutMs, nowIso)));
+}
+
+/**
+ * 浏览器端 CORS 友好端点实时探测（供静态 GitHub Pages 点击“立即多源刷新”时更新真实延迟），
+ * 并与静态快照 `public/data/probes.json` 的结果合并。
+ */
+export async function probeBrowserCorsTargets(
+  existingResults: EndpointProbeResult[] = [],
+  targets: ProbeTarget[] = PROBE_TARGETS,
+  timeoutMs = 4500
+): Promise<EndpointProbeResult[]> {
+  const corsTargets = targets.filter((t) => t.corsFriendly);
+  const nowIso = new Date().toISOString();
+  const liveList = await Promise.all(
+    corsTargets.map(async (t) => {
+      const start = Date.now();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(t.url, {
+          method: 'GET',
+          signal: controller.signal,
+          cache: 'no-store',
+        });
+        const latencyMs = Math.max(1, Date.now() - start);
+        const status = classifyHttpProbeStatus(res.status);
+        return {
+          id: t.id,
+          vendorName: t.vendorName,
+          url: t.url,
+          status,
+          httpStatus: res.status,
+          latencyMs,
+          checkedAt: nowIso,
+          note: `Browser CORS HTTP ${res.status} (${latencyMs}ms)`,
+        } satisfies EndpointProbeResult;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  const merged = new Map<string, EndpointProbeResult>(
+    existingResults.map((r) => [r.id, r])
+  );
+  for (const item of liveList) {
+    if (item && item.status === 'online') {
+      merged.set(item.id, item);
+    }
+  }
+  return Array.from(merged.values());
 }
 
 /** 根据条目标题或来源名称匹配对应的端点探测结果。 */
