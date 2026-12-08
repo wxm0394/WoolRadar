@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-07T09:51:59.205Z",
+  "fetchedAt": "2026-12-08T02:59:39.453Z",
   "count": 111,
   "stats": {
     "unknownVendorCount": 0,
@@ -590,7 +590,7 @@
       "publishedAt": "2026-12-05T00:00:00.000Z",
       "createdAt": "2026-12-05T00:00:00.000Z",
       "updatedAt": "2026-12-05T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-cohere",
       "sourceName": "Cohere",
