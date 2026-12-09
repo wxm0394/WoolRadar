@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T00:07:16.549Z",
+  "fetchedAt": "2026-12-09T12:49:10.724Z",
   "count": 88,
   "vendors": [
     {
@@ -132,7 +132,7 @@
       "validity": "官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。",
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
       "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "longcat_meituan",
@@ -154,7 +154,7 @@
       "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
       "preconditions": "手机号注册（免费模型无需付费即可调用）",
       "promotions": "官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。",
-      "reviewed": "2026-11-26"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "streamlake",
@@ -195,10 +195,10 @@
       "homepage": "https://platform.mosi.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "两款 MOSS-VL 视觉模型限时 0 积分，官方未公布截止日",
+      "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；API 限时 6 折优惠预计于 12 月 14 日恢复原价计费",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "官方为 Nex-N2.6、实时交互、语音生成、音频转写和文生图列出限时六折价。",
-      "reviewed": "2026-12-04"
+      "promotions": "MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费。",
+      "reviewed": "2026-12-09"
     },
     {
       "id": "qiniu",
@@ -220,7 +220,7 @@
       "validity": "不适用（无公开赠送政策）",
       "preconditions": "注册账号并绑定手机号；按量付费",
       "promotions": "提供 Token Plan 订阅套餐（ppio.com/token-plan）；“初创扶持最高 10 万元”在官方页面无记载，不予采信。",
-      "reviewed": "2026-11-16"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "china_telecom_tianyi",
@@ -252,7 +252,7 @@
       "validity": "体验金以控制台到账信息为准；Mem360 为限时免费",
       "preconditions": "360 账号注册并完成实名认证",
       "promotions": "集成 360 搜索增强能力；模型与价格以 /open/models 页面实时列表为准。",
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "modelscope",
@@ -305,7 +305,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "xai_grok",
@@ -349,7 +349,7 @@
       "validity": "PRO 会员额度**按月发放**；免费用户无额度",
       "preconditions": "注册 Hugging Face 账号并生成 Access Token，免信用卡",
       "promotions": "PRO 会员 **$9/月**，含每月 **$2** 通用推理额度（免费额度的 20 倍）。",
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "openrouter",
@@ -371,7 +371,7 @@
       "validity": "**每日 UTC 0 点重置**",
       "preconditions": "注册 Cloudflare 账号即可使用，免绑卡",
       "promotions": "与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "cohere",
@@ -434,10 +434,10 @@
       "homepage": "https://fireworks.ai/",
       "primaryUrl": "https://app.fireworks.ai/settings/users/api-keys",
       "freeQuota": "原新账号 $1 试用赠额已取消。",
-      "validity": "Muse Glimmer 30B 免费训练活动截至 2026 年 12 月 7 日",
+      "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "preconditions": "参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "deepinfra",
@@ -501,7 +501,7 @@
       "validity": "免费层**按月重置**",
       "preconditions": "邮箱注册获取 API Key",
       "promotions": "面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "relace",
@@ -563,11 +563,11 @@
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/pricing/",
-      "freeQuota": "**$0 免费档给的是观测额度，不是推理额度**：含 **100 万 Gateway 请求**（指 LLM 流量的 tracing/trace 上报）、**30 req/min**、**1 seat**、**14 天数据留存**；官方 ToS 原文「To use non-free aspects of the Service, you must provide ... at least one (1) current, valid payment card」——免费档不需信用卡",
+      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及 Inference Pass 订阅（$20/月起），未提供免费层或新用户试用赠额。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
       "promotions": "Growth 档含 $50 一次性开户赠金；免费档本身无额外活动。",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "ncompass",
@@ -661,7 +661,7 @@
       "validity": "探索额度 **6 个月**；Always Free 永久",
       "preconditions": "注册 AWS 账号并绑定信用卡；控制台开通 Model Access",
       "promotions": "**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "azure_openai",
@@ -716,7 +716,7 @@
       "validity": "Startup Program 获批赠额自发放起 6 个月有效。普通账户试用期限未从现行官方资料确认。",
       "preconditions": "注册账号；Startup Program 需申请审核",
       "promotions": "Startup Program 需申请；获批后专用部署或训练最高 $25,000，Model APIs 最高 $2,500。",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "modal",
@@ -727,7 +727,7 @@
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "modular_cloud",
@@ -812,7 +812,7 @@
       "validity": "国内站体验版积分按月发放；国际版 Free 积分按月 + 每日活跃奖励按日领；WorkBuddy 新用户试用积分两周有效、每日基础积分按日重置",
       "preconditions": "国内站 codebuddy.cn 腾讯系账号登录；WorkBuddy 国际版 GitHub OAuth 注册，登录后自动建号并发试用积分",
       "promotions": "付费档连续包年 5.6 折；标准版 ¥70/月（原 ¥99）、高级版 ¥140（原 ¥199）限免期价格以页面为准",
-      "reviewed": "2026-11-22"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "trae",

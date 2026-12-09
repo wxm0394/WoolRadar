@@ -1,26 +1,26 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-09T00:07:16.549Z",
-  "count": 111,
+  "fetchedAt": "2026-12-09T12:49:10.724Z",
+  "count": 114,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 4,
     "kindCount": {
-      "deal": 54,
-      "price_change": 43,
+      "deal": 56,
+      "price_change": 44,
       "change": 14,
       "news": 0
     },
     "directionCount": {
-      "positive": 57,
-      "negative": 44,
+      "positive": 58,
+      "negative": 46,
       "neutral": 10
     },
     "kindPct": {
       "deal": 49,
       "price_change": 39,
-      "change": 13,
+      "change": 12,
       "news": 0
     },
     "directionPct": {
@@ -497,6 +497,117 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true
+    },
+    {
+      "id": "fli-7719e774",
+      "title": "额度变化 · 复旦 MOSS (MOSI)：新增 MOSS-Live-1.1 实时音视频对话模型限时免费（0 积分/分钟），公布 6 折优惠预计 12 月 14 日恢复原价，并明确跨模型共享 RPM 70、RPD 30,000 限流指标。",
+      "reward": "新增 MOSS-Live-1.1 实时音视频对话模型限时免费（0 积分/分钟），公布 6 折优惠预计 12 月 14 日恢复原价，并明确跨模型共享 RPM 70",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-moss-mosi",
+      "sourceName": "复旦 MOSS (MOSI)",
+      "sourceUrl": "https://platform.moss.cn/docs/models",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "复旦 MOSS (MOSI)",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#18-复旦-moss-mosi",
+      "linkText": "模型列表（官方全文，含计费标准）"
+    },
+    {
+      "id": "fli-019d2145",
+      "title": "额度变化 · Fireworks AI：限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用卡。",
+      "reward": "限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "支付与银行卡券",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-fireworks-ai",
+      "sourceName": "Fireworks AI",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Fireworks AI",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "positive",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#40-fireworks-ai",
+      "linkText": "定价说明"
+    },
+    {
+      "id": "fli-53293ead",
+      "title": "额度变化 · Inference.net：Inference.net 业务全面转型为 Serverless LLM API 平台，采用按量付费与 Inference Pass 订阅制（$20/月起），页面无任何免费额度或免费模型。",
+      "reward": "Inference.net 业务全面转型为 Serverless LLM API 平台，采用按量付费与 Inference Pass 订阅制（$20/月起），页",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "支付与银行卡券",
+      "claimMethod": "教育/开源资质",
+      "obtainMode": "trial",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-inference-net",
+      "sourceName": "Inference.net",
+      "sourceUrl": "https://inference.net/pricing/",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Inference.net",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
+      "linkText": "Pricing（免费档额度）"
     },
     {
       "id": "fli-1ee70536",
