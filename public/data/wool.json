@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-09T12:49:10.724Z",
+  "fetchedAt": "2026-12-10T04:11:19.620Z",
   "count": 114,
   "stats": {
     "unknownVendorCount": 0,
@@ -247,42 +247,6 @@
       "hasOfficialLink": true
     },
     {
-      "id": "or-6c6547fc",
-      "title": "额度变化 · OpenRouter：新增免费模型 Particle AI: Particle-1 (free)（1024K 上下文）",
-      "reward": "Particle AI: Particle-1 (free) 零费率调用（1024K 上下文）",
-      "estimatedValue": "$0/1M tokens",
-      "estimatedValueRmb": 0,
-      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
-      "category": "AI 与大模型",
-      "claimMethod": "直接领取",
-      "obtainMode": "free",
-      "verificationStatus": "官方已核验",
-      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
-      "expiresAt": null,
-      "deadline": null,
-      "publishedAt": "2026-10-28T17:18:13.000Z",
-      "createdAt": "2026-10-28T17:18:13.000Z",
-      "updatedAt": "2026-10-28T17:18:13.000Z",
-      "isNew": false,
-      "isUpdated": false,
-      "sourceId": "src-openrouter-free",
-      "sourceName": "OpenRouter",
-      "sourceUrl": "https://openrouter.ai/particle-ai/particle-1:free",
-      "steps": [
-        "登录 OpenRouter 获取 API Key",
-        "调用模型 ID: particle-ai/particle-1:free"
-      ],
-      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
-      "tags": [
-        "OpenRouter",
-        "免费模型",
-        "1024K 上下文"
-      ],
-      "kind": "deal",
-      "direction": "positive",
-      "hasOfficialLink": true
-    },
-    {
       "id": "or-3b754248",
       "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3.5 Super VL (free)（977K 上下文）",
       "reward": "NVIDIA: Nemotron 3.5 Super VL (free) 零费率调用（977K 上下文）",
@@ -493,6 +457,42 @@
         "OpenRouter",
         "免费模型",
         "256K 上下文"
+      ],
+      "kind": "deal",
+      "direction": "positive",
+      "hasOfficialLink": true
+    },
+    {
+      "id": "or-70b41438",
+      "title": "额度变化 · OpenRouter：新增免费模型 Google: Lyria 3 Pro Preview（1024K 上下文）",
+      "reward": "Google: Lyria 3 Pro Preview 零费率调用（1024K 上下文）",
+      "estimatedValue": "$0/1M tokens",
+      "estimatedValueRmb": 0,
+      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "官方已核验",
+      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-03-30T21:48:06.000Z",
+      "createdAt": "2026-03-30T21:48:06.000Z",
+      "updatedAt": "2026-03-30T21:48:06.000Z",
+      "isNew": false,
+      "isUpdated": false,
+      "sourceId": "src-openrouter-free",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/google/lyria-3-pro-preview",
+      "steps": [
+        "登录 OpenRouter 获取 API Key",
+        "调用模型 ID: google/lyria-3-pro-preview"
+      ],
+      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
+      "tags": [
+        "OpenRouter",
+        "免费模型",
+        "1024K 上下文"
       ],
       "kind": "deal",
       "direction": "positive",
