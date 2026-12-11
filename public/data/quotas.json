@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T04:11:19.620Z",
+  "fetchedAt": "2026-12-11T06:38:13.281Z",
   "count": 88,
   "vendors": [
     {
@@ -77,7 +77,7 @@
       "validity": "注册赠金 **40 天**有效（自到账日起、先到期先扣）；TTS 系列与缓存写入为「**限时免费**」，官方未公布截止日",
       "preconditions": "¥5 注册权益仅限中国大陆账号，须首次完成实名认证。仅注册不发放。充值及购买套餐按平台认证规则。",
       "promotions": "Refer & Earn 长期活动（官方 2026-08-13 更新）：好友经邀请码注册并完成首笔 **Token Plan** 付费订阅后，邀请人得实付金额 **10%** 返利（Standard / Pro 年付与 Max 订阅为 **20%**，无 30 单上限），好友首单 **9 折**；另有 MiMo Claw 限时特惠 ¥14.9 / 月。",
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "tencent_hunyuan",
@@ -143,7 +143,7 @@
       "validity": "公开文档的 30 日有效期适用于购买的 Token 资源包；到账赠额按账户显示",
       "preconditions": "注册并登录开放平台（定价与资源包页需登录查看）",
       "promotions": "平台有“老带新”邀请活动入口，但奖励规则未在公开页面公示，以控制台内活动页为准。",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "siliconflow",
@@ -154,7 +154,7 @@
       "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
       "preconditions": "手机号注册（免费模型无需付费即可调用）",
       "promotions": "官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "streamlake",
@@ -241,7 +241,8 @@
       "freeQuota": "中国移动集团公告确认 MoMA 提供聚合模型服务，未披露新客或周期免费 API 额度。九天门户和帮助中心对未登录访问均返回 HTTP 401，无法核实账户权益。",
       "validity": "需登录控制台核实",
       "preconditions": "注册中国移动/移动云账号并完成实名认证",
-      "promotions": "面向行业开发者的赋能计划以官方公告为准。"
+      "promotions": "面向行业开发者的赋能计划以官方公告为准。",
+      "reviewed": "2026-12-10"
     },
     {
       "id": "zhinao_360",
@@ -252,7 +253,7 @@
       "validity": "体验金以控制台到账信息为准；Mem360 为限时免费",
       "preconditions": "360 账号注册并完成实名认证",
       "promotions": "集成 360 搜索增强能力；模型与价格以 /open/models 页面实时列表为准。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "modelscope",
@@ -316,7 +317,7 @@
       "validity": "以官方控制台活动为准",
       "preconditions": "注册 xAI 控制台并充值；X Premium+ 订阅含网页端 Grok 对话",
       "promotions": "部分模型 Batch 8 折；Priority Processing 2x；Grok Build 提供 API 与 CLI 智能体编码。",
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "mistral",
@@ -327,7 +328,7 @@
       "validity": "Vibe / Studio Free mode 的体验额度按月；API 端点价格和 Labs 可用性以实时文档为准",
       "preconditions": "邮箱注册并验证手机号",
       "promotions": "开放权重模型可下载；提供企业私有化部署；2026-09 宣布完成 €3B 融资。",
-      "reviewed": "2026-11-21"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "groq",
@@ -371,7 +372,7 @@
       "validity": "**每日 UTC 0 点重置**",
       "preconditions": "注册 Cloudflare 账号即可使用，免绑卡",
       "promotions": "与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "cohere",
@@ -426,7 +427,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "fireworks_ai",
@@ -435,9 +436,9 @@
       "primaryUrl": "https://app.fireworks.ai/settings/users/api-keys",
       "freeQuota": "原新账号 $1 试用赠额已取消。",
       "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
-      "preconditions": "参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。",
+      "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "deepinfra",
@@ -470,16 +471,16 @@
       "validity": "赠送积分用完即止（以账户页显示为准）",
       "preconditions": "API 需注册平台账号；开源权重自行下载部署",
       "promotions": "**Stability AI Community License**：年营收低于 **100 万美元** 的组织/个人可免费使用（含商用），超过需申请企业授权。",
-      "reviewed": "2026-10-20"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "ai21_labs",
       "name": "AI21 Labs",
       "homepage": "https://studio.ai21.com/",
       "primaryUrl": "https://www.ai21.com/",
-      "freeQuota": "原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。",
-      "validity": "对应的 Jamba API 已于 2026 年 8 月 9 日下线",
-      "reviewed": "2026-10-14"
+      "freeQuota": "$10 免费试用额度",
+      "validity": "7 天有效",
+      "reviewed": "2026-12-10"
     },
     {
       "id": "jina_ai",
@@ -523,7 +524,7 @@
       "validity": "限时免费期内有效（以官方后续公告为准）",
       "preconditions": "官网注册获取 API Key",
       "promotions": "面向软件工程的代码生成/改写模型，支持长上下文仓库级理解。",
-      "reviewed": "2026-10-14"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "mancer",
@@ -541,11 +542,11 @@
       "name": "Anyscale",
       "homepage": "https://www.anyscale.com/",
       "primaryUrl": "https://www.anyscale.com/pricing",
-      "freeQuota": "注册即送 **$100 Anyscale Credits**（官方 pricing 页原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动附带额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）",
+      "freeQuota": "主页标示最高可获 **$500 Credits**（原文：\"Get started with up to $500 credit\"）；定价页注册即送 **$100 Anyscale Credits**（原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）",
       "validity": "官方 pricing 页**未载明** $100 额度的有效期",
       "preconditions": "注册 Anyscale 账号，**需工作邮箱（work email）**；pricing 页未公示绑卡要求",
-      "promotions": "**KubeRay Connect 免费试用**（原文：\"KubeRay Connect now available with free trial\"），并配套 **$500 Credits for KubeRay**；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。",
-      "reviewed": "2026-11-17"
+      "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。",
+      "reviewed": "2026-12-10"
     },
     {
       "id": "inception_labs",
@@ -563,11 +564,11 @@
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/pricing/",
-      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及 Inference Pass 订阅（$20/月起），未提供免费层或新用户试用赠额。",
+      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（$9/月起含 $10 额度），未提供免费层或新用户试用赠额。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
       "promotions": "Growth 档含 $50 一次性开户赠金；免费档本身无额外活动。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "ncompass",
@@ -661,7 +662,7 @@
       "validity": "探索额度 **6 个月**；Always Free 永久",
       "preconditions": "注册 AWS 账号并绑定信用卡；控制台开通 Model Access",
       "promotions": "**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "azure_openai",
@@ -767,10 +768,10 @@
       "name": "Lightning AI (GPU 云 / Studio)",
       "homepage": "https://lightning.ai",
       "primaryUrl": "https://www.lightning.ai/pricing",
-      "freeQuota": "Free $0 档：**起步最多 30 credits**（官方口径 “30 free credits gets you ~50 GPU hours on interruptible machines”）；1 个免费常驻 Studio（24/7 运行、每 4 小时需重启一次）；最多 2 席、2 张并发 GPU、50GB 持久存储、32 核 CPU Studio",
-      "validity": "credits 为一次性起步额度，官方未公布其有效期与免费档结束日期；额度用尽后按秒计费",
+      "freeQuota": "Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储",
+      "validity": "常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启",
       "preconditions": "注册账号即可，Free 档明写 No credit card、No commitments；注册环节含手机号验证",
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "onkernel",
@@ -780,7 +781,7 @@
       "freeQuota": "free $0/月 + 用量费：**每月 $5 免费额度**、5 并发浏览器、live view、stealth mode（含验证码求解与 Kernel 托管住宅代理）、managed auth（3 connections）、session replays（1 天）、文件上传/下载、vaults & payments（3 vaults）",
       "validity": "每月 $5 额度；官方 FAQ 另写 “Your first $5 in usage is free”",
       "preconditions": "免绑卡注册（FAQ：“You can sign up without a credit card”）",
-      "reviewed": "2026-11-28"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "zilliz_cloud",
@@ -867,7 +868,7 @@
       "validity": "Free 档的具体刷新周期未由所核对的官方文档明确；付费计划的共享用量池每周刷新",
       "preconditions": "邮箱 / GitHub / Google 登录，无需付款方式",
       "promotions": "套餐重构为 Plus ($8/月)、高级版 ($30/月)、Super ($100/月)、Ultra ($200/月)；高级版及以上方提供云端智能体与按 API 标价的第三方模型",
-      "reviewed": "2026-10-14"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "kiro",
@@ -878,7 +879,7 @@
       "validity": "Free 档 $0/月、credits 按月计；页面 JSON-LD 标注 “Kiro Free” price 0",
       "preconditions": "社交账号或 AWS Builder ID 登录（升级付费档时首次登录发放试用）",
       "promotions": "首次升级 Pro 可获得当月剩余时间免订阅费和 500 试用 Credits；试用 Credits 有效期 12 个月；与 Kiro Free 每月 50 Credits 分开计算。",
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "zed",
