@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T06:38:13.281Z",
+  "fetchedAt": "2026-12-12T06:35:02.419Z",
   "count": 88,
   "vendors": [
     {
@@ -22,7 +22,7 @@
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
       "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "zhipu_glm",
@@ -284,7 +284,7 @@
       "validity": "网页免费版额度受每 5 小时与每周双重限制（Limited usage every 5 hours and every week）；API 测试额度以账户到账为准",
       "preconditions": "网页端注册账号即可；API 需绑定付款方式；**免费版不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”）",
       "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。",
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "openai",
@@ -306,7 +306,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "xai_grok",

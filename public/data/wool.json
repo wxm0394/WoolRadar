@@ -1,30 +1,30 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-11T06:38:13.281Z",
-  "count": 119,
+  "fetchedAt": "2026-12-12T06:35:02.419Z",
+  "count": 120,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 4,
     "kindCount": {
-      "deal": 59,
+      "deal": 60,
       "price_change": 46,
       "change": 14,
       "news": 0
     },
     "directionCount": {
       "positive": 58,
-      "negative": 51,
+      "negative": 52,
       "neutral": 10
     },
     "kindPct": {
       "deal": 50,
-      "price_change": 39,
+      "price_change": 38,
       "change": 12,
       "news": 0
     },
     "directionPct": {
-      "positive": 49,
+      "positive": 48,
       "negative": 43,
       "neutral": 8
     }
@@ -47,7 +47,7 @@
       "publishedAt": "2026-12-08T14:53:55.000Z",
       "createdAt": "2026-12-08T14:53:55.000Z",
       "updatedAt": "2026-12-08T14:53:55.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-openrouter-free",
       "sourceName": "OpenRouter",
@@ -463,6 +463,43 @@
       "hasOfficialLink": true
     },
     {
+      "id": "fli-28ea2908",
+      "title": "额度变化 · Google Gemini：限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。",
+      "reward": "限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-google-gemini",
+      "sourceName": "Google Gemini",
+      "sourceUrl": "https://aistudio.google.com/docs/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Google Gemini",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#28-google-gemini-google-ai-studio",
+      "linkText": "API 定价文档"
+    },
+    {
       "id": "fli-6aac74ef",
       "title": "额度变化 · Fireworks AI：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明",
       "reward": "官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明",
@@ -701,7 +738,7 @@
       "publishedAt": "2026-12-09T00:00:00.000Z",
       "createdAt": "2026-12-09T00:00:00.000Z",
       "updatedAt": "2026-12-09T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-moss-mosi",
       "sourceName": "复旦 MOSS (MOSI)",
@@ -738,7 +775,7 @@
       "publishedAt": "2026-12-09T00:00:00.000Z",
       "createdAt": "2026-12-09T00:00:00.000Z",
       "updatedAt": "2026-12-09T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-fireworks-ai",
       "sourceName": "Fireworks AI",
@@ -775,7 +812,7 @@
       "publishedAt": "2026-12-09T00:00:00.000Z",
       "createdAt": "2026-12-09T00:00:00.000Z",
       "updatedAt": "2026-12-09T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
