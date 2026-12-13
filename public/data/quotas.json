@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T06:35:02.419Z",
+  "fetchedAt": "2026-12-13T05:14:58.841Z",
   "count": 88,
   "vendors": [
     {
@@ -22,7 +22,7 @@
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
       "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
-      "reviewed": "2026-12-11"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "zhipu_glm",
@@ -66,7 +66,7 @@
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
       "preconditions": "注册火山引擎账号并完成实名认证",
       "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
-      "reviewed": "2026-10-30"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "xiaomi_mimo",
@@ -117,11 +117,11 @@
       "name": "科大讯飞星火 (Spark API)",
       "homepage": "https://xinghuo.xfyun.cn/",
       "primaryUrl": "https://xinghuo.xfyun.cn/sparkapi",
-      "freeQuota": "**无独立注册赠金**；Spark-X2.5-1.7B 标明“免费”，Spark-X2.5-4B 标明“限时免费”，Spark Lite 等模型在产品页支持“免费领取”",
+      "freeQuota": "**无独立注册赠金**；Spark-X2.5-1.7B 标明“免费”，Spark-X2.6-4B 标明“限时免费”，产品页支持“免费领取”",
       "validity": "Lite 免费额度以产品页领取规则为准（官方文档无“永久”字样）",
       "preconditions": "讯飞开放平台注册并实名认证",
       "promotions": "面向教育、政企与开发者提供专项适配；支持语音/多模态混合调用。",
-      "reviewed": "2026-10-20"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "iflytek_maas",
@@ -132,7 +132,7 @@
       "validity": "官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。",
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
       "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "longcat_meituan",
@@ -231,7 +231,7 @@
       "validity": "试用体验金与 tokens 有效期以试用中心规则为准",
       "preconditions": "实名认证天翼云账号",
       "promotions": "Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。",
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "china_mobile_moma",
@@ -295,7 +295,7 @@
       "validity": "免费测试请求为注册后一次性体验；额度政策以官方定价页为准",
       "preconditions": "注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额",
       "promotions": "符合条件的 ChatGPT Pro 和 Business 付费订阅可关联 API 组织领取当期赠额，随续订发放，有效期至本账期结束。Batch、提示缓存等按 API 定价规则。",
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "google_gemini",
@@ -306,7 +306,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-11"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "xai_grok",
@@ -361,7 +361,7 @@
       "validity": "免费请求额度按日刷新，具体模型随上游供给调整",
       "preconditions": "邮箱或 GitHub 登录创建 API Key，免信用卡",
       "promotions": "一个 API Key 统一切换全球多家模型厂商；购满 10 credits 可将免费模型日限提升至 1,000 次。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "cloudflare_workers_ai",
@@ -372,7 +372,7 @@
       "validity": "**每日 UTC 0 点重置**",
       "preconditions": "注册 Cloudflare 账号即可使用，免绑卡",
       "promotions": "与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "cohere",
@@ -394,7 +394,7 @@
       "validity": "按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限",
       "preconditions": "注册 NVIDIA 开发者账号",
       "promotions": "支持一键导出 NIM Docker 容器镜像本地部署；企业试用另见官方条款。",
-      "reviewed": "2026-10-20"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "meta_llama",
@@ -415,8 +415,8 @@
       "freeQuota": "**Free Trial 赠金制**：注册后得 **$5 免费额度**（添加验证付款方式后发放），**30 天有效**（官方定价页 “Get started with $5 in free credits”）",
       "validity": "**30 天**",
       "preconditions": "注册账号；$5 赠金需添加验证付款方式",
-      "promotions": "Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。",
-      "reviewed": "2026-11-29"
+      "promotions": "Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。",
+      "reviewed": "2026-12-12"
     },
     {
       "id": "together_ai",
@@ -427,7 +427,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "fireworks_ai",
@@ -438,7 +438,7 @@
       "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "deepinfra",
@@ -449,7 +449,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "nebius",
@@ -460,7 +460,7 @@
       "validity": "promo code 有效期以活动规则为准",
       "preconditions": "注册 Nebius 账户；若持有 ≥$25 的 promo code 无需绑卡即可激活，常规使用或持有 <$25 promo code 需绑卡",
       "promotions": "Startup program / Research grants 可申请（无公开金额）。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "stability_ai",
@@ -471,7 +471,7 @@
       "validity": "赠送积分用完即止（以账户页显示为准）",
       "preconditions": "API 需注册平台账号；开源权重自行下载部署",
       "promotions": "**Stability AI Community License**：年营收低于 **100 万美元** 的组织/个人可免费使用（含商用），超过需申请企业授权。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "ai21_labs",
@@ -554,21 +554,21 @@
       "homepage": "https://www.inceptionlabs.ai/",
       "primaryUrl": "https://docs.inceptionlabs.ai/get-started",
       "freeQuota": "新账号送 **1 亿 free tokens**（官方文档原文：\"Every new account includes **100 million free tokens** — **no payment details required**\"），超出后再到 Billing 添加付款方式",
-      "validity": "官方文档未载明免费额度的有效期",
+      "validity": "Mercury API 正在逐步关停下线，服务保持完全可用至 2026 年 12 月 28 日，该日期后将无法访问服务及数据",
       "preconditions": "注册 Inception Platform 账号；**免费额度阶段无需信用卡**",
       "promotions": "Mercury 3 上线促销（50% off at launch），Mercury 3、Mercury Voice、Mercury Decide 提供半价定价优惠。",
-      "reviewed": "2026-10-20"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "inference_net",
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/pricing/",
-      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（$9/月起含 $10 额度），未提供免费层或新用户试用赠额。",
+      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（Inference Pass $20/月起），未提供常设免费层或免充值试用赠额。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
-      "promotions": "Growth 档含 $50 一次性开户赠金；免费档本身无额外活动。",
-      "reviewed": "2026-12-10"
+      "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。",
+      "reviewed": "2026-12-12"
     },
     {
       "id": "ncompass",
@@ -684,7 +684,7 @@
       "validity": "通用试用金 90 天；Gemini platform 适用资格以 Google Cloud 试用条款及开通日期为准",
       "preconditions": "Google 账号 + 开通 Cloud Billing（需信用卡验证）",
       "promotions": "**Gemini Enterprise Plus 版 30 天免费试用**（在一个平台上管理、部署并安全守护所有 AI 智能体）；**Google for Startups Cloud Program**：标准 **$200,000**，AI 初创公司最高 **$350,000**。",
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "oracle_oci_ai",
@@ -717,7 +717,7 @@
       "validity": "Startup Program 获批赠额自发放起 6 个月有效。普通账户试用期限未从现行官方资料确认。",
       "preconditions": "注册账号；Startup Program 需申请审核",
       "promotions": "Startup Program 需申请；获批后专用部署或训练最高 $25,000，Model APIs 最高 $2,500。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "modal",
@@ -728,7 +728,7 @@
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "modular_cloud",
@@ -813,7 +813,7 @@
       "validity": "国内站体验版积分按月发放；国际版 Free 积分按月 + 每日活跃奖励按日领；WorkBuddy 新用户试用积分两周有效、每日基础积分按日重置",
       "preconditions": "国内站 codebuddy.cn 腾讯系账号登录；WorkBuddy 国际版 GitHub OAuth 注册，登录后自动建号并发试用积分",
       "promotions": "付费档连续包年 5.6 折；标准版 ¥70/月（原 ¥99）、高级版 ¥140（原 ¥199）限免期价格以页面为准",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "trae",
@@ -857,7 +857,7 @@
       "validity": "按月重置",
       "preconditions": "GitHub 账号，无需付款方式",
       "promotions": "**已验证的学生、教师与热门开源项目维护者可有资格免费获得 Copilot Pro**（套餐文档原文：Verified teachers, and maintainers of popular open source projects may be eligible for free access to Copilot Pro）；付费 Pro / Pro+ / Business / Enterprise 档解锁更多请求与旗舰模型",
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-12"
     },
     {
       "id": "cursor_ide",
