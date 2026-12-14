@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-13T05:14:58.841Z",
+  "fetchedAt": "2026-12-14T04:25:38.180Z",
   "count": 100,
   "items": [
     {
@@ -21,7 +21,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -57,7 +57,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -93,7 +93,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -129,7 +129,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -165,7 +165,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -201,7 +201,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -237,7 +237,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -273,7 +273,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -309,7 +309,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -345,7 +345,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
@@ -1554,42 +1554,6 @@
       "intelSource": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
     },
     {
-      "id": "fli-0cb18cd1",
-      "title": "[Anthropic Claude] 让 Agent 在等待工具响应时保持运行",
-      "reward": null,
-      "estimatedValue": null,
-      "estimatedValueRmb": null,
-      "condition": null,
-      "category": "AI 与大模型",
-      "claimMethod": "直接领取",
-      "obtainMode": "free",
-      "verificationStatus": "未核验",
-      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
-      "expiresAt": null,
-      "deadline": null,
-      "publishedAt": "2026-12-09T00:00:00.000Z",
-      "createdAt": "2026-12-09T00:00:00.000Z",
-      "updatedAt": "2026-12-09T00:00:00.000Z",
-      "isNew": false,
-      "isUpdated": false,
-      "sourceId": "src-fli-",
-      "sourceName": "未知厂商",
-      "sourceUrl": "https://claude.com/resources/articles/async-tools",
-      "steps": [
-        "打开官方链接阅读原文",
-        "在官方页面确认免费额度或活动规则"
-      ],
-      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
-      "tags": [
-        "未知厂商",
-        "官方动态"
-      ],
-      "kind": "news",
-      "direction": "neutral",
-      "hasOfficialLink": false,
-      "intelSource": "https://claude.com/resources/articles/async-tools"
-    },
-    {
       "id": "fli-578b5192",
       "title": "[Anthropic Claude] 查找并基于同事分享的 Artifacts 进行构建",
       "reward": null,
@@ -1626,6 +1590,42 @@
       "intelSource": "https://claude.com/resources/articles/explore-artifacts"
     },
     {
+      "id": "fli-0cb18cd1",
+      "title": "[Anthropic Claude] 让 Agent 在等待工具响应时保持运行",
+      "reward": null,
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "updatedAt": "2026-12-09T00:00:00.000Z",
+      "isNew": false,
+      "isUpdated": false,
+      "sourceId": "src-fli-",
+      "sourceName": "未知厂商",
+      "sourceUrl": "https://claude.com/resources/articles/async-tools",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "未知厂商",
+        "官方动态"
+      ],
+      "kind": "news",
+      "direction": "neutral",
+      "hasOfficialLink": false,
+      "intelSource": "https://claude.com/resources/articles/async-tools"
+    },
+    {
       "id": "fli-1df70e00",
       "title": "[Anthropic Claude] Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）",
       "reward": null,
@@ -1660,42 +1660,6 @@
       "direction": "neutral",
       "hasOfficialLink": false,
       "intelSource": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"
-    },
-    {
-      "id": "fli-39604993",
-      "title": "[Anthropic Claude] Claude Tag 现已在 Slack 全面可用",
-      "reward": null,
-      "estimatedValue": null,
-      "estimatedValueRmb": null,
-      "condition": null,
-      "category": "AI 与大模型",
-      "claimMethod": "直接领取",
-      "obtainMode": "free",
-      "verificationStatus": "未核验",
-      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
-      "expiresAt": null,
-      "deadline": null,
-      "publishedAt": "2026-12-09T00:00:00.000Z",
-      "createdAt": "2026-12-09T00:00:00.000Z",
-      "updatedAt": "2026-12-09T00:00:00.000Z",
-      "isNew": false,
-      "isUpdated": false,
-      "sourceId": "src-fli-",
-      "sourceName": "未知厂商",
-      "sourceUrl": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
-      "steps": [
-        "打开官方链接阅读原文",
-        "在官方页面确认免费额度或活动规则"
-      ],
-      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
-      "tags": [
-        "未知厂商",
-        "官方动态"
-      ],
-      "kind": "news",
-      "direction": "neutral",
-      "hasOfficialLink": false,
-      "intelSource": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
     },
     {
       "id": "fli-6f140d00",
@@ -2383,8 +2347,8 @@
       "intelSource": "https://openai.com/index/millennium-expands-openai-access"
     },
     {
-      "id": "fli-4ce179e7",
-      "title": "[Anthropic Claude] 将 QuickBooks Financial Platform 引入 Claude",
+      "id": "fli-39604993",
+      "title": "[Anthropic Claude] Claude Tag 现已在 Slack 全面可用",
       "reward": null,
       "estimatedValue": null,
       "estimatedValueRmb": null,
@@ -2403,7 +2367,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "未知厂商",
-      "sourceUrl": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "sourceUrl": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -2416,7 +2380,7 @@
       "kind": "news",
       "direction": "neutral",
       "hasOfficialLink": false,
-      "intelSource": "https://claude.com/resources/articles/intuit-quickbooks-in-claude"
+      "intelSource": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
     },
     {
       "id": "fli-0f6a7b35",
@@ -2453,6 +2417,42 @@
       "direction": "neutral",
       "hasOfficialLink": false,
       "intelSource": "https://claude.com/resources/articles/workload-authorization-grant"
+    },
+    {
+      "id": "fli-4ce179e7",
+      "title": "[Anthropic Claude] 将 QuickBooks Financial Platform 引入 Claude",
+      "reward": null,
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "updatedAt": "2026-12-08T00:00:00.000Z",
+      "isNew": false,
+      "isUpdated": false,
+      "sourceId": "src-fli-",
+      "sourceName": "未知厂商",
+      "sourceUrl": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "未知厂商",
+        "官方动态"
+      ],
+      "kind": "news",
+      "direction": "neutral",
+      "hasOfficialLink": false,
+      "intelSource": "https://claude.com/resources/articles/intuit-quickbooks-in-claude"
     },
     {
       "id": "fli-0c88651c",

@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-13T05:14:58.841Z",
+  "fetchedAt": "2026-12-14T04:25:38.180Z",
   "count": 126,
   "stats": {
     "unknownVendorCount": 0,
@@ -701,7 +701,7 @@
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-google-gemini",
       "sourceName": "Google Gemini",

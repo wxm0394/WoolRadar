@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T05:14:58.841Z",
+  "fetchedAt": "2026-12-14T04:25:38.180Z",
   "count": 88,
   "vendors": [
     {
@@ -55,7 +55,7 @@
       "validity": "以账户内券面标注为准",
       "preconditions": "账号注册并完成实名认证",
       "promotions": "**M Plan 订阅**：个人 AI 订阅方案，提供 Go（年付 ¥490/年）、Explore（Go 的 3 倍用量，年付 ¥1,190/年）、Build（Go 的 12 倍用量，年付 ¥4,690/年），支持通过 API Key 接入编程与 Agent 工具；**积分包**：入门版 ¥30（4,489 积分）、进阶版 ¥150（22,460 积分）、高级版 ¥500（74,900 积分），购买之日起 1 年内有效。",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "volcengine_doubao",
@@ -728,7 +728,7 @@
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "modular_cloud",
