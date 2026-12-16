@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-16T06:35:15.789Z",
+  "fetchedAt": "2026-12-16T21:46:09.989Z",
   "count": 131,
   "stats": {
     "unknownVendorCount": 0,
@@ -97,42 +97,6 @@
         "OpenRouter",
         "免费模型",
         "98K 上下文"
-      ],
-      "kind": "deal",
-      "direction": "positive",
-      "hasOfficialLink": true
-    },
-    {
-      "id": "or-2fdd49c1",
-      "title": "额度变化 · OpenRouter：新增免费模型 Meta: Muse Ember 1.1 (free)（1024K 上下文）",
-      "reward": "Meta: Muse Ember 1.1 (free) 零费率调用（1024K 上下文）",
-      "estimatedValue": "$0/1M tokens",
-      "estimatedValueRmb": 0,
-      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
-      "category": "AI 与大模型",
-      "claimMethod": "直接领取",
-      "obtainMode": "free",
-      "verificationStatus": "官方已核验",
-      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
-      "expiresAt": null,
-      "deadline": null,
-      "publishedAt": "2026-12-08T14:53:55.000Z",
-      "createdAt": "2026-12-08T14:53:55.000Z",
-      "updatedAt": "2026-12-08T14:53:55.000Z",
-      "isNew": false,
-      "isUpdated": false,
-      "sourceId": "src-openrouter-free",
-      "sourceName": "OpenRouter",
-      "sourceUrl": "https://openrouter.ai/meta/muse-ember-1.1:free",
-      "steps": [
-        "登录 OpenRouter 获取 API Key",
-        "调用模型 ID: meta/muse-ember-1.1:free"
-      ],
-      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
-      "tags": [
-        "OpenRouter",
-        "免费模型",
-        "1024K 上下文"
       ],
       "kind": "deal",
       "direction": "positive",
@@ -457,6 +421,42 @@
         "OpenRouter",
         "免费模型",
         "977K 上下文"
+      ],
+      "kind": "deal",
+      "direction": "positive",
+      "hasOfficialLink": true
+    },
+    {
+      "id": "or-5787257b",
+      "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3 Nano Omni (free)（250K 上下文）",
+      "reward": "NVIDIA: Nemotron 3 Nano Omni (free) 零费率调用（250K 上下文）",
+      "estimatedValue": "$0/1M tokens",
+      "estimatedValueRmb": 0,
+      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "官方已核验",
+      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-04-28T16:18:15.000Z",
+      "createdAt": "2026-04-28T16:18:15.000Z",
+      "updatedAt": "2026-04-28T16:18:15.000Z",
+      "isNew": false,
+      "isUpdated": false,
+      "sourceId": "src-openrouter-free",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "steps": [
+        "登录 OpenRouter 获取 API Key",
+        "调用模型 ID: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
+      "tags": [
+        "OpenRouter",
+        "免费模型",
+        "250K 上下文"
       ],
       "kind": "deal",
       "direction": "positive",
