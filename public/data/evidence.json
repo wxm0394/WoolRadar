@@ -1,22 +1,52 @@
 {
-  "generatedAt": "2026-12-15T10:51:54.504Z",
-  "count": 124,
+  "generatedAt": "2026-12-16T06:36:11.277Z",
+  "count": 127,
   "statusCounts": {
     "强命中": 22,
-    "弱相关": 73,
-    "页面未提及": 20,
+    "弱相关": 75,
+    "页面未提及": 21,
     "无法访问": 9
   },
   "records": [
+    {
+      "itemId": "or-4f7c58ee",
+      "title": "额度变化 · OpenRouter：新增免费模型 Google: Lyria 4（1024K 上下文）",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/google/lyria-4",
+      "fetchedAt": "2026-12-16T06:35:21.104Z",
+      "httpStatus": 200,
+      "finalUrl": "https://openrouter.ai/google/lyria-4",
+      "textHash": "dbad6dc07631a1955b958894b6b7365cf48e55e407f272de18bdf9813ea97992",
+      "status": "页面未提及",
+      "matches": []
+    },
+    {
+      "itemId": "or-2886c3b6",
+      "title": "额度变化 · OpenRouter：新增免费模型 ScaleDown: Toolcall Fast (free)（98K 上下文）",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/scaledown/toolcall-fast:free",
+      "fetchedAt": "2026-12-16T06:35:21.971Z",
+      "httpStatus": 200,
+      "finalUrl": "https://openrouter.ai/scaledown/toolcall-fast:free",
+      "textHash": "fcf02458e5f8cc54f44192ba4ffe5e35526b7948c781f5776c94456b7f285b4c",
+      "status": "弱相关",
+      "matches": [
+        {
+          "keyword": "免费额度",
+          "snippet": "Toolcall Fast (free) - API Pricing & Providers | OpenRouter Skip to content Alpha Search ⌘ K Models…",
+          "strength": "weak"
+        }
+      ]
+    },
     {
       "itemId": "or-2fdd49c1",
       "title": "额度变化 · OpenRouter：新增免费模型 Meta: Muse Ember 1.1 (free)（1024K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/meta/muse-ember-1.1:free",
-      "fetchedAt": "2026-12-15T10:51:03.194Z",
+      "fetchedAt": "2026-12-16T06:35:22.976Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/meta/muse-ember-1.1:free",
-      "textHash": "9742bbf119bbe3d956a16068f3443d059e0612f379053b84571a6e0cc495c27e",
+      "textHash": "6f39efbeeff2a7f54724fd1509b9ad659a049a2d5ab07fcbe61ff001bf4efdda",
       "status": "弱相关",
       "matches": [
         {
@@ -31,10 +61,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 Recursive: Flint Latest (free)（256K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/~recursive/flint-latest:free",
-      "fetchedAt": "2026-12-15T10:51:04.148Z",
+      "fetchedAt": "2026-12-16T06:35:23.936Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/~recursive/flint-latest:free",
-      "textHash": "69594b0d4d731875a1549f83191c3f1aa3375a9ad6191986c6f36503082c6259",
+      "textHash": "8ca8522687f7ffbd1b91e2435c9fb4b8986a50a0fa3a591b67c84c155e27d428",
       "status": "弱相关",
       "matches": [
         {
@@ -49,10 +79,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 Recursive: Flint 1.1 (free)（256K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/recursive/flint-v1.1:free",
-      "fetchedAt": "2026-12-15T10:51:05.171Z",
+      "fetchedAt": "2026-12-16T06:35:25.105Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/recursive/flint-v1.1:free",
-      "textHash": "7d8731e2ab82c7f0c94d244a07886622f76a4519ca9df9fbf389b45155c40c6f",
+      "textHash": "3dfe94af77202c723a5e261ab956cf2954eae01ffd29318946e924b96f05aad3",
       "status": "弱相关",
       "matches": [
         {
@@ -67,10 +97,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 ScaleDown: Toolcall (free)（977K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/scaledown/toolcall:free",
-      "fetchedAt": "2026-12-15T10:51:06.143Z",
+      "fetchedAt": "2026-12-16T06:35:25.944Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/scaledown/toolcall:free",
-      "textHash": "5b34ffc9b72759bc4d9c701195789b331f5029c315f6aa43d7f1e1ddd0be03d4",
+      "textHash": "7f76362f9888d718227ca955ec43581596b9eb7bdb92014b3cbe593341ee1391",
       "status": "弱相关",
       "matches": [
         {
@@ -85,10 +115,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 LiquidAI: LFM3-1.7B (free)（256K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-      "fetchedAt": "2026-12-15T10:51:07.146Z",
+      "fetchedAt": "2026-12-16T06:35:26.940Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-      "textHash": "4596120a2545f84b485aef3706f894c3d0bafac339e4a4aa799bd4436d0e15f2",
+      "textHash": "88c0539c7e828111efb415d882032d4ce66e60e22655ef7bf26a36c8aceb6a06",
       "status": "弱相关",
       "matches": [
         {
@@ -103,10 +133,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3.5 Super VL (free)（977K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-      "fetchedAt": "2026-12-15T10:51:08.155Z",
+      "fetchedAt": "2026-12-16T06:35:27.997Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-      "textHash": "863238c1dc1e96654b4f6233118e14774aee811cb174a0147b80bd6d596ccbcb",
+      "textHash": "c8d65f765181d9dcaf25ce82dcb414c40d03456f81202f90c54498e5fffd037e",
       "status": "弱相关",
       "matches": [
         {
@@ -121,10 +151,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 Z.ai: GLM Latest (free)（1024K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/~z-ai/glm-latest:free",
-      "fetchedAt": "2026-12-15T10:51:09.142Z",
+      "fetchedAt": "2026-12-16T06:35:28.966Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/~z-ai/glm-latest:free",
-      "textHash": "47ecccc52776877b63e2d3f545e9b1583cba3eb1dae1dbfa6c31fea477f4e535",
+      "textHash": "0a66499e37cca7f5a0ca06816c5e8b19af48cb2f47797ce45f1fd6b080b6022d",
       "status": "弱相关",
       "matches": [
         {
@@ -139,10 +169,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 Z.ai: GLM 5.3 (free)（1024K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/z-ai/glm-5.3:free",
-      "fetchedAt": "2026-12-15T10:51:10.142Z",
+      "fetchedAt": "2026-12-16T06:35:29.962Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/z-ai/glm-5.3:free",
-      "textHash": "9d7286fc37d56c5a7ba7191afe5d59997df2f2235f51f241a18ec0f3ff1e4279",
+      "textHash": "001599318df9ab57ef149c915616421a98be17a19a918779fedc7907dbc171ea",
       "status": "弱相关",
       "matches": [
         {
@@ -157,10 +187,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3.5 Lightning (free)（977K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-      "fetchedAt": "2026-12-15T10:51:11.157Z",
+      "fetchedAt": "2026-12-16T06:35:30.936Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-      "textHash": "e2ec297b74b4eb1a9a0d597072e6d317405447f561d1958494684111d657d295",
+      "textHash": "8d4567ee947dab9d7a026094adf56255eba7f60677142219a134192fd63f8c12",
       "status": "弱相关",
       "matches": [
         {
@@ -175,10 +205,10 @@
       "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3 Ultra (free)（977K 上下文）",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "fetchedAt": "2026-12-15T10:51:12.166Z",
+      "fetchedAt": "2026-12-16T06:35:31.931Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "textHash": "0d31b6e20e319cfd318a3ea4ac029c5d91cf6a1c5e92c80918a8f4c404c3bff6",
+      "textHash": "4cb190c551d018a4831a39390b5a486b4293c6da4d5ec4b74fb8257942cfd1da",
       "status": "弱相关",
       "matches": [
         {
@@ -189,37 +219,59 @@
       ]
     },
     {
-      "itemId": "or-5787257b",
-      "title": "额度变化 · OpenRouter：新增免费模型 NVIDIA: Nemotron 3 Nano Omni (free)（250K 上下文）",
-      "sourceName": "OpenRouter",
-      "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "fetchedAt": "2026-12-15T10:51:13.184Z",
+      "itemId": "fli-15ccc3b3",
+      "title": "额度变化 · Google Gemini：官方 rate-limits 页新增 `Lyria 4`（`lyria-4`）速率表，其免费层 RPM / TPM / RPD 均为 Not supported，免费模型清单需补充该模型无免费层；其余免费层与费率事实未变。",
+      "sourceName": "Google Gemini",
+      "sourceUrl": "https://aistudio.google.com/docs/pricing",
+      "fetchedAt": "2026-12-16T06:35:30.780Z",
       "httpStatus": 200,
-      "finalUrl": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "textHash": "9cf4a773054e2de9cb6ede6a2cf18979b44ae0d8d9189259c3ef6458a6402b17",
+      "finalUrl": "https://aistudio.google.com/docs/pricing",
+      "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
+      "status": "页面未提及",
+      "matches": []
+    },
+    {
+      "itemId": "fli-17e9e32e",
+      "title": "额度变化 · DeepSeek：DeepSeek-V4.1-Flash-1017 已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变；旧模型名仍可调用，但请求也会由该新版本提供服务，并按 Flash 价格计费。",
+      "sourceName": "DeepSeek",
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "fetchedAt": "2026-12-16T06:35:32.375Z",
+      "httpStatus": 200,
+      "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
       "status": "弱相关",
       "matches": [
         {
-          "keyword": "免费额度",
-          "snippet": "Nemotron 3 Nano Omni (free) - API Pricing & Benchmarks | OpenRouter Skip to content Alpha Search ⌘ K Model…",
+          "keyword": "定价/计费",
+          "snippet": "…kens”为单位。Token 是模型用来表示自然语言文本的最小单位，可以是一个词、一个数字或一个标点符号等。我们将根据模型输入和输出的总 token 数进行计量计费。 模型细节 ​ 模型 deepseek-flash (1) deepseek-v4-pro BASE URL (OpenAI 格式) https://api.…",
           "strength": "weak"
         }
       ]
     },
     {
-      "itemId": "or-516179eb",
-      "title": "额度变化 · OpenRouter：新增免费模型 Google: Gemma 4 26B A4B  (free)（256K 上下文）",
-      "sourceName": "OpenRouter",
-      "sourceUrl": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "fetchedAt": "2026-12-15T10:51:14.166Z",
+      "itemId": "fli-26f8b6f0",
+      "title": "额度变化 · 月之暗面 Kimi：15 元代金券的领取门槛由「注册并完成实名认证」改为「完成首次充值后领取」，赠券不再是完成认证即可得，而是付费后的首充福利。",
+      "sourceName": "月之暗面 Kimi",
+      "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
+      "fetchedAt": "2026-12-16T06:35:34.445Z",
       "httpStatus": 200,
-      "finalUrl": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "textHash": "2544c87f08f9107c78cc2c852124e58c41c0dc404fea40253421dad71cc26a4f",
+      "finalUrl": "https://platform.kimi.com/docs/pricing/chat",
+      "textHash": "6f7cf61989fd22efd3d63fb57c151bf0aa05b3a47dbedd696c9607e495b21a2a",
       "status": "弱相关",
       "matches": [
         {
-          "keyword": "免费额度",
-          "snippet": "Gemma 4 26B A4B (free) - API Pricing & Benchmarks | OpenRouter Skip to content Alpha Search ⌘ K Model…",
+          "keyword": "首充",
+          "snippet": "…page 搜索或提问... Navigation 模型推理定价 模型推理价格说明 模型推理定价 计费说明 功能定价 批量推理定价 联网搜索定价 托管智能体定价 充值与限速 充值与限速 模型 Kimi K3.1 Pro Kimi K3 模型列表 模型推理定价 模型推理价格说明 复制页面 复制页面 了解 Kimi 模型推理的…",
+          "strength": "weak"
+        },
+        {
+          "keyword": "优惠",
+          "snippet": "…Pro Kimi K3 模型列表 模型推理定价 模型推理价格说明 复制页面 复制页面 了解 Kimi 模型推理的 token 计费单位、输入输出计费方式、缓存优惠和各模型价格入口。 复制页面 复制页面 模型定价 K3 系列模型 K3 系列模型均支持 1,048,576 tokens 上下文窗口。 注：Kimi API 对…",
+          "strength": "weak"
+        },
+        {
+          "keyword": "领取条件",
+          "snippet": "…列模型 K2 系列模型均支持 262,144 tokens 上下文窗口。 尊敬的 Kimi 用户，K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，已注册用户不受影响；我们计划在 12 月底下线所有 K2 系列模型，请提前做好 迁移准备 。 此处 1 MTok = 1,000,000 tokens…",
           "strength": "weak"
         }
       ]
@@ -229,20 +281,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS API 限时 6 折优惠结束恢复原价，Nex-N2.6 及各音频/图像模型计费标准上调；三款模型（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0）仍保持限时免费 0 积分。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:14.118Z",
+      "fetchedAt": "2026-12-16T06:35:34.025Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         },
         {
@@ -257,10 +309,10 @@
       "title": "额度变化 · SiliconFlow 硅基流动：天翼 AI 旗下 XingChenASR 系列语音识别模型（V3.2、V3.2-Ultra、Diarize-V3.0）转为按秒收费（¥0.000168/s），免费语音模型仅保留 SenseVoiceSmall 与 XingChenGSR V1.0；天翼 AI 对话模型定价表显示为 Xing4.1-Preview 免费。",
       "sourceName": "SiliconFlow 硅基流动",
       "sourceUrl": "https://www.siliconflow.cn/pricing",
-      "fetchedAt": "2026-12-15T10:51:14.911Z",
+      "fetchedAt": "2026-12-16T06:35:35.019Z",
       "httpStatus": 200,
       "finalUrl": "https://www.siliconflow.cn/pricing",
-      "textHash": "c94731337383ac2c9b41ba0db6e2491d7ccf397ff9611978a72ed55afe6e82a1",
+      "textHash": "7ad37da0cee2b441e5444dc1f2a62d16490cabb55275318a677e32eaa07cfa1e",
       "status": "弱相关",
       "matches": [
         {
@@ -280,7 +332,7 @@
       "title": "额度变化 · 通义千问 Qwen：官方免费额度页的「已下架免费额度」列表已包含档案中作为示例的 qwen-max、qwen3.7-max、qwen-plus 等，因此需更新 free_models 示例并说明下架状态。",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:16.062Z",
+      "fetchedAt": "2026-12-16T06:35:35.291Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",
@@ -298,7 +350,7 @@
       "title": "额度变化 · Cloudflare Workers AI：新增 System One 系列模型（clef 与 clairic 系列）独立限速 500 RPM",
       "sourceName": "Cloudflare Workers AI",
       "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
-      "fetchedAt": "2026-12-15T10:51:15.148Z",
+      "fetchedAt": "2026-12-16T06:35:35.070Z",
       "httpStatus": 200,
       "finalUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "textHash": "4f7d6311d29bc2db2cbb516272cbc5464e979fe0cbb5213a4969e853168cbfe8",
@@ -310,7 +362,7 @@
       "title": "额度变化 · Cerebras：新增上线 Inkling 2 Small 模型（评估可用至 2027 年 1 月 13 日），Free Trial 层支持 15 RPM / 30K uncached TPM，单请求限 2 张图片。",
       "sourceName": "Cerebras",
       "sourceUrl": "https://www.cerebras.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:15.319Z",
+      "fetchedAt": "2026-12-16T06:35:35.583Z",
       "httpStatus": 200,
       "finalUrl": "https://www.cerebras.ai/pricing",
       "textHash": "5ae674fc50f6093605573626192e157314408c8f2ebd2794de520a46b731c1b5",
@@ -322,20 +374,20 @@
       "title": "额度变化 · Inference.net：订阅方案更新为 Inference Pass（$20/月起），原 $9/月方案下线；新增首笔付款赠送 $5 迎新额度的促销活动，平台依然无免充值免费额度。",
       "sourceName": "Inference.net",
       "sourceUrl": "https://inference.net/pricing/",
-      "fetchedAt": "2026-12-15T10:51:18.056Z",
+      "fetchedAt": "2026-12-16T06:35:36.109Z",
       "httpStatus": 200,
       "finalUrl": "https://inference.net/subscription/",
-      "textHash": "e58b50c5a06cac1e2df6b74e0d023b330d82e63297088d398daead256a1ad7bb",
+      "textHash": "305230b185c1715d0644d3247680082de830b659df39de98e3e6be0ef31a9e15",
       "status": "强命中",
       "matches": [
         {
           "keyword": "$5",
-          "snippet": "…y commitment, or lock in a monthly subscription for higher token allowance. Get $5 welcome credit on your first eligible payment. Get API key Get plan Read billin…",
+          "snippet": "…and frontier models on one monthly Pass, or start pay-as-you-go per token with $5 welcome credit on your first eligible payment. Choose your Pass Get API key Rea…",
           "strength": "strong"
         },
         {
           "keyword": "$20",
-          "snippet": "…Pass availability 980 of 1,000 left 20 of 1,000 claimed Starter Inference Pass $20 / mo Allowance resets every month. Hosted models keep running in the standard q…",
+          "snippet": "…ekly. Inference Pass availability 978 of 1,000 left 22 of 1,000 claimed Starter $20 / mo ≈12,000 turns/month on DeepSeek V4.1 Flash 1214 Resets monthly GLM-5.3 ≈ 2…",
           "strength": "strong"
         }
       ]
@@ -345,7 +397,7 @@
       "title": "额度变化 · 科大讯飞星火：Spark-X2.5-4B 迭代升级为 Spark-X2.6-4B 并维持限时免费与1M上下文，旗舰模型更新为 Spark-X2.6。",
       "sourceName": "科大讯飞星火",
       "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
-      "fetchedAt": "2026-12-15T10:51:18.882Z",
+      "fetchedAt": "2026-12-16T06:35:38.128Z",
       "httpStatus": 200,
       "finalUrl": "https://xinghuo.xfyun.cn/sparkapi",
       "textHash": "7f33e20df1278d875174370b46d7b057d9fc1ef110bd54894cf20646ae44071e",
@@ -357,7 +409,7 @@
       "title": "额度变化 · InceptionLabs：官方宣布 Mercury API 正在逐步关停，服务保持完全可用至 2026 年 12 月 28 日，此后将无法访问服务及平台数据。",
       "sourceName": "InceptionLabs",
       "sourceUrl": "https://docs.inceptionlabs.ai/get-started",
-      "fetchedAt": "2026-12-15T10:51:16.370Z",
+      "fetchedAt": "2026-12-16T06:35:36.360Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.inceptionlabs.ai/get-started",
       "textHash": "2601d939c7a894e11385498a6d254fb0438d8ef62b6bfa4f19cc1a9ed356459d",
@@ -369,7 +421,7 @@
       "title": "额度变化 · Google Gemini：限速页新增 Gemini Transcribe 1 与 Gemini Transcribe Live 1 的免费层限速，免费模型清单需补充这两款。",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:17.145Z",
+      "fetchedAt": "2026-12-16T06:35:35.734Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -381,15 +433,15 @@
       "title": "额度变化 · Fireworks AI：官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明",
       "sourceName": "Fireworks AI",
       "sourceUrl": "https://fireworks.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:17.583Z",
+      "fetchedAt": "2026-12-16T06:35:36.934Z",
       "httpStatus": 200,
       "finalUrl": "https://fireworks.ai/pricing",
-      "textHash": "7af9ddad5163f8c7e952362852dfc24c7f76bb81f5ed0702e1822faa97073e9a",
+      "textHash": "7fa3e22b2ba7b274a506d1eb67647e88c2b701a83ab0b6de9a6b20e4f7c1280b",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "定价/计费",
-          "snippet": "Pricing | Fireworks The right model for every task. Try Nexus Products Models Customers…",
+          "snippet": "Pricing | Fireworks The right model for every task. Try Nexus Products Security Models…",
           "strength": "weak"
         },
         {
@@ -404,7 +456,7 @@
       "title": "额度变化 · Anyscale：官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。",
       "sourceName": "Anyscale",
       "sourceUrl": "https://www.anyscale.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:18.159Z",
+      "fetchedAt": "2026-12-16T06:35:37.131Z",
       "httpStatus": 200,
       "finalUrl": "https://www.anyscale.com/pricing",
       "textHash": "f6d2e945825e8477c74a757cc4ef53ac55376c6d135ae1db05484dde294c3dac",
@@ -432,10 +484,10 @@
       "title": "额度变化 · Inference.net：订阅方案调整为 Operator（$9/月含 $10 额度）与 Studio（$49/月含 $60 额度），依然全付费无免费额度。",
       "sourceName": "Inference.net",
       "sourceUrl": "https://inference.net/pricing/",
-      "fetchedAt": "2026-12-15T10:51:18.151Z",
+      "fetchedAt": "2026-12-16T06:35:37.085Z",
       "httpStatus": 200,
       "finalUrl": "https://inference.net/subscription/",
-      "textHash": "e58b50c5a06cac1e2df6b74e0d023b330d82e63297088d398daead256a1ad7bb",
+      "textHash": "305230b185c1715d0644d3247680082de830b659df39de98e3e6be0ef31a9e15",
       "status": "页面未提及",
       "matches": []
     },
@@ -444,10 +496,10 @@
       "title": "额度变化 · Lightning AI：官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每 4 小时重启的免费 CPU Studio",
       "sourceName": "Lightning AI",
       "sourceUrl": "https://www.lightning.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:19.110Z",
+      "fetchedAt": "2026-12-16T06:35:37.979Z",
       "httpStatus": 200,
       "finalUrl": "https://lightning.ai/pricing",
-      "textHash": "21a1620edee6b1f1e0feb7642e4c2e714e72af7724bd2c041dbc10f5e93e59ec",
+      "textHash": "0073f69a20760cdeb44004fa7be56f94c24a8ade0fe685268f9a2159b5cc8c3d",
       "status": "弱相关",
       "matches": [
         {
@@ -462,10 +514,10 @@
       "title": "额度变化 · AI21 Labs：官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。",
       "sourceName": "AI21 Labs",
       "sourceUrl": "https://www.ai21.com/pricing/",
-      "fetchedAt": "2026-12-15T10:51:19.206Z",
+      "fetchedAt": "2026-12-16T06:35:38.169Z",
       "httpStatus": 200,
       "finalUrl": "https://www.ai21.com/pricing/",
-      "textHash": "9004ddfee7fd8ebcb5401b5bf85bb33131278bda55cf8d3f157fbcb91dc15c0f",
+      "textHash": "3f7be2991d0126509c65a0f289c598d2021a0d40ea00ba17f3f9cc8f5bc42a8c",
       "status": "强命中",
       "matches": [
         {
@@ -490,7 +542,7 @@
       "title": "额度变化 · Stability AI：Pricing 页面所列的可用服务已从纯图像扩展到音频、3D、上采样和编辑；SD3.5 Flash 等新模型上架，开源许可名单也明确列出 Stable Audio 3.0 等模型；新账号仍赠送 25 积分。",
       "sourceName": "Stability AI",
       "sourceUrl": "https://docs.stability.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:19.208Z",
+      "fetchedAt": "2026-12-16T06:35:38.170Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.stability.ai/pricing",
       "textHash": "ae30d930095162640294a6047922575ea5a97ad3279572987959346d88c6374d",
@@ -508,20 +560,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：新增 MOSS-Live-1.1 实时音视频对话模型限时免费（0 积分/分钟），公布 6 折优惠预计 12 月 14 日恢复原价，并明确跨模型共享 RPM 70、RPD 30,000 限流指标。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:20.544Z",
+      "fetchedAt": "2026-12-16T06:35:39.513Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         }
       ]
@@ -531,10 +583,10 @@
       "title": "额度变化 · Fireworks AI：限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用卡。",
       "sourceName": "Fireworks AI",
       "sourceUrl": "https://fireworks.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:19.300Z",
+      "fetchedAt": "2026-12-16T06:35:38.531Z",
       "httpStatus": 200,
       "finalUrl": "https://fireworks.ai/pricing",
-      "textHash": "7af9ddad5163f8c7e952362852dfc24c7f76bb81f5ed0702e1822faa97073e9a",
+      "textHash": "7fa3e22b2ba7b274a506d1eb67647e88c2b701a83ab0b6de9a6b20e4f7c1280b",
       "status": "弱相关",
       "matches": [
         {
@@ -549,15 +601,15 @@
       "title": "额度变化 · Inference.net：Inference.net 业务全面转型为 Serverless LLM API 平台，采用按量付费与 Inference Pass 订阅制（$20/月起），页面无任何免费额度或免费模型。",
       "sourceName": "Inference.net",
       "sourceUrl": "https://inference.net/pricing/",
-      "fetchedAt": "2026-12-15T10:51:19.264Z",
+      "fetchedAt": "2026-12-16T06:35:38.235Z",
       "httpStatus": 200,
       "finalUrl": "https://inference.net/subscription/",
-      "textHash": "e58b50c5a06cac1e2df6b74e0d023b330d82e63297088d398daead256a1ad7bb",
+      "textHash": "305230b185c1715d0644d3247680082de830b659df39de98e3e6be0ef31a9e15",
       "status": "强命中",
       "matches": [
         {
           "keyword": "$20",
-          "snippet": "…Pass availability 980 of 1,000 left 20 of 1,000 claimed Starter Inference Pass $20 / mo Allowance resets every month. Hosted models keep running in the standard q…",
+          "snippet": "…ekly. Inference Pass availability 978 of 1,000 left 22 of 1,000 claimed Starter $20 / mo ≈12,000 turns/month on DeepSeek V4.1 Flash 1214 Resets monthly GLM-5.3 ≈ 2…",
           "strength": "strong"
         }
       ]
@@ -567,7 +619,7 @@
       "title": "额度变化 · Morph Labs：首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:21.384Z",
+      "fetchedAt": "2026-12-16T06:35:40.224Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -580,7 +632,7 @@
       "title": "额度变化 · Zed：Personal 免费档不再含 2,000 次编辑预测：官方定价页现只承诺编辑器永久免费 + 自带 Key / 外接 Agent 不限次，编辑预测为 Pro/Business 权益（试用期内不限次）。",
       "sourceName": "Zed",
       "sourceUrl": "https://zed.dev/pricing",
-      "fetchedAt": "2026-12-15T10:51:20.807Z",
+      "fetchedAt": "2026-12-16T06:35:40.256Z",
       "httpStatus": 200,
       "finalUrl": "https://zed.dev/pricing",
       "textHash": "5039c3ab86f8f2fe87996aa46926e08d53a72c0fdabf45a48c373fc4af9c441f",
@@ -608,7 +660,7 @@
       "title": "额度变化 · Cohere：文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请",
       "sourceName": "Cohere",
       "sourceUrl": "https://cohere.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:20.468Z",
+      "fetchedAt": "2026-12-16T06:35:39.750Z",
       "httpStatus": 200,
       "finalUrl": "https://cohere.com/pricing",
       "textHash": "c3168a9bd44faf1e4907c785b81213a64f6a01c3a0f452c1064b51ecbe55fe59",
@@ -636,10 +688,10 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS-Live-1.0 实时交互模型已按语音通话和视频通话分档计费：语音通话 ¥0.15/分钟（3 积分/分钟），视频通话 ¥0.24/分钟（4.80 积分/分钟），均为六折价。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:21.834Z",
+      "fetchedAt": "2026-12-16T06:35:40.566Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
@@ -654,7 +706,7 @@
       "title": "额度变化 · Cohere：更新端点速率与免费模型范围，新增 Audio Transcriptions、Embed (Images)、Parse 等接口限速，修正端点层级命名与限速描述",
       "sourceName": "Cohere",
       "sourceUrl": "https://cohere.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:21.501Z",
+      "fetchedAt": "2026-12-16T06:35:40.701Z",
       "httpStatus": 200,
       "finalUrl": "https://cohere.com/pricing",
       "textHash": "c3168a9bd44faf1e4907c785b81213a64f6a01c3a0f452c1064b51ecbe55fe59",
@@ -672,7 +724,7 @@
       "title": "额度变化 · Nebius：更新 Promo Code 激活规则：≥$25 优惠码激活账单无需绑卡；低于 $25 或绑卡时首付改为扣款 $5 转入余额。",
       "sourceName": "Nebius",
       "sourceUrl": "https://nebius.com/",
-      "fetchedAt": "2026-12-15T10:51:21.821Z",
+      "fetchedAt": "2026-12-16T06:35:41.525Z",
       "httpStatus": 200,
       "finalUrl": "https://nebius.com/",
       "textHash": "f7728327527a3d3a99e7174bb315dc4756f33c3aef0e0e70c0c1e01bbda29761",
@@ -684,7 +736,7 @@
       "title": "额度变化 · Google Gemini：限速文档新增 `gemini-4-live` 与 `gemini-4-live-translate` 两个模型，它们都在免费层提供 TPM 额度（分别为 65,000 和 20,000），免费可用模型的范围因此扩大；本次调价只涉及付费层价格，不影响免费层事实。",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:21.568Z",
+      "fetchedAt": "2026-12-16T06:35:40.356Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -702,10 +754,10 @@
       "title": "额度变化 · OpenRouter：限速文档补全了高日限的触发门槛：表格阈值为 $10 credits，官方称实际从阈值下浮 1 credit（9 credits）起即按每日 1,000 次档计算。",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/openrouter/free",
-      "fetchedAt": "2026-12-15T10:51:21.610Z",
+      "fetchedAt": "2026-12-16T06:35:40.549Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/openrouter/free",
-      "textHash": "3ca46f3b8ac3594407a869fd398a7f9aadf78eff9b0443e408af704b3e05c37f",
+      "textHash": "de8a578c7f069887c68c68a771cfb847c0e6847c64c8b278d3e50fe57404913e",
       "status": "页面未提及",
       "matches": []
     },
@@ -714,7 +766,7 @@
       "title": "额度变化 · Morph Labs：官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:24.239Z",
+      "fetchedAt": "2026-12-16T06:35:43.233Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -727,7 +779,7 @@
       "title": "额度变化 · Kiro：Kiro Free 每月 50 credits、可用开源权重模型 + Claude Sonnet 4.5 的规则未变，但官方页面列出的开源权重模型阵容已更新为 Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next（原档案为 MiniMax M2.1 等）。",
       "sourceName": "Kiro",
       "sourceUrl": "https://kiro.dev/pricing",
-      "fetchedAt": "2026-12-15T10:51:22.726Z",
+      "fetchedAt": "2026-12-16T06:35:41.695Z",
       "httpStatus": 200,
       "finalUrl": "https://kiro.dev/pricing/",
       "textHash": "8a9e1b6d8c3fb7098a7d8573ea7a1073e4e505a2a8269c573410793d813adb29",
@@ -750,7 +802,7 @@
       "title": "额度变化 · Parallel Web API：只有 Scale 付费档的 Search/Extract 限速从 1,500 次/分钟提高到 3,000 次/分钟；Build 档每月 5,000 次免费请求、$5 月度和最高 $80 注册赠金均未变。",
       "sourceName": "Parallel Web API",
       "sourceUrl": "https://parallel.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:22.870Z",
+      "fetchedAt": "2026-12-16T06:35:41.808Z",
       "httpStatus": 200,
       "finalUrl": "https://parallel.ai/pricing",
       "textHash": "d6efaf5334af80090f1eb6f2a5c27d0a0a681cc40c335e4f5adee2fc5cb23602",
@@ -778,7 +830,7 @@
       "title": "额度变化 · 智谱 AI GLM：官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。",
       "sourceName": "智谱 AI GLM",
       "sourceUrl": "https://bigmodel.cn/pricing",
-      "fetchedAt": "2026-12-15T10:51:25.106Z",
+      "fetchedAt": "2026-12-16T06:35:43.672Z",
       "httpStatus": 200,
       "finalUrl": "https://bigmodel.cn/pricing",
       "textHash": "5e48a507d22998aa8e82ac6972facd58bf69191c1101ce5f9f5256391abecd19",
@@ -790,7 +842,7 @@
       "title": "额度变化 · Morph Labs：官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:25.230Z",
+      "fetchedAt": "2026-12-16T06:35:44.240Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -803,7 +855,7 @@
       "title": "额度变化 · Cerebras：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制",
       "sourceName": "Cerebras",
       "sourceUrl": "https://www.cerebras.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:23.129Z",
+      "fetchedAt": "2026-12-16T06:35:41.969Z",
       "httpStatus": 200,
       "finalUrl": "https://www.cerebras.ai/pricing",
       "textHash": "5ae674fc50f6093605573626192e157314408c8f2ebd2794de520a46b731c1b5",
@@ -815,20 +867,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:24.161Z",
+      "fetchedAt": "2026-12-16T06:35:43.038Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         },
         {
@@ -843,7 +895,7 @@
       "title": "额度变化 · Kernel：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults & payments 最多 3 个 vault、支持文件上传下载。",
       "sourceName": "Kernel",
       "sourceUrl": "https://onkernel.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:25.211Z",
+      "fetchedAt": "2026-12-16T06:35:44.105Z",
       "httpStatus": 200,
       "finalUrl": "https://www.kernel.sh/pricing",
       "textHash": "f82ba6acedc84cedd4da81128f1c675e69e90ec8a271aa54b6425711715cce37",
@@ -861,7 +913,7 @@
       "title": "额度变化 · Groq Cloud：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。",
       "sourceName": "Groq Cloud",
       "sourceUrl": "https://console.groq.com/docs/quickstart",
-      "fetchedAt": "2026-12-15T10:51:25.316Z",
+      "fetchedAt": "2026-12-16T06:35:44.366Z",
       "httpStatus": 200,
       "finalUrl": "https://console.groq.com/docs/quickstart",
       "textHash": "584ae53de4eb52f6f26fd714624c5261bc44ddca759dd22a952eab84b9b7f2e0",
@@ -873,7 +925,7 @@
       "title": "额度变化 · 七牛云 Conatus：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59",
       "sourceName": "七牛云 Conatus",
       "sourceUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
-      "fetchedAt": "2026-12-15T10:51:26.712Z",
+      "fetchedAt": "2026-12-16T06:35:45.280Z",
       "httpStatus": 200,
       "finalUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
       "textHash": "7ab4febc969221eab3df49b0d1ac7ba594bf60dbcefd52de24c8cbcf80634312",
@@ -901,7 +953,7 @@
       "title": "额度变化 · Morph Labs：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:27.247Z",
+      "fetchedAt": "2026-12-16T06:35:46.241Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -914,10 +966,10 @@
       "title": "额度变化 · OpenAI：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费",
       "sourceName": "OpenAI",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:26.253Z",
+      "fetchedAt": "2026-12-16T06:35:45.272Z",
       "httpStatus": 200,
       "finalUrl": "https://developers.openai.com/api/docs/pricing",
-      "textHash": "26cf742d6627f9c15f6bbaf88c963ca239b76730461b4dad09bb963fb5696e99",
+      "textHash": "3a015364c1f593908a0e70c6f4d64bab704cd9b6d605b94138d7499010051289",
       "status": "弱相关",
       "matches": [
         {
@@ -937,7 +989,7 @@
       "title": "额度变化 · 通义千问 Qwen：关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:27.040Z",
+      "fetchedAt": "2026-12-16T06:35:45.896Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",
@@ -965,20 +1017,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：官方公告 Nex-N2.6 自 11 月 25 日 21:00（北京时间）起开始计费（限时六折），nex-n2.6 不再是限免模型；仅 moss-vl-1.0 / moss-vl-realtime-1.0 仍标「限时免费 0 积分」。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:27.370Z",
+      "fetchedAt": "2026-12-16T06:35:46.317Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         },
         {
@@ -993,35 +1045,20 @@
       "title": "额度变化 · SiliconFlow 硅基流动：定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变；导航栏调整不构成事实变化",
       "sourceName": "SiliconFlow 硅基流动",
       "sourceUrl": "https://www.siliconflow.cn/pricing",
-      "fetchedAt": "2026-12-15T10:51:28.374Z",
-      "httpStatus": 200,
-      "finalUrl": "https://www.siliconflow.cn/pricing",
-      "textHash": "c94731337383ac2c9b41ba0db6e2491d7ccf397ff9611978a72ed55afe6e82a1",
-      "status": "弱相关",
-      "matches": [
-        {
-          "keyword": "定价/计费",
-          "snippet": "…， 了解详情 www.tokenplus.cn 产品 模型 价格 文档 客户案例 生态合作 关于 登录 登录 产品 模型 价格 文档 客户案例 生态合作 关于 PRICING · 模型价格中心 模型 价格总览 面向生产选型的模型价格页：一屏对比主流厂商与模型的输入、输出、缓存命中成本，帮助你快速判断性价比。 搜索 实时价格同步 仅展…",
-          "strength": "weak"
-        },
-        {
-          "keyword": "免费额度",
-          "snippet": "…∞) 为 ¥ 1.80/M Tokens。具体价格以页面实时展示为准。 对于支持分段定价的模型，合理管理上下文，通过分段等方式可有效降低 Token 消耗。 有免费额度或免费模型吗？ 有，硅基流动平台有多个模型免费，新用户通常还享有注册赠送额度。 免费模型示例：Xing4.0-29B、Hunyuan-MT-7B、PaddleO…",
-          "strength": "weak"
-        },
-        {
-          "keyword": "领取条件",
-          "snippet": "…对于支持分段定价的模型，合理管理上下文，通过分段等方式可有效降低 Token 消耗。 有免费额度或免费模型吗？ 有，硅基流动平台有多个模型免费，新用户通常还享有注册赠送额度。 免费模型示例：Xing4.0-29B、Hunyuan-MT-7B、PaddleOCR-VL-1.5、bge-m3、bge-reranker-v2-m…",
-          "strength": "weak"
-        }
-      ]
+      "fetchedAt": "2026-12-16T06:35:47.287Z",
+      "httpStatus": null,
+      "finalUrl": null,
+      "textHash": null,
+      "status": "无法访问",
+      "matches": [],
+      "error": "fetch failed"
     },
     {
       "itemId": "fli-527f6b54",
       "title": "额度变化 · Trae (字节跳动 AI IDE)：国际版上线明确的 Free 免费档：仅限 Auto 模式，提供一次性赠送额度（不按月重置）与每月 5,000 次代码补全，支持 2 个并发云端任务；付费档调整为 Pro ($20/月)、Pro+ ($60/月)、Ultra ($200/月)",
       "sourceName": "Trae (字节跳动 AI IDE)",
       "sourceUrl": "https://www.trae.cn/pricing",
-      "fetchedAt": "2026-12-15T10:51:28.680Z",
+      "fetchedAt": "2026-12-16T06:35:47.876Z",
       "httpStatus": 200,
       "finalUrl": "https://www.trae.cn/pricing",
       "textHash": "a5a75db15c245ed2814a7a53be60d90e53784bdfe955752614475a188bd001a3",
@@ -1044,15 +1081,15 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：模型列表中 `moss-transcribe-1.0` 已下架，官方公告其于 11 月 30 日 12:00（北京时间）下线；免费模型（nex-n2.6 / moss-vl-1.0 / moss-vl-realtime-1.0）与各付费价格未变。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:28.163Z",
+      "fetchedAt": "2026-12-16T06:35:47.825Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         },
         {
@@ -1067,7 +1104,7 @@
       "title": "额度变化 · Mistral AI：Vibe 订阅套餐原来标注的随附 API credits（$25.5/月、$15/月两档）已从定价页删除，改为套餐额度用尽后按 API 价另行购买 PAYG credits；免费层仍无新用户赠金或免费实验层。",
       "sourceName": "Mistral AI",
       "sourceUrl": "https://docs.mistral.ai/inference/pricing",
-      "fetchedAt": "2026-12-15T10:51:28.454Z",
+      "fetchedAt": "2026-12-16T06:35:47.356Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.mistral.ai/inference/pricing",
       "textHash": "b1783f49f7739fb8350b528863735cc5235d00d747c917b931f93ee1832b5dad",
@@ -1090,7 +1127,7 @@
       "title": "额度变化 · 云知声 Token Hub：U Plan 限时升级折扣由 5 折（低至 29.5 元/月）调整为 7 折（低至 41.3 元/月），Free 档免费权益与模型清单未变。",
       "sourceName": "云知声 Token Hub",
       "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "fetchedAt": "2026-12-15T10:51:32.159Z",
+      "fetchedAt": "2026-12-16T06:35:50.602Z",
       "httpStatus": 200,
       "finalUrl": "https://maas.unisound.com/docs/guide/quickstart",
       "textHash": "5d4ce977c771e7e6af6b740904a463b87590905401bfe4ff148ed83176ae0819",
@@ -1118,10 +1155,10 @@
       "title": "额度变化 · Nango：免费档本身未变，但官方页面新增了「Startup program」限时活动：符合资格的初创最高可获 $10,000 Nango credits，并可免费使用 Growth add-on 六个月。",
       "sourceName": "Nango",
       "sourceUrl": "https://nango.dev/pricing",
-      "fetchedAt": "2026-12-15T10:51:29.752Z",
+      "fetchedAt": "2026-12-16T06:35:48.600Z",
       "httpStatus": 200,
       "finalUrl": "https://nango.dev/pricing",
-      "textHash": "4316d061e4015ae6c3ed32f3f8e4e480a86484c7d7a1fff96b489122aa7671a6",
+      "textHash": "ff2b625f3b6d1a58e3f2ba6594b4b370424253d4b3eaf2b84ea426be71b5a289",
       "status": "强命中",
       "matches": [
         {
@@ -1131,7 +1168,7 @@
         },
         {
           "keyword": "免费额度",
-          "snippet": "…10,000 in startup credits. APPLY NOW Pricing Fair and transparent pricing Start free. Pay only for connections, compute time and data transfer as you grow. Plans Fr…",
+          "snippet": "…ncludes $50 in credits each month. Usage is billed from the first unit, with no free tier. Can you add support for more APIs? Yes, we can add support for any public API…",
           "strength": "weak"
         }
       ]
@@ -1141,7 +1178,7 @@
       "title": "额度变化 · Google Gemini：官方明确 Gemini 4 Neon 与 Genie 4（models/genie-4）不支持免费层（Not available / Not supported）",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:28.572Z",
+      "fetchedAt": "2026-12-16T06:35:47.911Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -1153,7 +1190,7 @@
       "title": "额度变化 · DeepSeek：更新 Search 与 Fetch API 计费规则：模型调用触发的服务端搜索与网页抓取工具本身免收调用费，改为仅按 Token 计费，API 计费单位改为每 1,000 次成功请求 5 元",
       "sourceName": "DeepSeek",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "fetchedAt": "2026-12-15T10:51:31.231Z",
+      "fetchedAt": "2026-12-16T06:35:48.663Z",
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
@@ -1181,20 +1218,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS-Live-1.0 结束限时免费并开始按 ¥0.15/分钟计费；新增 MOSS-TTS-2.0-Flash-Preview 付费模型",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:29.122Z",
+      "fetchedAt": "2026-12-16T06:35:48.400Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         },
         {
@@ -1209,7 +1246,7 @@
       "title": "额度变化 · Qoder：自 2026-11-19 起，每日领取 100 Credits 活动不再向 Free 用户开放，仅限 Pro 试用期及个人付费用户领取；同时明确了 Pro 试用各端发放方式",
       "sourceName": "Qoder",
       "sourceUrl": "https://docs.qoder.com/account/pricing",
-      "fetchedAt": "2026-12-15T10:51:31.957Z",
+      "fetchedAt": "2026-12-16T06:35:50.878Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.qoder.com/account/pricing",
       "textHash": "0c3371d72c623a9780f283cab2d7b78013a4b9d1b7b14d3f7fc4f94d97cb53ae",
@@ -1232,7 +1269,7 @@
       "title": "额度变化 · Google Gemini：免费层新增可用的 Gemini Decision 1 并公开其限额；同时 Gemini 4 Carbon 明确不在免费层。",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:29.887Z",
+      "fetchedAt": "2026-12-16T06:35:48.892Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -1244,19 +1281,25 @@
       "title": "额度变化 · Google Gemini Enterprise Agent Platform：免费页新增「Gemini Enterprise Plus 版 30 天免费试用」这一限时活动，$300 赠金、Always Free 与 Startups 赠金数额未变，其余改动均为措辞调整。",
       "sourceName": "Google Gemini Enterprise Agent Platform",
       "sourceUrl": "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing",
-      "fetchedAt": "2026-12-15T10:51:34.390Z",
+      "fetchedAt": "2026-12-16T06:35:54.837Z",
       "httpStatus": 200,
       "finalUrl": "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing",
-      "textHash": "4ece82e7d0bdcc4fe6943d0a54c7a9a0ae11121d59480570b3dccfacc94fbd5b",
-      "status": "页面未提及",
-      "matches": []
+      "textHash": "4473af3e5e47818b8760f33fbb0193cb2fa6640cc9e171b39068efc5bba276be",
+      "status": "弱相关",
+      "matches": [
+        {
+          "keyword": "免费额度",
+          "snippet": "…of these items. You can remove the files as soon as the operation is complete. Free operations for managing your resources The resource management operations provi…",
+          "strength": "weak"
+        }
+      ]
     },
     {
       "itemId": "fli-7d723c69",
       "title": "额度变化 · Morph Labs：免费层「每月 200 次请求」与首充送 $5 未变，但托管模型阵容已更新（Kimi K3 → Kimi K3.1、新增 GLM-5.3-Flash 与多个 DeepSeek V4.1 Flash 变体，页面不再列出 Qwen/MiniMax），并新增 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash 的 Ultra 订阅。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:32.251Z",
+      "fetchedAt": "2026-12-16T06:35:49.946Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -1269,7 +1312,7 @@
       "title": "额度变化 · Anyscale：Anyscale pricing 页新增 KubeRay 专项 $500 Credits 与 KubeRay Connect 免费试用，并把项目模板额度细化为 $3 / $5 / $5，原有 $100 注册额度仍在。",
       "sourceName": "Anyscale",
       "sourceUrl": "https://www.anyscale.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:31.986Z",
+      "fetchedAt": "2026-12-16T06:35:49.998Z",
       "httpStatus": 200,
       "finalUrl": "https://www.anyscale.com/pricing",
       "textHash": "f6d2e945825e8477c74a757cc4ef53ac55376c6d135ae1db05484dde294c3dac",
@@ -1297,7 +1340,7 @@
       "title": "额度变化 · Parallel Web API：免费档由「Developer」更名为「Build」（额度仍为每月 5,000 次请求 + 留卡每月 $5 + 注册最高 $80），并新增「最高 $250 startup credits」，付费档由 Business 更名为 Scale、年付赠金升至 $12,000。",
       "sourceName": "Parallel Web API",
       "sourceUrl": "https://parallel.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:32.061Z",
+      "fetchedAt": "2026-12-16T06:35:50.096Z",
       "httpStatus": 200,
       "finalUrl": "https://parallel.ai/pricing",
       "textHash": "d6efaf5334af80090f1eb6f2a5c27d0a0a681cc40c335e4f5adee2fc5cb23602",
@@ -1325,20 +1368,35 @@
       "title": "额度变化 · 阶跃星辰 StepFun：StepAudio 3 系列限时免费截止时间由北京时间 2026-11-17 11:59:59 顺延至 2026-11-23 11:59:59（12:00:00 起按新价格计费）。",
       "sourceName": "阶跃星辰 StepFun",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details",
-      "fetchedAt": "2026-12-15T10:51:34.190Z",
-      "httpStatus": null,
-      "finalUrl": null,
-      "textHash": null,
-      "status": "无法访问",
-      "matches": [],
-      "error": "robots.txt 无法访问：fetch failed"
+      "fetchedAt": "2026-12-16T06:35:56.599Z",
+      "httpStatus": 200,
+      "finalUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details",
+      "textHash": "8d5b798ac2568d222be7de0d74c66d8c46dfcd9e84452f3f3558a2ff49e96252",
+      "status": "弱相关",
+      "matches": [
+        {
+          "keyword": "定价/计费",
+          "snippet": "API 定价 - StepFun 开放平台文档中心 Documentation Index Fetch the complete documentation index a…",
+          "strength": "weak"
+        },
+        {
+          "keyword": "截止日期",
+          "snippet": "…语音模型 【价格说明】：自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。同时，受上游算力资源成本上涨影响，为持续保障服务稳定性与推理质量，我们对部分语音模型的价格进行了调整，调整后的价格已包含在下表中，同样自北京时间…",
+          "strength": "weak"
+        },
+        {
+          "keyword": "免费额度",
+          "snippet": "…模型 【价格说明】：自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。同时，受上游算力资源成本上涨影响，为持续保障服务稳定性与推理质量，我们对部分语音模型的价格进行了调整，调整后的价格已包含在下表中，同样自北京时间 2…",
+          "strength": "weak"
+        }
+      ]
     },
     {
       "itemId": "fli-1f577256",
       "title": "额度变化 · Relace：官方定价页已改为全部模型按 token 计费（无订阅、无最低消费），不再出现免费套餐（free tier）与 compact/apply/rank/search 免费编程模型，模型阵容换成 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型。",
       "sourceName": "Relace",
       "sourceUrl": "https://relace.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:33.171Z",
+      "fetchedAt": "2026-12-16T06:35:51.619Z",
       "httpStatus": 200,
       "finalUrl": "https://relace.ai/pricing",
       "textHash": "5382cd43b06f7556e9a29ee6e4abbd1109426fae66718bcd4ba063709c8441e5",
@@ -1361,7 +1419,7 @@
       "title": "额度变化 · 通义千问 Qwen：官方文档移除了未实名老用户自动锁定开启「用尽即停」的规则描述，统一明确用尽即停默认关闭且需手动开启。",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:33.848Z",
+      "fetchedAt": "2026-12-16T06:35:52.467Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",
@@ -1379,20 +1437,20 @@
       "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS 开放平台付费模型开启六折优惠（TTS/转写/文生图单价下调），语言与视觉等 4 款模型仍维持限时免费 0 积分。",
       "sourceName": "复旦 MOSS (MOSI)",
       "sourceUrl": "https://platform.moss.cn/docs/models",
-      "fetchedAt": "2026-12-15T10:51:34.471Z",
+      "fetchedAt": "2026-12-16T06:35:52.130Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.moss.cn/docs/models",
-      "textHash": "dceeb39ca621c7817346cd56d1be2ec485c1c36bf2f5a4205b2d04ddbe1d1bc1",
+      "textHash": "236d86e403854ab91b3db0cdcda1a9af2fd07a6d09a78f0fce23482b04561f99",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "截止日期",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、end…",
           "strength": "weak"
         },
         {
           "keyword": "免费额度",
-          "snippet": "模型 - MOSS API MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。 了解活动 → 搜索文档、endpoint、字段… ⌘K 体验中心 价格 控制台 中文 登录 模型 开发者指南 接口参考 MCP Server 模型 开始使用…",
+          "snippet": "模型 - MOSS API MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生与首尾帧音视频同步生成，限时免费。 MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。 了解活动 → 搜索文档、endpo…",
           "strength": "weak"
         }
       ]
@@ -1402,10 +1460,10 @@
       "title": "额度变化 · Together AI：Tev1 4B Experimental 的输入计费微调为 $0.042/1M tokens（输出仍免费）；官方计费文档补充说明账户中的免费赠额不计入最低 $15 的充值门槛。",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:34.880Z",
+      "fetchedAt": "2026-12-16T06:35:53.162Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "弱相关",
       "matches": [
         {
@@ -1430,7 +1488,7 @@
       "title": "额度变化 · DeepSeek：新增文件解析与 OCR 计费规则，新增语音合成（TTS）与语音识别（ASR）5 折限时折扣，更新联网搜索与抓取适用范围说明。",
       "sourceName": "DeepSeek",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "fetchedAt": "2026-12-15T10:51:38.002Z",
+      "fetchedAt": "2026-12-16T06:35:56.249Z",
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
@@ -1458,7 +1516,7 @@
       "title": "额度变化 · Morph Labs：初创企业扶持额度（Startup Credits）由最高 $5K 调整为最高 $1K",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:35.412Z",
+      "fetchedAt": "2026-12-16T06:35:54.212Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -1471,7 +1529,7 @@
       "title": "额度变化 · GitHub Copilot：GitHub Copilot 移除了 Free 层固定 50 次聊天请求的表述，更新为受限的聊天与 Agent 用量（Limited chat and agent usage）并提供 Haiku 4.5、GPT-5 mini 等入门级模型访问，代码补全维持每月 2,000 次。",
       "sourceName": "GitHub Copilot",
       "sourceUrl": "https://github.com/features/copilot/plans",
-      "fetchedAt": "2026-12-15T10:51:35.489Z",
+      "fetchedAt": "2026-12-16T06:35:55.244Z",
       "httpStatus": 200,
       "finalUrl": "https://github.com/features/copilot/plans",
       "textHash": "699d7b068705b2dc626b534825683c1d374563be033231599fe284c460d612e9",
@@ -1494,7 +1552,7 @@
       "title": "额度变化 · Google Gemini：官方限速文档新增 Gemini Omni Flash (gemini-omni-1.2-flash) 限速表，明确标注该模型在 Free 层不受支持（Not supported）。",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:35.059Z",
+      "fetchedAt": "2026-12-16T06:35:54.994Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -1506,7 +1564,7 @@
       "title": "额度变化 · 月之暗面 Kimi：新用户认证赠送的 15 元代金券规则调整：现已支持用于 Kimi K3.1 Pro 和 Kimi K3，但不可用于高速版 Kimi K3.1 Pro Highspeed。",
       "sourceName": "月之暗面 Kimi",
       "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
-      "fetchedAt": "2026-12-15T10:51:38.596Z",
+      "fetchedAt": "2026-12-16T06:35:56.703Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.kimi.com/docs/pricing/chat",
       "textHash": "6f7cf61989fd22efd3d63fb57c151bf0aa05b3a47dbedd696c9607e495b21a2a",
@@ -1529,7 +1587,7 @@
       "title": "额度变化 · DeepSeek：经 DeepSeek Harness/Claude Code/Codex 的 Server 端工具调用访问的 Search/Fetch 接口，官方标注的免费期已于北京时间 2026-11-01 00:00 结束；网页搜索与抓取按次计费，每 1,000 次成功请求 5 元。",
       "sourceName": "DeepSeek",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "fetchedAt": "2026-12-15T10:51:37.676Z",
+      "fetchedAt": "2026-12-16T06:35:56.211Z",
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
@@ -1557,7 +1615,7 @@
       "title": "额度变化 · 通义千问 Qwen：新用户获取免费额度要求变更为必须先完成实名认证，开通后「免费额度用尽即停」默认关闭需自行开启。",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:36.083Z",
+      "fetchedAt": "2026-12-16T06:35:56.787Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",
@@ -1580,7 +1638,7 @@
       "title": "额度变化 · 云知声 Token Hub：快速入门页下线了原实名认证赠送具体 Token 资源包的说明与 U2 Flash 限时免费横幅，改版上线 U Plan 体系并提供 Free 档免费领取。",
       "sourceName": "云知声 Token Hub",
       "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "fetchedAt": "2026-12-15T10:51:38.829Z",
+      "fetchedAt": "2026-12-16T06:35:59.484Z",
       "httpStatus": 200,
       "finalUrl": "https://maas.unisound.com/docs/guide/quickstart",
       "textHash": "5d4ce977c771e7e6af6b740904a463b87590905401bfe4ff148ed83176ae0819",
@@ -1608,7 +1666,7 @@
       "title": "额度变化 · 小米 MiMo：MiMo-V2.5-Pro 与 MiMo-V2.5 已于 2026-10-21 10:00（UTC+8）正式下线且模型名称已失效",
       "sourceName": "小米 MiMo",
       "sourceUrl": "https://mimo.mi.com/",
-      "fetchedAt": "2026-12-15T10:51:39.135Z",
+      "fetchedAt": "2026-12-16T06:35:58.056Z",
       "httpStatus": 200,
       "finalUrl": "https://mimo.mi.com/",
       "textHash": "1ef3248d3354667b277697503005cba064ff6e0b9225c088244a63b2b19c65fe",
@@ -1626,10 +1684,10 @@
       "title": "额度变化 · Anthropic Claude：官方调整高级订阅体系并细化限额：新增 Ultra 计划（$200/月，含 $200 API 额度），Max 计划固定为 $100/月（含 $100 API 额度），并明确免费版同时存在每 5 小时和每周限额。",
       "sourceName": "Anthropic Claude",
       "sourceUrl": "https://claude.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:39.066Z",
+      "fetchedAt": "2026-12-16T06:35:57.813Z",
       "httpStatus": 200,
       "finalUrl": "https://claude.com/pricing",
-      "textHash": "f50aaceb4382159f80b0e767bccf88368e85149a43217625b933329486d47d7d",
+      "textHash": "b3c23f62f0a684e8132e80bca6a0fa56f9027a407da6aeaed76bb0807594a233",
       "status": "强命中",
       "matches": [
         {
@@ -1654,7 +1712,7 @@
       "title": "额度变化 · 通义千问 Qwen：官方移除文本类累计超 7000 万 Token 描述，新增模型额度下架机制说明，欠费规则放宽为仅停止欠费服务而不再全局封锁其他服务",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:39.195Z",
+      "fetchedAt": "2026-12-16T06:35:57.816Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",
@@ -1672,7 +1730,7 @@
       "title": "额度变化 · 云知声 Token Hub：视觉模型认证礼包赠送模型由 U1-OCR、U1-OCR-Med 升级为 U2-OCR、U2-OCR-Med（额度仍为各 500 万 tokens）。",
       "sourceName": "云知声 Token Hub",
       "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "fetchedAt": "2026-12-15T10:51:39.478Z",
+      "fetchedAt": "2026-12-16T06:35:59.538Z",
       "httpStatus": 200,
       "finalUrl": "https://maas.unisound.com/docs/guide/quickstart",
       "textHash": "5d4ce977c771e7e6af6b740904a463b87590905401bfe4ff148ed83176ae0819",
@@ -1695,7 +1753,7 @@
       "title": "额度变化 · 月之暗面 Kimi：新上线 Kimi K3.1 Pro 且明确与 K3 均不支持使用新用户 15 元代金券；公布 K2 系列模型将于 2026 年 10 月 31 日起停止向新用户开放并计划 12 月底下线",
       "sourceName": "月之暗面 Kimi",
       "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
-      "fetchedAt": "2026-12-15T10:51:40.282Z",
+      "fetchedAt": "2026-12-16T06:35:58.840Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.kimi.com/docs/pricing/chat",
       "textHash": "6f7cf61989fd22efd3d63fb57c151bf0aa05b3a47dbedd696c9607e495b21a2a",
@@ -1723,7 +1781,7 @@
       "title": "额度变化 · Cloudflare Workers AI：付费前沿模型名单新增 @cf/deepseek-ai/deepseek-v4.1-flash-1017，该模型不享受免费额度，需付费订阅或预付额度才能访问",
       "sourceName": "Cloudflare Workers AI",
       "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
-      "fetchedAt": "2026-12-15T10:51:39.180Z",
+      "fetchedAt": "2026-12-16T06:35:58.153Z",
       "httpStatus": 200,
       "finalUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "textHash": "4f7d6311d29bc2db2cbb516272cbc5464e979fe0cbb5213a4969e853168cbfe8",
@@ -1741,15 +1799,15 @@
       "title": "额度变化 · Together AI：Muse Spark Open 限时免费活动已结束，恢复为正常收费模型（输入 $1.25/1M tokens，输出 $4.25/1M tokens）",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:39.232Z",
+      "fetchedAt": "2026-12-16T06:35:58.217Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "强命中",
       "matches": [
         {
           "keyword": "$4.25",
-          "snippet": "…$1.00 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (…",
+          "snippet": "…$0.96 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (…",
           "strength": "strong"
         },
         {
@@ -1769,7 +1827,7 @@
       "title": "额度变化 · InceptionLabs：官方主推模型升级为 Mercury 3（文档快速入门已切为 mercury-3），并上线 launch 50% 折扣定价，涵盖 Mercury 3、Mercury Voice 与 Mercury Decide。",
       "sourceName": "InceptionLabs",
       "sourceUrl": "https://docs.inceptionlabs.ai/get-started",
-      "fetchedAt": "2026-12-15T10:51:39.268Z",
+      "fetchedAt": "2026-12-16T06:35:58.315Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.inceptionlabs.ai/get-started",
       "textHash": "2601d939c7a894e11385498a6d254fb0438d8ef62b6bfa4f19cc1a9ed356459d",
@@ -1781,15 +1839,15 @@
       "title": "额度变化 · Mancer：更正免费模型范围：官方模型列表中仅 MythoLite 标注为 FREE（上下文 2560、输出上限 150），MythoMax 及 Magnum 72B 均为付费模型；且官方说明账户积分负额度下仍可使用免费模型。",
       "sourceName": "Mancer",
       "sourceUrl": "https://mancer.tech/models",
-      "fetchedAt": "2026-12-15T10:51:40.314Z",
+      "fetchedAt": "2026-12-16T06:35:59.443Z",
       "httpStatus": 200,
       "finalUrl": "https://mancer.tech/models",
-      "textHash": "948c1425f7650d93b3028a73d5cfbd7c8c1fa73c768d9caf8f7d0dfc20370a04",
+      "textHash": "4b2649f0f87508c8b2d95cd3818c6a8b6f334888ac2d4808f85f1c80dc79a9a7",
       "status": "弱相关",
       "matches": [
         {
           "keyword": "免费额度",
-          "snippet": "…64 MythoLite Click for details online LLaMA 2 | 13B Creative, Roleplay 2560 150 FREE FREE 173.27206018604306 93.90871566645717 MythoMax Click for details online LLa…",
+          "snippet": "…54 MythoLite Click for details online LLaMA 2 | 13B Creative, Roleplay 2560 150 FREE FREE 219.52128904332244 85.77776549033997 MythoMax Click for details online LLa…",
           "strength": "weak"
         }
       ]
@@ -1799,7 +1857,7 @@
       "title": "额度变化 · 科大讯飞星火：星火API新增 Spark-X2.5-1.7B 免费及 Spark-X2.5-4B 限时免费领取，均支持在产品页免费领取。",
       "sourceName": "科大讯飞星火",
       "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
-      "fetchedAt": "2026-12-15T10:51:41.386Z",
+      "fetchedAt": "2026-12-16T06:36:00.200Z",
       "httpStatus": 200,
       "finalUrl": "https://xinghuo.xfyun.cn/sparkapi",
       "textHash": "7f33e20df1278d875174370b46d7b057d9fc1ef110bd54894cf20646ae44071e",
@@ -1811,7 +1869,7 @@
       "title": "额度变化 · NVIDIA NIM：官网首页代表性免费模型更新，展示了 Nemotron 3.5 Super VL、Nemotron 3.5 Lightning、DeepSeek V4.1 Flash 等最新模型。",
       "sourceName": "NVIDIA NIM",
       "sourceUrl": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview",
-      "fetchedAt": "2026-12-15T10:51:50.482Z",
+      "fetchedAt": "2026-12-16T06:36:10.446Z",
       "httpStatus": null,
       "finalUrl": null,
       "textHash": null,
@@ -1824,7 +1882,7 @@
       "title": "额度变化 · DeepSeek：deepseek-flash 底层版本更新为 DeepSeek-V4.1-Flash-1017；DeepSeek Harness/Claude Code/Codex 中访问 Search/Fetch 接口目前未计费，明确将于 2026 年 11 月 1 日起开始收费",
       "sourceName": "DeepSeek",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "fetchedAt": "2026-12-15T10:51:46.947Z",
+      "fetchedAt": "2026-12-16T06:36:00.098Z",
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
@@ -1842,10 +1900,10 @@
       "title": "额度变化 · Together AI：官方定价页新增 Muse Spark Open 限时免费活动（输入/输出均为 $0.00，有效期至 2026 年 10 月 18 日），但调用仍受平台最低 $15 充值门槛约束。",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:40.352Z",
+      "fetchedAt": "2026-12-16T06:35:59.568Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "弱相关",
       "matches": [
         {
@@ -1870,7 +1928,7 @@
       "title": "额度变化 · xAI Grok：新增最新旗舰模型 grok-4.7 及 grok-build-0.1，API 全线模型依然需充值使用，无免费层",
       "sourceName": "xAI Grok",
       "sourceUrl": "https://docs.x.ai/developers/pricing",
-      "fetchedAt": "2026-12-15T10:51:41.477Z",
+      "fetchedAt": "2026-12-16T06:36:00.696Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.grok.com/developers/pricing",
       "textHash": "62c356f43b7e28fe0f43ecd46ae982bf1298694f841b442d9e0bfbe87daa85a8",
@@ -1888,7 +1946,7 @@
       "title": "额度变化 · DeepSeek：新增网页搜索与抓取（Search & Fetch）API 定价，并上线 Claude Code 与 Codex 网页搜索两周限时免费活动",
       "sourceName": "DeepSeek",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "fetchedAt": "2026-12-15T10:51:42.918Z",
+      "fetchedAt": "2026-12-16T06:36:01.161Z",
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "textHash": "bf6c936a81dde3ec006104afa8b4d3864b4ffc567071fe9f4dcba978982b52d8",
@@ -1911,10 +1969,10 @@
       "title": "额度变化 · Hugging Face：Hugging Face 取消了免费用户每月 $0.10 的 Inference Providers 免费额度，免费用户需充值或升级 PRO 才能使用 API。",
       "sourceName": "Hugging Face",
       "sourceUrl": "https://huggingface.co/docs/inference-providers/pricing",
-      "fetchedAt": "2026-12-15T10:51:42.551Z",
+      "fetchedAt": "2026-12-16T06:36:01.254Z",
       "httpStatus": 200,
       "finalUrl": "https://huggingface.co/docs/inference-providers/pricing",
-      "textHash": "524f9a15569179e67ebce589f81c5d374c901ad43316bd3fb6a3ff598b63d9d7",
+      "textHash": "73c2e14cbd0170edbeca48770030ce934bc27afb886de267e52e77a1b3a6e0ad",
       "status": "弱相关",
       "matches": [
         {
@@ -1934,10 +1992,10 @@
       "title": "额度变化 · OpenRouter：官方定价 FAQ 明确免费模型数量为 25+ 款（4 家供应商），并补充失败请求同样计入每日额度上限、账户负余额会阻断免费模型调用等规则。",
       "sourceName": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/openrouter/free",
-      "fetchedAt": "2026-12-15T10:51:42.654Z",
+      "fetchedAt": "2026-12-16T06:36:00.785Z",
       "httpStatus": 200,
       "finalUrl": "https://openrouter.ai/openrouter/free",
-      "textHash": "3ca46f3b8ac3594407a869fd398a7f9aadf78eff9b0443e408af704b3e05c37f",
+      "textHash": "de8a578c7f069887c68c68a771cfb847c0e6847c64c8b278d3e50fe57404913e",
       "status": "弱相关",
       "matches": [
         {
@@ -1957,10 +2015,10 @@
       "title": "额度变化 · Fireworks AI：Muse Glimmer 30B SFT 限时免费微调活动的截止日期从 10/31 延长至 11/30。",
       "sourceName": "Fireworks AI",
       "sourceUrl": "https://fireworks.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:42.835Z",
+      "fetchedAt": "2026-12-16T06:36:01.000Z",
       "httpStatus": 200,
       "finalUrl": "https://fireworks.ai/pricing",
-      "textHash": "7af9ddad5163f8c7e952362852dfc24c7f76bb81f5ed0702e1822faa97073e9a",
+      "textHash": "7fa3e22b2ba7b274a506d1eb67647e88c2b701a83ab0b6de9a6b20e4f7c1280b",
       "status": "弱相关",
       "matches": [
         {
@@ -1975,7 +2033,7 @@
       "title": "额度变化 · Google Gemini：Google 上线新旗舰推理模型 Gemini 4 Argon，官方明确注明其不适用于免费层级",
       "sourceName": "Google Gemini",
       "sourceUrl": "https://aistudio.google.com/docs/pricing",
-      "fetchedAt": "2026-12-15T10:51:43.004Z",
+      "fetchedAt": "2026-12-16T06:36:01.119Z",
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/pricing",
       "textHash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
@@ -1987,7 +2045,7 @@
       "title": "额度变化 · MiniMax：订阅体系由 Token Plan 更新为 M Plan（Go/Explore/Build 档位）；上线 M3.1 Flash Preview 文本模型并发布 M2.5/M2.7 系列模型下线通知；Free 档不支持 API Key 接入，无免费 API 额度。",
       "sourceName": "MiniMax",
       "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
-      "fetchedAt": "2026-12-15T10:51:46.932Z",
+      "fetchedAt": "2026-12-16T06:36:03.254Z",
       "httpStatus": 200,
       "finalUrl": "https://platform.minimax.cn/docs/m-plan/intro",
       "textHash": "298671d3e2bbdc1e53aff944b68fdb5360be5d7a9c8ff8d7ff18cfab590296ee",
@@ -2005,10 +2063,10 @@
       "title": "额度变化 · Fireworks AI：官方页面移除了新账号 $1 免费额度并转为预付费充值模式，同时新增 Muse Glimmer 30B SFT 限时免信用卡免费训练活动",
       "sourceName": "Fireworks AI",
       "sourceUrl": "https://fireworks.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:43.880Z",
+      "fetchedAt": "2026-12-16T06:36:01.962Z",
       "httpStatus": 200,
       "finalUrl": "https://fireworks.ai/pricing",
-      "textHash": "7af9ddad5163f8c7e952362852dfc24c7f76bb81f5ed0702e1822faa97073e9a",
+      "textHash": "7fa3e22b2ba7b274a506d1eb67647e88c2b701a83ab0b6de9a6b20e4f7c1280b",
       "status": "弱相关",
       "matches": [
         {
@@ -2023,7 +2081,7 @@
       "title": "额度变化 · Cursor：定价体系全面调整，免费层包含有限智能体与 Grok 聊天/Imagine 用量且额度每周重置，付费档改为 Plus ($8/月) 至 Ultra ($200/月)",
       "sourceName": "Cursor",
       "sourceUrl": "https://cursor.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:45.080Z",
+      "fetchedAt": "2026-12-16T06:36:02.378Z",
       "httpStatus": 200,
       "finalUrl": "https://grok.com/pricing",
       "textHash": "aff0b9913e64bbffd0960facaeb77d197c39b1f957b082cb3d8c0d73ec0e1bec",
@@ -2051,10 +2109,10 @@
       "title": "额度变化 · SiliconFlow 硅基流动：定价页新增 0 元对话模型 Xing4.0-29B 与 bge-large 系列向量模型，并明确语音仅 ASR/GSR 与 SenseVoiceSmall 免费（TTS 合成收费）",
       "sourceName": "SiliconFlow 硅基流动",
       "sourceUrl": "https://www.siliconflow.cn/pricing",
-      "fetchedAt": "2026-12-15T10:51:46.743Z",
+      "fetchedAt": "2026-12-16T06:36:03.661Z",
       "httpStatus": 200,
       "finalUrl": "https://www.siliconflow.cn/pricing",
-      "textHash": "c94731337383ac2c9b41ba0db6e2491d7ccf397ff9611978a72ed55afe6e82a1",
+      "textHash": "7ad37da0cee2b441e5444dc1f2a62d16490cabb55275318a677e32eaa07cfa1e",
       "status": "弱相关",
       "matches": [
         {
@@ -2074,7 +2132,7 @@
       "title": "额度变化 · Nebius：官网移除了旧按需单价及 2026 年远期生效价标注，GPU 云按需价格调整为 B300 $9.50/h、B200 $8.50/h、H200 $5.40/h 等",
       "sourceName": "Nebius",
       "sourceUrl": "https://nebius.com/",
-      "fetchedAt": "2026-12-15T10:51:46.771Z",
+      "fetchedAt": "2026-12-16T06:36:02.402Z",
       "httpStatus": 200,
       "finalUrl": "https://nebius.com/",
       "textHash": "f7728327527a3d3a99e7174bb315dc4756f33c3aef0e0e70c0c1e01bbda29761",
@@ -2092,7 +2150,7 @@
       "title": "额度变化 · Qoder：Qwen3.8-Flash 限免活动已延长超过 9 月 30 日，具体截止日期改为待公布",
       "sourceName": "Qoder",
       "sourceUrl": "https://docs.qoder.com/account/pricing",
-      "fetchedAt": "2026-12-15T10:51:47.033Z",
+      "fetchedAt": "2026-12-16T06:36:02.868Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.qoder.com/account/pricing",
       "textHash": "0c3371d72c623a9780f283cab2d7b78013a4b9d1b7b14d3f7fc4f94d97cb53ae",
@@ -2104,7 +2162,7 @@
       "title": "额度变化 · 文心快码 Comate：个人标准版首次赠送额度由「¥10 智能体请求券」调整为「7 天有效期 5000 积分」",
       "sourceName": "文心快码 Comate",
       "sourceUrl": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
-      "fetchedAt": "2026-12-15T10:51:54.504Z",
+      "fetchedAt": "2026-12-16T06:36:10.407Z",
       "httpStatus": 200,
       "finalUrl": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
       "textHash": "15f14856279ef57eb3aa4630886d5b3c56a1b76daa63724beadd824c0f074a62",
@@ -2132,7 +2190,7 @@
       "title": "额度变化 · Zed：Pro 14 天免费试用包含的托管模型由 GPT-5.6 Luna 调整为 GPT-6 Luna",
       "sourceName": "Zed",
       "sourceUrl": "https://zed.dev/pricing",
-      "fetchedAt": "2026-12-15T10:51:47.069Z",
+      "fetchedAt": "2026-12-16T06:36:03.415Z",
       "httpStatus": 200,
       "finalUrl": "https://zed.dev/pricing",
       "textHash": "5039c3ab86f8f2fe87996aa46926e08d53a72c0fdabf45a48c373fc4af9c441f",
@@ -2155,7 +2213,7 @@
       "title": "额度变化 · 腾讯混元：免费额度范围不仅限于 Hunyuan-a13b，而是包含 Hunyuan-a13b、Hunyuan-role-latest、多模态视觉与翻译等 8 款模型共享 100 万 tokens，且嵌入模型独享 100 万 tokens；接口默认 5 并发且耗尽不自动转后付费。",
       "sourceName": "腾讯混元",
       "sourceUrl": "https://cloud.tencent.com/document/product/1729/97731",
-      "fetchedAt": "2026-12-15T10:51:48.968Z",
+      "fetchedAt": "2026-12-16T06:36:05.524Z",
       "httpStatus": 200,
       "finalUrl": "https://cloud.tencent.com/document/product/1729/97731",
       "textHash": "fbac7726f56d2a4c792992b5c31ec5904b47bc5304d23275b7c9805a2870f3bc",
@@ -2183,10 +2241,10 @@
       "title": "额度变化 · Anthropic Claude：Claude Max 订阅新增每月 $100 至 $200 API 额度，Team 订阅新增最高 $500/月共享 API 额度。",
       "sourceName": "Anthropic Claude",
       "sourceUrl": "https://claude.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:47.597Z",
+      "fetchedAt": "2026-12-16T06:36:04.031Z",
       "httpStatus": 200,
       "finalUrl": "https://claude.com/pricing",
-      "textHash": "0a14e2b1f6382ace525e4aaba5e61f488be986f9567c96dc9cc31cd8e473b36d",
+      "textHash": "b3c23f62f0a684e8132e80bca6a0fa56f9027a407da6aeaed76bb0807594a233",
       "status": "强命中",
       "matches": [
         {
@@ -2201,7 +2259,7 @@
         },
         {
           "keyword": "$500",
-          "snippet": "…app No model training on your content by default Mix and match seat types Up to $500 per month in pooled API credits † Enterprise For large businesses operating at…",
+          "snippet": "…app No model training on your content by default Mix and match seat types Up to $500 per month in pooled API credits † Enterprise For teams of 20+ with security or…",
           "strength": "strong"
         }
       ]
@@ -2211,10 +2269,10 @@
       "title": "额度变化 · Together AI：平台使用门槛调整：组织首次充值最低金额由 $5 提升至 $15（后续充值最低 $5）；仍然没有免费试用赠额。",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:47.643Z",
+      "fetchedAt": "2026-12-16T06:36:04.089Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "弱相关",
       "matches": [
         {
@@ -2229,7 +2287,7 @@
       "title": "额度变化 · 云知声 Token Hub：官方页首活动更新为 U2 Flash 限时免费无限量调用（2026.09.30-2026.10.31），社群活动变更为扫码入群领 5 亿 Token",
       "sourceName": "云知声 Token Hub",
       "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "fetchedAt": "2026-12-15T10:51:50.233Z",
+      "fetchedAt": "2026-12-16T06:36:06.974Z",
       "httpStatus": 200,
       "finalUrl": "https://maas.unisound.com/docs/guide/quickstart",
       "textHash": "5d4ce977c771e7e6af6b740904a463b87590905401bfe4ff148ed83176ae0819",
@@ -2252,7 +2310,7 @@
       "title": "额度变化 · InceptionLabs：官网更新模型定价，Mercury 2.5 输入价格由 $0.25 降至 $0.20/1M tokens，并列出 Mercury Voice 等新模型定价",
       "sourceName": "InceptionLabs",
       "sourceUrl": "https://docs.inceptionlabs.ai/get-started",
-      "fetchedAt": "2026-12-15T10:51:49.063Z",
+      "fetchedAt": "2026-12-16T06:36:05.614Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.inceptionlabs.ai/get-started",
       "textHash": "2601d939c7a894e11385498a6d254fb0438d8ef62b6bfa4f19cc1a9ed356459d",
@@ -2270,7 +2328,7 @@
       "title": "额度变化 · Mistral AI：付费订阅 Vibe Pro 附带的 API credits 调整为 $25.5/月，免费 API 端点与无新用户赠金政策保持不变",
       "sourceName": "Mistral AI",
       "sourceUrl": "https://docs.mistral.ai/inference/pricing",
-      "fetchedAt": "2026-12-15T10:51:49.116Z",
+      "fetchedAt": "2026-12-16T06:36:05.676Z",
       "httpStatus": 200,
       "finalUrl": "https://docs.mistral.ai/inference/pricing",
       "textHash": "b1783f49f7739fb8350b528863735cc5235d00d747c917b931f93ee1832b5dad",
@@ -2288,10 +2346,10 @@
       "title": "额度变化 · Together AI：官方价目表新增 Tev1 4B Experimental 模型，其输出 token 标为 Free（输入仍收取 $0.04/1M tokens），平台仍需最低充值 $5 方可调用。",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:49.151Z",
+      "fetchedAt": "2026-12-16T06:36:05.722Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "弱相关",
       "matches": [
         {
@@ -2311,10 +2369,10 @@
       "title": "额度变化 · Anthropic Claude：最新模型更新为 Sonnet 5.5，Sonnet 5 已移入 Legacy models；网页端免费版明确支持 Sonnet 与 Haiku（不支持 Opus 与 Fable）。",
       "sourceName": "Anthropic Claude",
       "sourceUrl": "https://claude.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:49.273Z",
+      "fetchedAt": "2026-12-16T06:36:05.822Z",
       "httpStatus": 200,
       "finalUrl": "https://claude.com/pricing",
-      "textHash": "8beda812ebec0297a34c88a6fc91a6ad1e7fa5b92442e61afb332700f5b1561f",
+      "textHash": "b3c23f62f0a684e8132e80bca6a0fa56f9027a407da6aeaed76bb0807594a233",
       "status": "弱相关",
       "matches": [
         {
@@ -2334,10 +2392,10 @@
       "title": "额度变化 · Anthropic Claude：官方定价页当前代际已变为 Opus 5.5（Opus 5 与 Fable 5 移入 legacy models），档案所列当前代际模型与“官方建议从 Opus 5 起步”的表述已过时",
       "sourceName": "Anthropic Claude",
       "sourceUrl": "https://claude.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:50.214Z",
+      "fetchedAt": "2026-12-16T06:36:06.793Z",
       "httpStatus": 200,
       "finalUrl": "https://claude.com/pricing",
-      "textHash": "f50aaceb4382159f80b0e767bccf88368e85149a43217625b933329486d47d7d",
+      "textHash": "7718394ef54fab7016dd6f3e6413ad5c76a00ed6203bf0e567c4e9d134b78a0d",
       "status": "弱相关",
       "matches": [
         {
@@ -2357,7 +2415,7 @@
       "title": "额度变化 · Amazon Bedrock：AWS 免费套餐抵扣金为开户立得 $100、最高再得 $100，6 个月内合计最高 $200，档案与攻略中“$100+最高 $200/合计 $300”的数字与官方页不符",
       "sourceName": "Amazon Bedrock",
       "sourceUrl": "https://aws.amazon.com/free/",
-      "fetchedAt": "2026-12-15T10:51:51.261Z",
+      "fetchedAt": "2026-12-16T06:36:07.840Z",
       "httpStatus": 200,
       "finalUrl": "https://aws.amazon.com/free/",
       "textHash": "d0e05d5e33ececc44553682cdf408850fa0730045eeb19c12ee2bba2a8a87f8b",
@@ -2385,10 +2443,10 @@
       "title": "额度变化 · 中国电信 天翼云/息壤智算：天翼云大模型专项页当前显示 Token Plan 畅享版 29.9 元/月对应 4000 万 Tokens，档案“2500 万 tokens 对应 29.9 元畅享版”与页面数字不符，且页面新增编程 Token Plan 付费系列",
       "sourceName": "中国电信 天翼云/息壤智算",
       "sourceUrl": "https://www.teleai.com.cn/docOverview",
-      "fetchedAt": "2026-12-15T10:51:52.512Z",
+      "fetchedAt": "2026-12-16T06:36:09.636Z",
       "httpStatus": 200,
       "finalUrl": "https://www.teleai.com.cn/docOverview",
-      "textHash": "5e07e7e1e1c63c2da2569d2908f8dce73993053253c6ae0270ebc18cf685ff19",
+      "textHash": "029060676c592b4bef5dca2c6d5a0d38b19df972c96fe1903de9d8558d555f35",
       "status": "页面未提及",
       "matches": []
     },
@@ -2397,7 +2455,7 @@
       "title": "额度变化 · Cloudflare Workers AI：官方定价页明确 kimi-k2.6/k2.7-code、glm-5.2/5.3/5.3-flash、deepseek-v4-flash-0731/v4-pro-0813 等模型需付费计费方式（Workers Paid 或预付 AI Gateway credits），不在每日 10,000 Neurons 免费层内，且这些付费模型限速仅 20/50 次每分钟，档案将其列为免费额度覆盖模型有误。",
       "sourceName": "Cloudflare Workers AI",
       "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
-      "fetchedAt": "2026-12-15T10:51:50.530Z",
+      "fetchedAt": "2026-12-16T06:36:07.899Z",
       "httpStatus": 200,
       "finalUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "textHash": "4f7d6311d29bc2db2cbb516272cbc5464e979fe0cbb5213a4969e853168cbfe8",
@@ -2420,7 +2478,7 @@
       "title": "额度变化 · Morph Labs：官方定价页显示免费层仅为“每月 200 次请求”，$10 是付费充值起步价、新用户首次充值额外送 $5，并无随 WarpGrep/Glance 工具附带的“每月 $10 免费算力额度”。",
       "sourceName": "Morph Labs",
       "sourceUrl": "https://www.morphllm.com/pricing",
-      "fetchedAt": "2026-12-15T10:51:51.566Z",
+      "fetchedAt": "2026-12-16T06:36:08.977Z",
       "httpStatus": 429,
       "finalUrl": "https://www.morphllm.com/pricing",
       "textHash": null,
@@ -2433,7 +2491,7 @@
       "title": "额度变化 · Nebius：档案记 H200 按需 $4.55/时与官方价目表现价 $4.50/时矛盾，且页面新增 2026-10-01 生效的调价列（B300 $9.50、B200 $8.50、H200 $5.40）；免费额度事实（$25 首付转余额、promo code 送金）不变。",
       "sourceName": "Nebius",
       "sourceUrl": "https://nebius.com/",
-      "fetchedAt": "2026-12-15T10:51:51.278Z",
+      "fetchedAt": "2026-12-16T06:36:09.001Z",
       "httpStatus": 200,
       "finalUrl": "https://nebius.com/",
       "textHash": "f7728327527a3d3a99e7174bb315dc4756f33c3aef0e0e70c0c1e01bbda29761",
@@ -2451,10 +2509,10 @@
       "title": "额度变化 · Together AI：Together AI 官方价目表中 Ternary Bonsai 27B 输入/输出均为 $0.00/1M tokens，与档案“无免费模型层、均需充值后按量调用”的免费/付费属性判断矛盾（平台仍要求最低 $5 充值、无免费试用）。",
       "sourceName": "Together AI",
       "sourceUrl": "https://www.together.ai/pricing",
-      "fetchedAt": "2026-12-15T10:51:51.310Z",
+      "fetchedAt": "2026-12-16T06:36:09.032Z",
       "httpStatus": 200,
       "finalUrl": "https://www.together.ai/pricing",
-      "textHash": "0170bb74b87c7621bbb01769ba608a392974b8025bc1540d248fb731350061a9",
+      "textHash": "db6e4c88fb0ddc6d7c16f95129f702500142fbacaa62b4e0c3af151f49c3a022",
       "status": "弱相关",
       "matches": [
         {
@@ -2474,7 +2532,7 @@
       "title": "额度变化 · 云知声 Token Hub：实名认证认证礼包在原有 U2/U2-Med/U1-OCR/ASR/TTS 之外新增 U2 Flash、U1-OCR-Med 各 500 万 tokens 与 U2-TTS-Clone、U2-TTS-Design 各 2 万字，且官方页首标注 U2 Flash 全新上线（注册即领 1 亿 Token 活动），免费模型清单需扩充。",
       "sourceName": "云知声 Token Hub",
       "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "fetchedAt": "2026-12-15T10:51:52.979Z",
+      "fetchedAt": "2026-12-16T06:36:10.087Z",
       "httpStatus": 200,
       "finalUrl": "https://maas.unisound.com/docs/guide/quickstart",
       "textHash": "5d4ce977c771e7e6af6b740904a463b87590905401bfe4ff148ed83176ae0819",
@@ -2497,7 +2555,7 @@
       "title": "额度变化 · 通义千问 Qwen：更新为千问AI平台最新规则：文本模型免费额度累计超 7000 万 Token，新上线模型自发布起另享 90 天独立额度，明确区分未认证与已认证用户的用尽即停策略。",
       "sourceName": "通义千问 Qwen",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "fetchedAt": "2026-12-15T10:51:53.197Z",
+      "fetchedAt": "2026-12-16T06:36:11.276Z",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "textHash": "215e370af0139b4a901fc9c8965262d7489a02e1c8c8351504c2d5744e464ab0",

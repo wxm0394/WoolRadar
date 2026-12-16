@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T10:50:58.592Z",
+  "fetchedAt": "2026-12-16T06:35:15.789Z",
   "count": 88,
   "vendors": [
     {
@@ -11,7 +11,7 @@
       "validity": "以账户内余额标注为准",
       "preconditions": "注册平台账号；按量计费，并发限制随账户充值等级（Tier）提升",
       "promotions": "实行**峰谷定价**（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。**周边 API 计费**：Search API（文字）与 Fetch API 每 1,000 次成功请求 5 元（自 2026 年 11 月 18 日起调用模型触发的服务端搜索与网页抓取工具本身不再计费，结果按模型 Token 用量计费）；文件解析与 OCR 每 1,000 页 1.5 元；**语音 API 限时 5 折**：语音合成（TTS）1.5 元/万字符（刊例 3 元）、语音识别（ASR）0.39 元/小时音频（刊例 0.78 元）。费用优先扣减赠送余额。",
-      "reviewed": "2026-11-23"
+      "reviewed": "2026-12-16"
     },
     {
       "id": "aliyun_qwen",
@@ -40,11 +40,11 @@
       "name": "Kimi (月之暗面)",
       "homepage": "https://www.moonshot.cn/",
       "primaryUrl": "https://platform.kimi.com/console/api-keys",
-      "freeQuota": "实名认证赠送 **15 元代金券**（官方问答明确：“国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准",
+      "freeQuota": "国内用户**完成首次充值后可领取 15 元代金券**（官方问答明确：“国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准。个人充值仍需先完成个人认证。",
       "validity": "以券面标注为准（官方文档未载明有效期）",
-      "preconditions": "国内注册并完成实名认证",
-      "promotions": "官方问答明确：**国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
-      "reviewed": "2026-11-08"
+      "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
+      "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
+      "reviewed": "2026-12-16"
     },
     {
       "id": "minimax",
@@ -306,7 +306,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "id": "xai_grok",
@@ -361,7 +361,7 @@
       "validity": "免费请求额度按日刷新，具体模型随上游供给调整",
       "preconditions": "邮箱或 GitHub 登录创建 API Key，免信用卡",
       "promotions": "一个 API Key 统一切换全球多家模型厂商；购满 10 credits 可将免费模型日限提升至 1,000 次。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cloudflare_workers_ai",
@@ -372,7 +372,7 @@
       "validity": "**每日 UTC 0 点重置**",
       "preconditions": "注册 Cloudflare 账号即可使用，免绑卡",
       "promotions": "与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cohere",
