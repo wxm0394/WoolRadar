@@ -63,9 +63,9 @@ test('extractMergeKeys: 模板标题不再产出通用 CJK 键', () => {
 
 test('clusterWoolItems: 《》中英桥接仍能合并跨源重复', () => {
   const items = [
-    makeItem({ title: '《斗阵骑士 Knightica》限免', category: '游戏' }),
-    makeItem({ title: '《斗阵骑士》免费领', category: '游戏' }),
-    makeItem({ title: 'Knightica Free', category: '游戏' }),
+    makeItem({ title: '《斗阵骑士 Knightica》限免', category: '数字会员与影音' }),
+    makeItem({ title: '《斗阵骑士》免费领', category: '数字会员与影音' }),
+    makeItem({ title: 'Knightica Free', category: '数字会员与影音' }),
   ];
   const clustered = clusterWoolItems(items);
   assert.equal(clustered.length, 1);
@@ -76,14 +76,14 @@ test('clusterWoolItems: 主卡优先核验状态更高的条目', () => {
   const items = [
     makeItem({
       title: '《斗阵骑士 Knightica》限免',
-      category: '游戏',
+      category: '数字会员与影音',
       verificationStatus: '未核验',
       hasOfficialLink: true,
       publishedAt: '2026-12-16T10:00:00Z',
     }),
     makeItem({
       title: '《斗阵骑士》免费领',
-      category: '游戏',
+      category: '数字会员与影音',
       verificationStatus: '官方已核验',
       hasOfficialLink: false,
       publishedAt: '2026-12-15T10:00:00Z',
