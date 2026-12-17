@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T21:46:09.989Z",
+  "fetchedAt": "2026-12-17T07:20:05.648Z",
   "count": 88,
   "vendors": [
     {
@@ -66,7 +66,7 @@
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
       "preconditions": "注册火山引擎账号并完成实名认证",
       "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "xiaomi_mimo",
@@ -132,7 +132,7 @@
       "validity": "官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。",
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
       "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "longcat_meituan",
@@ -195,10 +195,10 @@
       "homepage": "https://platform.mosi.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "三款模型限时 0 积分（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0），官方未公布限免截止日；原 API 限时 6 折优惠已结束并恢复原价计费",
+      "validity": "MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 限免预计至 12 月 21 日 15:00；MOSS-VL-1.0 和 MOSS-VL-Realtime-1.0 仍为限时 0 积分，页面未注明截止时间。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
       "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "qiniu",
@@ -209,7 +209,7 @@
       "validity": "2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型",
       "preconditions": "七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计）",
       "promotions": "1024 程序员节限时活动（2026-10-24 00:00 起，至 2026-12-31 23:59）",
-      "reviewed": "2026-12-04"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "ppio",
@@ -220,7 +220,7 @@
       "validity": "不适用（无公开赠送政策）",
       "preconditions": "注册账号并绑定手机号；按量付费",
       "promotions": "提供 Token Plan 订阅套餐（ppio.com/token-plan）；“初创扶持最高 10 万元”在官方页面无记载，不予采信。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "china_telecom_tianyi",
@@ -231,7 +231,7 @@
       "validity": "试用体验金与 tokens 有效期以试用中心规则为准",
       "preconditions": "实名认证天翼云账号",
       "promotions": "Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "china_mobile_moma",
@@ -253,7 +253,7 @@
       "validity": "体验金以控制台到账信息为准；Mem360 为限时免费",
       "preconditions": "360 账号注册并完成实名认证",
       "promotions": "集成 360 搜索增强能力；模型与价格以 /open/models 页面实时列表为准。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "modelscope",
@@ -306,7 +306,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-16"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "xai_grok",
@@ -405,7 +405,7 @@
       "validity": "永久有效（遵守许可条款）",
       "preconditions": "遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权",
       "promotions": "主流推理平台（Groq、Cerebras、Cloudflare、Together、DeepInfra 等）均托管 Llama 4。",
-      "reviewed": "2026-11-02"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "cerebras",
@@ -427,7 +427,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "fireworks_ai",
@@ -438,7 +438,7 @@
       "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "deepinfra",
@@ -449,7 +449,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "nebius",
@@ -471,7 +471,7 @@
       "validity": "赠送积分用完即止（以账户页显示为准）",
       "preconditions": "API 需注册平台账号；开源权重自行下载部署",
       "promotions": "**Stability AI Community License**：年营收低于 **100 万美元** 的组织/个人可免费使用（含商用），超过需申请企业授权。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "ai21_labs",
@@ -564,11 +564,11 @@
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/pricing/",
-      "freeQuota": "无免费额度：全面转向按量计费（Pay-as-you-go）及月度订阅（Inference Pass $20/月起），未提供常设免费层或免充值试用赠额。",
+      "freeQuota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 38,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
       "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "ncompass",
@@ -662,7 +662,7 @@
       "validity": "探索额度 **6 个月**；Always Free 永久",
       "preconditions": "注册 AWS 账号并绑定信用卡；控制台开通 Model Access",
       "promotions": "**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "azure_openai",
@@ -684,7 +684,7 @@
       "validity": "通用试用金 90 天；Gemini platform 适用资格以 Google Cloud 试用条款及开通日期为准",
       "preconditions": "Google 账号 + 开通 Cloud Billing（需信用卡验证）",
       "promotions": "**Gemini Enterprise Plus 版 30 天免费试用**（在一个平台上管理、部署并安全守护所有 AI 智能体）；**Google for Startups Cloud Program**：标准 **$200,000**，AI 初创公司最高 **$350,000**。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "oracle_oci_ai",
@@ -717,7 +717,7 @@
       "validity": "Startup Program 获批赠额自发放起 6 个月有效。普通账户试用期限未从现行官方资料确认。",
       "preconditions": "注册账号；Startup Program 需申请审核",
       "promotions": "Startup Program 需申请；获批后专用部署或训练最高 $25,000，Model APIs 最高 $2,500。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "modal",
@@ -728,7 +728,7 @@
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-13"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "modular_cloud",
@@ -771,7 +771,7 @@
       "freeQuota": "Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储",
       "validity": "常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启",
       "preconditions": "注册账号即可，Free 档明写 No credit card、No commitments；注册环节含手机号验证",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "onkernel",
@@ -781,7 +781,7 @@
       "freeQuota": "free $0/月 + 用量费：**每月 $5 免费额度**、5 并发浏览器、live view、stealth mode（含验证码求解与 Kernel 托管住宅代理）、managed auth（3 connections）、session replays（1 天）、文件上传/下载、vaults & payments（3 vaults）",
       "validity": "每月 $5 额度；官方 FAQ 另写 “Your first $5 in usage is free”",
       "preconditions": "免绑卡注册（FAQ：“You can sign up without a credit card”）",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "zilliz_cloud",
@@ -857,7 +857,7 @@
       "validity": "按月重置",
       "preconditions": "GitHub 账号，无需付款方式",
       "promotions": "**已验证的学生、教师与热门开源项目维护者可有资格免费获得 Copilot Pro**（套餐文档原文：Verified teachers, and maintainers of popular open source projects may be eligible for free access to Copilot Pro）；付费 Pro / Pro+ / Business / Enterprise 档解锁更多请求与旗舰模型",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "cursor_ide",
@@ -879,7 +879,7 @@
       "validity": "Free 档 $0/月、credits 按月计；页面 JSON-LD 标注 “Kiro Free” price 0",
       "preconditions": "社交账号或 AWS Builder ID 登录（升级付费档时首次登录发放试用）",
       "promotions": "首次升级 Pro 可获得当月剩余时间免订阅费和 500 试用 Credits；试用 Credits 有效期 12 个月；与 Kiro Free 每月 50 Credits 分开计算。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "zed",
@@ -927,10 +927,10 @@
       "name": "Nango (第三方集成 / API 连接)",
       "homepage": "https://nango.dev",
       "primaryUrl": "https://nango.dev/pricing",
-      "freeQuota": "Free $0/月：10 个 connections、**10 hours 计算/月**、10GB 数据传输/月、不限 environments",
+      "freeQuota": "Free $0/月：10 个 connections、10k tool calls/月、20k webhooks/月、20k proxy requests/月、10 小时计算/月、10GB 数据传输/月；每月重置，超出需升级",
       "validity": "按月发放；官方定价页未标注结束日期",
       "preconditions": "注册 app.nango.dev 账号即可",
-      "reviewed": "2026-11-21"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "portkey",
