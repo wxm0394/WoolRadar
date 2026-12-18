@@ -1,20 +1,20 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-17T18:27:36.934Z",
-  "count": 135,
+  "fetchedAt": "2026-12-18T06:38:42.781Z",
+  "count": 138,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 4,
     "kindCount": {
-      "deal": 67,
-      "price_change": 53,
+      "deal": 69,
+      "price_change": 54,
       "change": 15,
       "news": 0
     },
     "directionCount": {
-      "positive": 62,
-      "negative": 62,
+      "positive": 64,
+      "negative": 63,
       "neutral": 11
     },
     "kindPct": {
@@ -461,6 +461,117 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true
+    },
+    {
+      "id": "fli-43e884d2",
+      "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS-VL 系列限时免费活动新增明确结束时间，将于 12 月 21 日 15:00 恢复计费。",
+      "reward": "MOSS-VL 系列限时免费活动新增明确结束时间，将于 12 月 21 日 15:00 恢复计费。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "createdAt": "2026-12-18T00:00:00.000Z",
+      "updatedAt": "2026-12-18T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-moss-mosi",
+      "sourceName": "复旦 MOSS (MOSI)",
+      "sourceUrl": "https://platform.moss.cn/docs/models",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "复旦 MOSS (MOSI)",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#18-复旦-moss-mosi",
+      "linkText": "模型列表（官方全文，含计费标准）"
+    },
+    {
+      "id": "fli-25204db5",
+      "title": "额度变化 · Inference.net：Inference Pass 各档额度及对应模型估算次数下调，Fleet 每周 DeepSeek 额度由约 38,000 次降至约 28,000 次。",
+      "reward": "Inference Pass 各档额度及对应模型估算次数下调，Fleet 每周 DeepSeek 额度由约 38,000 次降至约 28,000 次。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "createdAt": "2026-12-18T00:00:00.000Z",
+      "updatedAt": "2026-12-18T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-inference-net",
+      "sourceName": "Inference.net",
+      "sourceUrl": "https://inference.net/pricing/",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Inference.net",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "positive",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
+      "linkText": "Pricing（免费档额度）"
+    },
+    {
+      "id": "fli-43ecb43c",
+      "title": "额度变化 · Dify：Sandbox 新增每月 500 次应用运行额度，并明确 200 AI credits 为基础模型的一次性额度；另新增 50 MB 向量存储和 1,000 次总量触发事件额度。",
+      "reward": "Sandbox 新增每月 500 次应用运行额度，并明确 200 AI credits 为基础模型的一次性额度；另新增 50 MB 向量存储和 1,000 次总",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "createdAt": "2026-12-18T00:00:00.000Z",
+      "updatedAt": "2026-12-18T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-dify",
+      "sourceName": "Dify",
+      "sourceUrl": "https://dify.ai/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Dify",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "positive",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#85-dify-云版-sandbox",
+      "linkText": "定价页"
     },
     {
       "id": "fli-459d5d71",

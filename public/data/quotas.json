@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T18:27:36.934Z",
+  "fetchedAt": "2026-12-18T06:38:42.781Z",
   "count": 88,
   "vendors": [
     {
@@ -132,7 +132,7 @@
       "validity": "官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。",
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
       "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "longcat_meituan",
@@ -195,10 +195,10 @@
       "homepage": "https://platform.mosi.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 限免预计至 12 月 21 日 15:00；MOSS-VL-1.0 和 MOSS-VL-Realtime-1.0 仍为限时 0 积分，页面未注明截止时间。",
+      "validity": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
       "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "qiniu",
@@ -295,7 +295,7 @@
       "validity": "免费测试请求为注册后一次性体验；额度政策以官方定价页为准",
       "preconditions": "注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额",
       "promotions": "符合条件的 ChatGPT Pro 和 Business 付费订阅可关联 API 组织领取当期赠额，随续订发放，有效期至本账期结束。Batch、提示缓存等按 API 定价规则。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "google_gemini",
@@ -427,7 +427,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "fireworks_ai",
@@ -438,7 +438,7 @@
       "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "deepinfra",
@@ -564,11 +564,11 @@
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/pricing/",
-      "freeQuota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 38,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
+      "freeQuota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 28,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
       "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "ncompass",
@@ -610,7 +610,7 @@
       "freeQuota": "Apodex 1.1 Mini 曾上线限免。现行模型目录未列出，原详情入口返回 404，无法确认仍可免费调用。",
       "validity": "历史上线活动；当前免费资格未确认",
       "preconditions": "注册账号并创建 API Key；以模型目录和账户计费条件为准",
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "parallel_ai",
@@ -620,7 +620,7 @@
       "freeQuota": "Build（Pay-as-you-go）：符合条件的绑卡组织每月自动获一笔 **$5 免费额度**，按各 API 单价抵扣；注册最高另赠 **$80**，另有最高 **$250 startup credits**",
       "validity": "每月发放 $5；未用余额月底清零",
       "preconditions": "月度 $5 需绑卡，每张卡仅能为一个组织开通；Marketplace 和后付费组织不符合月度赠额资格",
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "sambanova",
@@ -673,7 +673,7 @@
       "validity": "$200 赠金 **30 天**；12 个月免费层按服务规则",
       "preconditions": "注册 Azure 账号（需信用卡/身份验证）；OpenAI 服务需在 Foundry 中申请接入",
       "promotions": "**Microsoft for Startups Founders Hub** 最高 **$150,000** Azure 额度。",
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "gcp_vertex_ai",
@@ -791,7 +791,7 @@
       "freeQuota": "Serverless Free $0/月：**5GB 存储 + 每月 2.5M vCU** + 最多 5 个 collection",
       "validity": "官方写 per month included；未标结束日期",
       "preconditions": "注册 cloud.zilliz.com 账号即可",
-      "reviewed": "2026-12-06"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "qoder",
@@ -917,10 +917,10 @@
       "name": "Dify (云版 Sandbox)",
       "homepage": "https://dify.ai",
       "primaryUrl": "https://dify.ai/pricing",
-      "freeQuota": "Sandbox 免费：**200 message credits**、5 Apps、1 Member、50 知识库文档、50MB 知识库存储",
+      "freeQuota": "Sandbox 免费：**200 AI credits total（basic models，一次性）**、**500 app runs / month**、5 Apps、1 Member、50 知识库文档、50 MB 知识库向量存储、1,000 次总量触发事件（不重置）",
       "validity": "**Sandbox 的 200 条不带「/ month」**（同页 Professional 写 5,000 message credits / month、Team 写 10,000 / month）——按官方措辞是一次性体验额度，不是月度额度",
       "preconditions": "注册 cloud.dify.ai 账号即可",
-      "reviewed": "2026-11-17"
+      "reviewed": "2026-12-18"
     },
     {
       "id": "nango",
