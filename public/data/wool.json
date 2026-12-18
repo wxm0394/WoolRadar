@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-18T06:38:42.781Z",
+  "fetchedAt": "2026-12-18T18:08:56.499Z",
   "count": 138,
   "stats": {
     "unknownVendorCount": 0,
@@ -83,7 +83,7 @@
       "publishedAt": "2026-12-15T17:48:18.000Z",
       "createdAt": "2026-12-15T17:48:18.000Z",
       "updatedAt": "2026-12-15T17:48:18.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-openrouter-free",
       "sourceName": "OpenRouter",
