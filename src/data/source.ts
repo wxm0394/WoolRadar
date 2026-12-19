@@ -13,7 +13,8 @@ export type WoolSourceEventType =
   | 'updated'
   | 'expired'
   | 'source_failed'
-  | 'source_recovered';
+  | 'source_recovered'
+  | 'synced';
 
 export interface WoolSourceEvent {
   type: WoolSourceEventType;

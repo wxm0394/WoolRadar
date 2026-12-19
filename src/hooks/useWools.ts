@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SourceChannel, WoolItem } from '../data/woolData';
 import type { WoolSource, WoolSourceEvent } from '../data/source';
-import { mockSource } from '../data/mockSource';
 import { realSource } from '../data/realSource';
 
 /** “新增 / 已更新”标记的最长展示时间，超时自动淡化 */
@@ -72,7 +71,10 @@ export function useWools(): UseWoolsResult {
   });
   const [loading, setLoading] = useState<boolean>(sourceKind === 'real');
 
-  const activeSource: WoolSource = sourceKind === 'real' ? realSource : mockSource;
+  const [mockInstance, setMockInstance] = useState<Awaited<typeof import('../data/mockSource')>['mockSource'] | null>(null);
+  const mockRef = useRef(mockInstance);
+  mockRef.current = mockInstance;
+  const activeSource: WoolSource = sourceKind === 'mock' && mockInstance ? mockInstance : realSource;
 
   // 读取真实数据源当前状态，供 UI 展示“数据来源 / 最后更新时间 / 失败原因”
   const [realStatus, setRealStatus] = useState<ReturnType<typeof realSource.getStatus> | null>(
@@ -95,13 +97,14 @@ export function useWools(): UseWoolsResult {
           setLoading(false);
         }
       } else {
+        const { mockSource } = await import('../data/mockSource');
+        if (cancelled) return;
+        setMockInstance(mockSource);
         const snapshot = mockSource.list();
-        if (!cancelled) {
-          setItems(snapshot.items);
-          setChannels(snapshot.channels);
-          setRealStatus(null);
-          setLoading(false);
-        }
+        setItems(snapshot.items);
+        setChannels(snapshot.channels);
+        setRealStatus(null);
+        setLoading(false);
         mockSource.start();
       }
     };
@@ -157,12 +160,12 @@ export function useWools(): UseWoolsResult {
 
   const pause = useCallback(() => {
     setPaused(true);
-    mockSource.pause();
+    mockRef.current?.pause();
   }, []);
 
   const resume = useCallback(() => {
     setPaused(false);
-    mockSource.resume();
+    mockRef.current?.resume();
   }, []);
 
   const trigger = useCallback(() => {
@@ -174,13 +177,13 @@ export function useWools(): UseWoolsResult {
         setRealStatus(realSource.getStatus());
       });
     } else {
-      mockSource.trigger();
+      mockRef.current?.trigger();
     }
   }, [sourceKind]);
 
   const markViewed = useCallback((itemId: string) => {
     if (sourceKind === 'mock') {
-      mockSource.markViewed(itemId);
+      mockRef.current?.markViewed(itemId);
     }
     setFadeVersion((v) => v + 1);
   }, [sourceKind]);
@@ -192,7 +195,7 @@ export function useWools(): UseWoolsResult {
       const referenceIso = item.updatedAt ?? item.publishedAt;
       const ageMs = Date.parse(activeSource.nowIso()) - new Date(referenceIso).getTime();
       const stillFresh = Number.isFinite(ageMs) && ageMs < FRESH_MARK_TTL_MS;
-      const faded = sourceKind === 'mock' ? mockSource.isFaded(item.id) : false;
+      const faded = sourceKind === 'mock' ? Boolean(mockRef.current?.isFaded(item.id)) : false;
       return {
         isNew: Boolean(item.isNew) && stillFresh && !faded,
         isUpdated: Boolean(item.isUpdated) && stillFresh && !faded,

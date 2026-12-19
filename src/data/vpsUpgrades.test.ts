@@ -372,10 +372,57 @@ test('P0/P1/P2 升级：88 家常驻目录解析、中英双语互通检索与 P
   assert.equal(payload.status, '待领');
   assert.ok(payload.name.includes('SiliconFlow'));
 
+  assert.equal(DEFAULT_FLEET_SERVER_URL, '');
   const curlCmd = buildFleetCurlCommand(payload, {
-    serverUrl: DEFAULT_FLEET_SERVER_URL,
+    serverUrl: 'http://fleet.example.local:8080',
     adminKey: 'pve-secret-123',
   });
-  assert.ok(curlCmd.includes('http://192.168.71.210:8080/api/v1/resources'));
+  assert.ok(curlCmd.includes('http://fleet.example.local:8080/api/v1/resources'));
   assert.ok(curlCmd.includes('X-Admin-Key: pve-secret-123'));
+});
+
+test('createVpsHttpServer 启用 adminToken 与 requireLifecycleToken 后拒绝未授权写请求', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'woolradar-auth-test-'));
+  const stateFilePath = path.join(tmpDir, 'vps-state.json');
+
+  const { server } = createVpsHttpServer({
+    stateFilePath,
+    adminToken: 'top-secret-admin',
+    requireLifecycleToken: true,
+    corsOrigin: 'https://woolradar.example.com',
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = (server.address() as AddressInfo).port;
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  try {
+    const unauthState = await fetch(`${baseUrl}/api/state`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ claimed: ['x'] }),
+    });
+    assert.equal(unauthState.status, 401);
+    assert.equal(unauthState.headers.get('access-control-allow-origin'), 'https://woolradar.example.com');
+
+    const authState = await fetch(`${baseUrl}/api/state`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer top-secret-admin',
+      },
+      body: JSON.stringify({ claimed: ['x'] }),
+    });
+    assert.equal(authState.status, 200);
+
+    const missingLifecycleToken = await fetch(`${baseUrl}/api/lifecycle-events`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(missingLifecycleToken.status, 503);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

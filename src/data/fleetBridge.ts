@@ -1,14 +1,14 @@
 /**
- * WoolRadar → PVE Fleet Management (http://192.168.71.210:8080) 联动桥接器
+ * WoolRadar → Fleet Management 联动桥接器
  *
- * 支持将 WoolRadar 中的高优免费 API、算力或数字福利一键入库到家里 PVE LXC 110 上的
+ * 支持将 WoolRadar 中的高优免费 API、算力或数字福利一键入库到自托管的
  * `fleet-management` 控制面 (`/api/v1/resources`)，随后可在 PVE 面板直接双向同步至 Notion。
  */
 
 import type { WoolItem } from './woolData';
 
 export const FLEET_CONFIG_STORAGE_KEY = 'woolradar_fleet_config_v1';
-export const DEFAULT_FLEET_SERVER_URL = 'http://192.168.71.210:8080';
+export const DEFAULT_FLEET_SERVER_URL = '';
 
 export interface FleetBridgeConfig {
   serverUrl: string;
@@ -129,6 +129,14 @@ export async function pushWoolItemToFleet(
   const payload = mapWoolItemToFleetResource(item);
   const curlCommand = buildFleetCurlCommand(payload, config);
   const baseUrl = (config.serverUrl || DEFAULT_FLEET_SERVER_URL).replace(/\/+$/, '');
+  if (!baseUrl) {
+    return {
+      ok: false,
+      mode: 'curl_fallback',
+      curlCommand: '',
+      message: '请先配置 Fleet Management 服务端地址',
+    };
+  }
 
   try {
     const res = await fetch(`${baseUrl}/api/v1/resources`, {
