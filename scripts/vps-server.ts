@@ -39,6 +39,7 @@ import {
   type OfferRegistryDocument,
 } from '../src/data/offerRegistry';
 import { runMultiSourceFetch } from './fetch-source';
+import { runOfferProbesAndRebuild } from './probe-offers';
 
 export interface VpsPersistedState {
   claimed: string[];
@@ -563,7 +564,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
         return;
       }
 
-      // 6b. GET /api/offers — 返回按生命周期健康度排序的 Offer Registry
+      // 6b. GET /api/offers — 返回按生命周期健康度排序的 Offer Registry（支持 ?active_only=1 & ?verified_only=1）
       if (pathname === '/api/offers' && req.method === 'GET') {
         const offersFile = path.join(publicDataDir, 'offers.json');
         if (!fs.existsSync(offersFile)) {
@@ -572,13 +573,44 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
         }
         try {
           const doc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
+          let offers = sortOffersByLifecycle(doc.offers ?? []);
+          if (parsedUrl.searchParams.get('active_only') === '1') {
+            offers = offers.filter((o) => o.lifecycle_state === 'active');
+          }
+          if (parsedUrl.searchParams.get('verified_only') === '1') {
+            offers = offers.filter((o) => o.verification?.status === 'verified');
+          }
           replyJson(res, 200, {
             ...doc,
-            offers: sortOffersByLifecycle(doc.offers ?? []),
+            count: offers.length,
+            offers,
           });
         } catch (err) {
           replyJson(res, 500, { ok: false, error: String(err) });
         }
+        return;
+      }
+
+      // 6b-2. POST /api/offers/probe — 触发上游目录核验 + 带 Key 实测探测并重建 offers.json
+      if (pathname === '/api/offers/probe' && req.method === 'POST') {
+        if (!isRequestAuthorized(req, adminToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized admin token' });
+          return;
+        }
+        const probeRes = await enqueueOffersOp(() =>
+          runOfferProbesAndRebuild({
+            probesOutputPath: path.join(publicDataDir, 'offer-probes.json'),
+          })
+        );
+        replyJson(res, 200, {
+          ok: true,
+          probedAt: probeRes.probeDoc.probed_at,
+          probedCount: probeRes.probeDoc.count,
+          verifiedCount: probeRes.verifiedCount,
+          failedCount: probeRes.probeDoc.failed_count,
+          activeCount: probeRes.activeCount,
+          offersCount: probeRes.offersCount,
+        });
         return;
       }
 
