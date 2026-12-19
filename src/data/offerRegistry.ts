@@ -1131,6 +1131,79 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
  * Applies a Switchyard lifecycle/death feedback event to an OfferRegistryDocument.
  * Matches by exact `provider_id` + `model_id` (case-insensitive on provider_id).
  */
+
+export const LIFECYCLE_RANK_PRIORITY: Record<LifecycleState, number> = {
+  active: 0,
+  degraded: 1,
+  exhausted: 2,
+  expired: 3,
+  provider_withdrawn: 4,
+  dead: 5,
+};
+
+export function sortOffersByLifecycle(offers: OfferRecord[]): OfferRecord[] {
+  return [...offers].sort((a, b) => {
+    const rankDiff =
+      (LIFECYCLE_RANK_PRIORITY[a.lifecycle_state] ?? 99) -
+      (LIFECYCLE_RANK_PRIORITY[b.lifecycle_state] ?? 99);
+    if (rankDiff !== 0) return rankDiff;
+    if (a.provider_id !== b.provider_id) return a.provider_id.localeCompare(b.provider_id);
+    return a.model_id.localeCompare(b.model_id);
+  });
+}
+
+const VALID_LIFECYCLE_EVENT_TYPES = new Set<LifecycleEventType>([
+  'exhausted',
+  'provider_withdrawn',
+  'identity_mismatch',
+  'rate_limited',
+  'expired',
+  'recovered',
+]);
+
+export function validateLifecycleEvent(
+  raw: unknown
+): { valid: true; event: OfferLifecycleEvent } | { valid: false; error: string } {
+  if (!raw || typeof raw !== 'object') {
+    return { valid: false, error: 'Payload must be a JSON object' };
+  }
+  const obj = raw as Record<string, unknown>;
+  const provider_id = typeof obj.provider_id === 'string' ? obj.provider_id.trim().toLowerCase() : '';
+  const model_id = typeof obj.model_id === 'string' ? obj.model_id.trim() : '';
+  const event = typeof obj.event === 'string' ? (obj.event.trim() as LifecycleEventType) : ('' as LifecycleEventType);
+  const reason = typeof obj.reason === 'string' ? obj.reason.trim() : '';
+  const observed_at =
+    typeof obj.observed_at === 'string' && obj.observed_at.trim()
+      ? obj.observed_at.trim()
+      : new Date().toISOString();
+  const http_status =
+    typeof obj.http_status === 'number' && Number.isFinite(obj.http_status)
+      ? Math.trunc(obj.http_status)
+      : undefined;
+
+  if (!provider_id) return { valid: false, error: 'provider_id is required' };
+  if (!model_id) return { valid: false, error: 'model_id is required' };
+  if (!VALID_LIFECYCLE_EVENT_TYPES.has(event)) {
+    return { valid: false, error: `invalid event: ${String(obj.event)}` };
+  }
+  if (!reason) return { valid: false, error: 'reason is required' };
+  if (SECRET_LEAK_RE.test(reason)) {
+    return { valid: false, error: 'reason contains potential secret/API key material' };
+  }
+
+  return {
+    valid: true,
+    event: {
+      provider_id,
+      model_id,
+      event,
+      observed_at,
+      ...(http_status !== undefined ? { http_status } : {}),
+      reason,
+    },
+  };
+}
+
 export function applyLifecycleEvent(
   doc: OfferRegistryDocument,
   ev: OfferLifecycleEvent
@@ -1171,7 +1244,7 @@ export function applyLifecycleEvent(
     doc: {
       ...doc,
       generated_at: ev.observed_at,
-      offers: nextOffers,
+      offers: sortOffersByLifecycle(nextOffers),
     },
     updated: true,
     matchedOfferIds,
