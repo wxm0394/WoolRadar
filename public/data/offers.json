@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-19T15:17:26.358Z",
+  "generated_at": "2026-12-19T17:38:59.809Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
   "count": 32,
   "active_count": 29,
@@ -78,9 +78,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (870ms)"
+        "note": "HTTP 403 (957ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -121,9 +121,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (870ms)"
+        "note": "HTTP 403 (957ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -248,9 +248,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (739ms)"
+        "note": "HTTP 200 (843ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -291,9 +291,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (739ms)"
+        "note": "HTTP 200 (843ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -335,9 +335,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (746ms)"
+        "note": "HTTP 401 (911ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -379,9 +379,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (746ms)"
+        "note": "HTTP 401 (911ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -463,9 +463,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (791ms)"
+        "note": "HTTP 401 (929ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.mistral.ai/api-keys/",
@@ -505,9 +505,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (791ms)"
+        "note": "HTTP 401 (929ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.mistral.ai/api-keys/",
@@ -547,7 +547,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
       },
@@ -589,7 +589,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
       },
@@ -633,7 +633,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~recursive/flint-latest:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -679,7 +679,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -725,7 +725,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -771,7 +771,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -817,7 +817,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -863,7 +863,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -909,7 +909,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -955,7 +955,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/recursive/flint-v1.1:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1001,7 +1001,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/scaledown/toolcall-fast:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1047,7 +1047,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/scaledown/toolcall:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1093,7 +1093,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1139,9 +1139,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1660ms)"
+        "note": "HTTP 401 (1761ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1183,9 +1183,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T17:38:55.428Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1660ms)"
+        "note": "HTTP 401 (1761ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1364,13 +1364,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 404,
         "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-19T15:17:26.358Z",
+      "lifecycle_updated_at": "2026-12-19T17:38:59.809Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1410,13 +1410,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-19T15:17:26.358Z",
+        "checked_at": "2026-12-19T17:38:59.809Z",
         "probe_http_status": 404,
         "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-19T15:17:26.358Z",
+      "lifecycle_updated_at": "2026-12-19T17:38:59.809Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
