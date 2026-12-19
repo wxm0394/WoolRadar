@@ -132,7 +132,7 @@ test('buildOfferRegistry enriches from quotas/probes/wool and preserves prior no
   const zhipu = doc.offers.find((o) => o.offer_id === 'zhipu_glm:glm-4.7-flash');
   assert.ok(zhipu);
   assert.equal(zhipu.verification.evidence_url, 'https://bigmodel.cn/pricing');
-  assert.equal(zhipu.verification.status, 'verified');
+  assert.equal(zhipu.verification.status, 'unverified');
 
   const groq = doc.offers.find((o) => o.offer_id === 'groq:llama-3.3-70b-versatile');
   assert.ok(groq);
@@ -142,7 +142,7 @@ test('buildOfferRegistry enriches from quotas/probes/wool and preserves prior no
 
   const liveOr = doc.offers.find((o) => o.offer_id === 'openrouter:testlab/demo-7b:free');
   assert.ok(liveOr);
-  assert.equal(liveOr.verification.status, 'verified');
+  assert.equal(liveOr.verification.status, 'unverified');
   assert.deepEqual(liveOr.source_wool_ids, ['or-live-1']);
 });
 
@@ -206,6 +206,13 @@ test('validateOfferRegistry rejects leaked API keys and invalid fields', () => {
   const res = validateOfferRegistry(poisoned);
   assert.equal(res.valid, false);
   assert.ok(res.errors.some((e) => e.includes('API key')));
+
+  const badGemini = structuredClone(doc);
+  const gem = badGemini.offers.find((o) => o.provider_id === 'google_gemini')!;
+  gem.base_url = 'https://generativelanguage.googleapis.com/v1beta/openai';
+  const resGem = validateOfferRegistry(badGemini);
+  assert.equal(resGem.valid, false);
+  assert.ok(resGem.errors.some((e) => e.includes('must not use /openai')));
 });
 
 test('real public/data snapshot builds a valid Offer Registry with live OpenRouter offers', () => {

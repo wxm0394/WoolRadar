@@ -1,8 +1,10 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-19T07:47:18.427Z",
-  "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json)",
-  "count": 33,
+  "generated_at": "2026-12-19T15:17:26.358Z",
+  "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
+  "count": 32,
+  "active_count": 29,
+  "verified_count": 0,
   "providers_count": 13,
   "offers": [
     {
@@ -32,7 +34,7 @@
       "terms_risk": "medium",
       "terms_notes": "Expires 90 days after activation; non-Beijing endpoints bill immediately.",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
         "checked_at": "2026-12-19T00:00:00.000Z",
         "probe_http_status": null,
@@ -159,7 +161,7 @@
       "terms_risk": "low",
       "terms_notes": "Replace {account_id} in base_url with your Cloudflare Account ID in local Switchyard config.",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://developers.cloudflare.com/workers-ai/",
         "checked_at": "2026-12-16T00:00:00.000Z",
         "probe_http_status": null,
@@ -200,7 +202,7 @@
       },
       "terms_risk": "low",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
         "checked_at": "2026-12-16T00:00:00.000Z",
         "probe_http_status": null,
@@ -223,8 +225,8 @@
       "provider_id": "google_gemini",
       "provider_name": "Google Gemini (Google AI Studio)",
       "model_id": "gemini-2.5-flash",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "api_format": "openai_chat",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_format": "gemini_native",
       "quota": {
         "amount": 250,
         "unit": "requests",
@@ -267,8 +269,8 @@
       "provider_id": "google_gemini",
       "provider_name": "Google Gemini (Google AI Studio)",
       "model_id": "gemma-3-27b-it",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "api_format": "openai_chat",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_format": "gemini_native",
       "quota": {
         "amount": 14400,
         "unit": "requests",
@@ -416,7 +418,7 @@
       },
       "terms_risk": "low",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://huggingface.co/",
         "checked_at": "2026-12-09T00:00:00.000Z",
         "probe_http_status": null,
@@ -520,56 +522,10 @@
       }
     },
     {
-      "offer_id": "modelscope:Qwen/Qwen2.5-Coder-32B-Instruct",
-      "provider_id": "modelscope",
-      "provider_name": "ModelScope 魔搭社区",
-      "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
-      "base_url": "https://api-inference.modelscope.cn/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 2000,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpd": 2000,
-        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC …"
-      },
-      "eligibility": {
-        "requires_real_name": true,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "regions": [
-          "CN"
-        ],
-        "summary": "需绑定阿里云账号并完成实名"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Hosted free inference models can be withdrawn without advance notice.",
-      "verification": {
-        "status": "verified",
-        "evidence_url": "https://modelscope.cn/docs/magicube/intro",
-        "checked_at": "2026-11-28T00:00:00.000Z",
-        "probe_http_status": null,
-        "note": "Reviewed 2026-11-28"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://modelscope.cn/my/myaccesstoken",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "modelscope",
-        "suggested_aliases": [
-          "coding",
-          "free"
-        ],
-        "key_env_hint": "MODELSCOPE_API_KEY"
-      }
-    },
-    {
-      "offer_id": "nvidia_nim:deepseek-ai/deepseek-r1",
+      "offer_id": "nvidia_nim:google/gemma-3-12b-it",
       "provider_id": "nvidia_nim",
       "provider_name": "NVIDIA NIM (API Catalog)",
-      "model_id": "deepseek-ai/deepseek-r1",
+      "model_id": "google/gemma-3-12b-it",
       "base_url": "https://integrate.api.nvidia.com/v1",
       "api_format": "openai_chat",
       "quota": {
@@ -591,9 +547,51 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (899ms)"
+        "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
+      },
+      "lifecycle_state": "active",
+      "claim_url": "https://build.nvidia.com/",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "nvidia_nim",
+        "suggested_aliases": [
+          "coding",
+          "free"
+        ],
+        "key_env_hint": "NVIDIA_API_KEY"
+      }
+    },
+    {
+      "offer_id": "nvidia_nim:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider_id": "nvidia_nim",
+      "provider_name": "NVIDIA NIM (API Catalog)",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": null,
+        "unit": "unlimited_rate_limited",
+        "reset_cycle": "per_minute",
+        "expires_at": null,
+        "rpm": 40,
+        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "summary": "注册 NVIDIA 开发者账号"
+      },
+      "terms_risk": "low",
+      "verification": {
+        "status": "endpoint_only",
+        "evidence_url": "https://build.nvidia.com/",
+        "checked_at": "2026-12-19T15:17:26.358Z",
+        "probe_http_status": 200,
+        "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://build.nvidia.com/",
@@ -602,48 +600,6 @@
         "route_prefix": "nvidia_nim",
         "suggested_aliases": [
           "reasoning",
-          "free"
-        ],
-        "key_env_hint": "NVIDIA_API_KEY"
-      }
-    },
-    {
-      "offer_id": "nvidia_nim:qwen/qwen2.5-coder-32b-instruct",
-      "provider_id": "nvidia_nim",
-      "provider_name": "NVIDIA NIM (API Catalog)",
-      "model_id": "qwen/qwen2.5-coder-32b-instruct",
-      "base_url": "https://integrate.api.nvidia.com/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": null,
-        "unit": "unlimited_rate_limited",
-        "reset_cycle": "per_minute",
-        "expires_at": null,
-        "rpm": 40,
-        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "summary": "注册 NVIDIA 开发者账号"
-      },
-      "terms_risk": "low",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-19T06:14:32.444Z",
-        "probe_http_status": 200,
-        "note": "HTTP 200 (899ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://build.nvidia.com/",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "nvidia_nim",
-        "suggested_aliases": [
-          "coding",
           "free"
         ],
         "key_env_hint": "NVIDIA_API_KEY"
@@ -675,11 +631,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~recursive/flint-latest:free",
-        "checked_at": "2026-12-02T23:07:27.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -721,106 +677,16 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-08-19T14:50:53.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
       "source_wool_ids": [
         "or-28dbc224"
-      ],
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:deepseek/deepseek-r1:free",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter (模型统一网关)",
-      "model_id": "deepseek/deepseek-r1:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "Daily free tier on :free endpoints (50 RPD without balance; higher with $10+ balance) | 免费模型无需充值即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 20 RPM、每日 50 次，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "邮箱或 GitHub 登录创建 API Key，免信用卡"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Free-tier prompts/completions may be logged by upstream providers unless privacy settings restrict them.",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-19T06:14:32.444Z",
-        "probe_http_status": 200,
-        "note": "HTTP 200 (644ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "reasoning",
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:google/lyria-4",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter",
-      "model_id": "google/lyria-4",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "Google: Lyria 4 零费率调用（1024K 上下文）"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
-      "verification": {
-        "status": "verified",
-        "evidence_url": "https://openrouter.ai/google/lyria-4",
-        "checked_at": "2026-12-15T23:07:58.000Z",
-        "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "source_wool_ids": [
-        "or-4f7c58ee"
       ],
       "switchyard": {
         "provider_type": "openai",
@@ -857,11 +723,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-        "checked_at": "2026-11-06T23:57:57.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -903,11 +769,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-        "checked_at": "2026-06-04T05:33:28.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -949,11 +815,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-        "checked_at": "2026-08-11T12:52:31.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -995,11 +861,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-        "checked_at": "2026-10-15T15:04:22.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1041,11 +907,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
-        "checked_at": "2026-12-19T02:07:52.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1056,50 +922,6 @@
         "provider_type": "openai",
         "route_prefix": "openrouter",
         "suggested_aliases": [
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:qwen/qwen3-coder:free",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter (模型统一网关)",
-      "model_id": "qwen/qwen3-coder:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "Daily free tier on :free endpoints | 免费模型无需充值即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 20 RPM、每日 50 次，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "邮箱或 GitHub 登录创建 API Key，免信用卡"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Upstream :free models rotate frequently; verify availability via pin probe.",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-19T06:14:32.444Z",
-        "probe_http_status": 200,
-        "note": "HTTP 200 (644ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "coding",
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
@@ -1131,11 +953,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/recursive/flint-v1.1:free",
-        "checked_at": "2026-12-02T21:54:25.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1177,11 +999,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/scaledown/toolcall-fast:free",
-        "checked_at": "2026-12-15T17:48:18.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1223,11 +1045,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/scaledown/toolcall:free",
-        "checked_at": "2026-12-01T14:04:25.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1269,11 +1091,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "verified",
+        "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-08-18T20:57:35.000Z",
+        "checked_at": "2026-12-19T15:17:26.358Z",
         "probe_http_status": 200,
-        "note": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。"
+        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1403,7 +1225,7 @@
       },
       "terms_risk": "low",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://bigmodel.cn/",
         "checked_at": "2026-12-01T00:00:00.000Z",
         "probe_http_status": null,
@@ -1448,7 +1270,7 @@
       "terms_risk": "low",
       "terms_notes": "Flash models rotate versions periodically (deprecated IDs may auto-route or fail).",
       "verification": {
-        "status": "verified",
+        "status": "unverified",
         "evidence_url": "https://bigmodel.cn/",
         "checked_at": "2026-12-01T00:00:00.000Z",
         "probe_http_status": null,
@@ -1464,6 +1286,146 @@
           "free"
         ],
         "key_env_hint": "ZHIPU_API_KEY"
+      }
+    },
+    {
+      "offer_id": "modelscope:Qwen/Qwen2.5-Coder-32B-Instruct",
+      "provider_id": "modelscope",
+      "provider_name": "ModelScope 魔搭社区",
+      "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 2000,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpd": 2000,
+        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC …"
+      },
+      "eligibility": {
+        "requires_real_name": true,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "regions": [
+          "CN"
+        ],
+        "summary": "需绑定阿里云账号并完成实名"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Hosted free inference models can be withdrawn without advance notice.",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://modelscope.cn/docs/magicube/intro",
+        "checked_at": "2026-12-19T15:00:00.000Z",
+        "probe_http_status": 404,
+        "note": "Upstream ModelScope provider withdrawn from free inference"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "lifecycle_reason": "Upstream ModelScope provider withdrawn from free inference",
+      "lifecycle_updated_at": "2026-12-19T15:00:00.000Z",
+      "claim_url": "https://modelscope.cn/my/myaccesstoken",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "modelscope",
+        "suggested_aliases": [
+          "coding",
+          "free"
+        ],
+        "key_env_hint": "MODELSCOPE_API_KEY"
+      }
+    },
+    {
+      "offer_id": "openrouter:deepseek/deepseek-r1:free",
+      "provider_id": "openrouter",
+      "provider_name": "OpenRouter (模型统一网关)",
+      "model_id": "deepseek/deepseek-r1:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 50,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpm": 20,
+        "rpd": 50,
+        "summary": "Daily free tier on :free endpoints (50 RPD without balance; higher with $10+ balance) | 免费模型无需充值即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 20 RPM、每日 50 次，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": false,
+        "new_user_only": false,
+        "summary": "邮箱或 GitHub 登录创建 API Key，免信用卡"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Free-tier prompts/completions may be logged by upstream providers unless privacy settings restrict them.",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://openrouter.ai/keys",
+        "checked_at": "2026-12-19T15:17:26.358Z",
+        "probe_http_status": 404,
+        "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
+      "lifecycle_updated_at": "2026-12-19T15:17:26.358Z",
+      "claim_url": "https://openrouter.ai/keys",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "openrouter",
+        "suggested_aliases": [
+          "reasoning",
+          "free"
+        ],
+        "key_env_hint": "OPENROUTER_API_KEY"
+      }
+    },
+    {
+      "offer_id": "openrouter:qwen/qwen3-coder:free",
+      "provider_id": "openrouter",
+      "provider_name": "OpenRouter (模型统一网关)",
+      "model_id": "qwen/qwen3-coder:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 50,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpm": 20,
+        "rpd": 50,
+        "summary": "Daily free tier on :free endpoints | 免费模型无需充值即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 20 RPM、每日 50 次，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": false,
+        "new_user_only": false,
+        "summary": "邮箱或 GitHub 登录创建 API Key，免信用卡"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Upstream :free models rotate frequently; verify availability via pin probe.",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://openrouter.ai/keys",
+        "checked_at": "2026-12-19T15:17:26.358Z",
+        "probe_http_status": 404,
+        "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
+      "lifecycle_updated_at": "2026-12-19T15:17:26.358Z",
+      "claim_url": "https://openrouter.ai/keys",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "openrouter",
+        "suggested_aliases": [
+          "coding",
+          "free"
+        ],
+        "key_env_hint": "OPENROUTER_API_KEY"
       }
     }
   ]

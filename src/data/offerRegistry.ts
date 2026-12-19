@@ -1,5 +1,6 @@
 import type { WoolItem } from './woolData';
 import type { EndpointProbeResult } from './liveProbe';
+import type { OfferProbeRecord } from './offerProbe';
 
 export const OFFER_REGISTRY_SCHEMA_VERSION = '0.1' as const;
 
@@ -103,8 +104,11 @@ export interface OfferRegistryDocument {
   generated_at: string;
   source: string;
   count: number;
+  active_count?: number;
+  verified_count?: number;
   providers_count: number;
   offers: OfferRecord[];
+  retired_offers?: OfferRecord[];
 }
 
 export type LifecycleEventType =
@@ -140,7 +144,10 @@ export interface BuildOfferRegistryInput {
   quotas?: QuotaVendorEntry[];
   woolItems?: WoolItem[];
   probes?: EndpointProbeResult[];
+  offerProbes?: OfferProbeRecord[];
+  lifecycleEvents?: OfferLifecycleEvent[];
   previousOffers?: OfferRecord[];
+  delistAfterDays?: number;
   nowIso?: string;
 }
 
@@ -372,8 +379,8 @@ export const CORE_OFFER_SEEDS: CoreOfferSeed[] = [
     provider_id: 'google_gemini',
     provider_name: 'Google Gemini (AI Studio)',
     model_id: 'gemini-2.5-flash',
-    base_url: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    api_format: 'openai_chat',
+    base_url: 'https://generativelanguage.googleapis.com/v1beta',
+    api_format: 'gemini_native',
     quota: {
       amount: 250,
       unit: 'requests',
@@ -406,8 +413,8 @@ export const CORE_OFFER_SEEDS: CoreOfferSeed[] = [
     provider_id: 'google_gemini',
     provider_name: 'Google Gemini (AI Studio)',
     model_id: 'gemma-3-27b-it',
-    base_url: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    api_format: 'openai_chat',
+    base_url: 'https://generativelanguage.googleapis.com/v1beta',
+    api_format: 'gemini_native',
     quota: {
       amount: 14400,
       unit: 'requests',
@@ -503,7 +510,7 @@ export const CORE_OFFER_SEEDS: CoreOfferSeed[] = [
   {
     provider_id: 'nvidia_nim',
     provider_name: 'NVIDIA NIM',
-    model_id: 'deepseek-ai/deepseek-r1',
+    model_id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
     base_url: 'https://integrate.api.nvidia.com/v1',
     api_format: 'openai_chat',
     quota: {
@@ -535,7 +542,7 @@ export const CORE_OFFER_SEEDS: CoreOfferSeed[] = [
   {
     provider_id: 'nvidia_nim',
     provider_name: 'NVIDIA NIM',
-    model_id: 'qwen/qwen2.5-coder-32b-instruct',
+    model_id: 'google/gemma-3-12b-it',
     base_url: 'https://integrate.api.nvidia.com/v1',
     api_format: 'openai_chat',
     quota: {
@@ -915,6 +922,7 @@ export function extractOpenRouterModelId(item: WoolItem): string | null {
     if (!u.hostname.endsWith('openrouter.ai')) return null;
     const slug = u.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
     if (!slug || !slug.includes('/')) return null;
+    if (!slug.endsWith(':free')) return null;
     return slug;
   } catch {
     return null;
@@ -982,11 +990,7 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
     const prev = prevById.get(offerId);
 
     const verificationStatus: OfferVerificationStatus =
-      probe && probe.status === 'online'
-        ? 'endpoint_only'
-        : vendor?.reviewed
-          ? 'verified'
-          : 'unverified';
+      probe && probe.status === 'online' ? 'endpoint_only' : 'unverified';
 
     const checkedAt = probe?.checkedAt || (vendor?.reviewed ? `${vendor.reviewed}T00:00:00.000Z` : nowIso);
     const evidenceUrl = vendor?.primaryUrl || seed.evidence_url;
@@ -1077,11 +1081,9 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
       verification: {
         status: isRevoked
           ? 'revoked'
-          : item.verificationStatus === '官方已核验'
-            ? 'verified'
-            : orProbe?.status === 'online'
-              ? 'endpoint_only'
-              : 'unverified',
+          : orProbe?.status === 'online'
+            ? 'endpoint_only'
+            : 'unverified',
         evidence_url: item.sourceUrl || 'https://openrouter.ai/api/v1/models',
         checked_at: item.updatedAt || orProbe?.checkedAt || nowIso,
         probe_http_status: orProbe?.httpStatus ?? null,
@@ -1106,24 +1108,96 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
     offersById.set(offerId, record);
   }
 
-  // Deterministic ordering: active offers first, then by provider_id + model_id
-  const offers = [...offersById.values()].sort((a, b) => {
-    const aDead = a.lifecycle_state === 'active' ? 0 : 1;
-    const bDead = b.lifecycle_state === 'active' ? 0 : 1;
-    if (aDead !== bDead) return aDead - bDead;
-    if (a.provider_id !== b.provider_id) return a.provider_id.localeCompare(b.provider_id);
-    return a.model_id.localeCompare(b.model_id);
-  });
+  // 3. Apply live offer probe results (catalog verification + key-pinned inference & identity check)
+  for (const probeRec of input.offerProbes ?? []) {
+    if (!probeRec || typeof probeRec.offer_id !== 'string') continue;
+    const offer = offersById.get(probeRec.offer_id);
+    if (!offer) continue;
 
-  const uniqueProviders = new Set(offers.map((o) => o.provider_id));
+    offer.verification = {
+      ...offer.verification,
+      checked_at: probeRec.probed_at || nowIso,
+      ...(probeRec.http_status !== null ? { probe_http_status: probeRec.http_status } : {}),
+      note: probeRec.reason || offer.verification.note,
+    };
+
+    if (probeRec.inference_ok === true && probeRec.identity_ok !== false) {
+      offer.verification.status = 'verified';
+      offer.lifecycle_state = 'active';
+      delete offer.lifecycle_reason;
+      offer.lifecycle_updated_at = probeRec.probed_at || nowIso;
+    } else if (probeRec.suggested_state) {
+      offer.lifecycle_state = probeRec.suggested_state;
+      offer.lifecycle_reason = probeRec.reason;
+      offer.lifecycle_updated_at = probeRec.probed_at || nowIso;
+      if (probeRec.suggested_state === 'dead' || probeRec.suggested_state === 'provider_withdrawn') {
+        offer.verification.status = 'revoked';
+      }
+    } else if (probeRec.catalog_present === true && offer.verification.status === 'unverified') {
+      offer.verification.status = 'endpoint_only';
+    }
+  }
+
+  // 4. Replay persisted lifecycle events (Switchyard death/recovery writebacks) in chronological order
+  let assembled: OfferRegistryDocument = {
+    schema_version: OFFER_REGISTRY_SCHEMA_VERSION,
+    generated_at: nowIso,
+    source: 'WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)',
+    count: offersById.size,
+    providers_count: 0,
+    offers: sortOffersByLifecycle([...offersById.values()]),
+  };
+
+  if (input.lifecycleEvents && input.lifecycleEvents.length > 0) {
+    const orderedEvents = [...input.lifecycleEvents].sort((a, b) =>
+      String(a.observed_at || '').localeCompare(String(b.observed_at || ''))
+    );
+    for (const ev of orderedEvents) {
+      const applied = applyLifecycleEvent(assembled, ev);
+      if (applied.updated) {
+        assembled = applied.doc;
+      }
+    }
+  }
+
+  // 5. Auto-delist offers that have been dead/provider_withdrawn longer than delistAfterDays
+  const delistAfterDays = input.delistAfterDays ?? 7;
+  const nowMs = Date.parse(nowIso);
+  const delistWindowMs = delistAfterDays * 24 * 60 * 60 * 1000;
+  const publishedOffers: OfferRecord[] = [];
+  const retiredOffers: OfferRecord[] = [];
+
+  for (const offer of sortOffersByLifecycle(assembled.offers)) {
+    const isTerminal =
+      offer.lifecycle_state === 'dead' || offer.lifecycle_state === 'provider_withdrawn';
+    const updatedMs = offer.lifecycle_updated_at ? Date.parse(offer.lifecycle_updated_at) : NaN;
+    if (
+      isTerminal &&
+      delistAfterDays >= 0 &&
+      Number.isFinite(nowMs) &&
+      Number.isFinite(updatedMs) &&
+      nowMs - updatedMs >= delistWindowMs
+    ) {
+      retiredOffers.push(offer);
+    } else {
+      publishedOffers.push(offer);
+    }
+  }
+
+  const uniqueProviders = new Set(publishedOffers.map((o) => o.provider_id));
+  const activeCount = publishedOffers.filter((o) => o.lifecycle_state === 'active').length;
+  const verifiedCount = publishedOffers.filter((o) => o.verification.status === 'verified').length;
 
   return {
     schema_version: OFFER_REGISTRY_SCHEMA_VERSION,
     generated_at: nowIso,
-    source: 'WoolRadar Offer Registry (quotas.json + wool.json + probes.json)',
-    count: offers.length,
+    source: 'WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)',
+    count: publishedOffers.length,
+    active_count: activeCount,
+    verified_count: verifiedCount,
     providers_count: uniqueProviders.size,
-    offers,
+    offers: publishedOffers,
+    ...(retiredOffers.length > 0 ? { retired_offers: retiredOffers } : {}),
   };
 }
 
@@ -1308,6 +1382,17 @@ export function validateOfferRegistry(doc: unknown): { valid: boolean; errors: s
     }
     if (!o.api_format || !VALID_API_FORMATS.has(o.api_format)) {
       errors.push(`${prefix}.api_format invalid: ${String(o.api_format)}`);
+    }
+    if (o.switchyard?.provider_type === 'gemini') {
+      if (o.api_format !== 'gemini_native') {
+        errors.push(`${prefix}: switchyard.provider_type "gemini" requires api_format "gemini_native"`);
+      }
+      if (typeof o.base_url === 'string' && o.base_url.includes('/openai')) {
+        errors.push(`${prefix}: switchyard.provider_type "gemini" base_url must not use /openai compat path`);
+      }
+    }
+    if (o.switchyard?.provider_type === 'openai' && o.api_format !== 'openai_chat') {
+      errors.push(`${prefix}: switchyard.provider_type "openai" requires api_format "openai_chat"`);
     }
     if (!o.terms_risk || !VALID_TERMS_RISKS.has(o.terms_risk)) {
       errors.push(`${prefix}.terms_risk invalid: ${String(o.terms_risk)}`);

@@ -14,7 +14,8 @@
     "fetch:multi": "tsx scripts/fetch-source.ts --multi",
     "build:offers": "tsx scripts/build-offers.ts",
     "verify:sources": "tsx scripts/verify-sources.ts",
-    "start:vps": "tsx scripts/vps-server.ts"
+    "start:vps": "tsx scripts/vps-server.ts",
+    "probe:offers": "tsx scripts/probe-offers.ts"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",
