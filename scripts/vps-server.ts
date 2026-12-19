@@ -31,6 +31,12 @@ import {
   type TelegramBotConfig,
 } from '../src/data/telegramPush';
 import { mergePersonalState } from '../src/data/personalStorage';
+import {
+  applyLifecycleEvent,
+  sortOffersByLifecycle,
+  validateLifecycleEvent,
+  type OfferRegistryDocument,
+} from '../src/data/offerRegistry';
 import { runMultiSourceFetch } from './fetch-source';
 
 export interface VpsPersistedState {
@@ -50,6 +56,7 @@ export interface VpsServerOptions {
   distDir?: string;
   autoSchedule?: boolean;
   refreshIntervalMs?: number;
+  lifecycleToken?: string;
 }
 
 const MIME_TYPES: Record<string, string> = {
@@ -475,6 +482,73 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
           ...sendRes,
           pushedCount: sampleItems.length,
           telegram: toPublicStatePayload(state).telegram,
+        });
+        return;
+      }
+
+      // 6b. GET /api/offers — 返回按生命周期健康度排序的 Offer Registry
+      if (pathname === '/api/offers' && req.method === 'GET') {
+        const offersFile = path.join(publicDataDir, 'offers.json');
+        if (!fs.existsSync(offersFile)) {
+          sendJson(res, 404, { ok: false, error: 'offers.json not found' });
+          return;
+        }
+        try {
+          const doc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
+          sendJson(res, 200, {
+            ...doc,
+            offers: sortOffersByLifecycle(doc.offers ?? []),
+          });
+        } catch (err) {
+          sendJson(res, 500, { ok: false, error: String(err) });
+        }
+        return;
+      }
+
+      // 6c. POST /api/lifecycle-events — 接收 Switchyard 匿名探测死亡回写，更新 offers.json 并降权排序
+      if (pathname === '/api/lifecycle-events' && req.method === 'POST') {
+        const expectedToken = (options.lifecycleToken ?? process.env.WOOLRADAR_LIFECYCLE_TOKEN ?? '').trim();
+        if (expectedToken) {
+          const authHeader = String(req.headers.authorization || '').trim();
+          if (authHeader !== `Bearer ${expectedToken}`) {
+            sendJson(res, 401, { ok: false, error: 'unauthorized lifecycle event token' });
+            return;
+          }
+        }
+        const rawBody = await readJsonBody(req);
+        const validated = validateLifecycleEvent(rawBody);
+        if (!validated.valid) {
+          sendJson(res, 400, { ok: false, error: validated.error });
+          return;
+        }
+        const offersFile = path.join(publicDataDir, 'offers.json');
+        if (!fs.existsSync(offersFile)) {
+          sendJson(res, 404, { ok: false, error: 'offers.json not found' });
+          return;
+        }
+        const currentDoc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
+        const applied = applyLifecycleEvent(currentDoc, validated.event);
+        if (applied.updated) {
+          const tmpFile = `${offersFile}.tmp.${process.pid}.${Date.now()}`;
+          fs.writeFileSync(tmpFile, `${JSON.stringify(applied.doc, null, 2)}\n`, 'utf8');
+          fs.renameSync(tmpFile, offersFile);
+        }
+        // Append audit record to data/lifecycle-events.jsonl
+        const logDir = path.dirname(stateFilePath);
+        if (!fs.existsSync(logDir)) {
+          fs.mkdirSync(logDir, { recursive: true });
+        }
+        const logLine = JSON.stringify({
+          ...validated.event,
+          updated: applied.updated,
+          matchedOfferIds: applied.matchedOfferIds,
+        });
+        fs.appendFileSync(path.join(logDir, 'lifecycle-events.jsonl'), `${logLine}\n`, 'utf8');
+        sendJson(res, 200, {
+          ok: true,
+          updated: applied.updated,
+          matchedOfferIds: applied.matchedOfferIds,
+          event: validated.event,
         });
         return;
       }
