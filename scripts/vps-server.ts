@@ -10,6 +10,7 @@
  * 5. 真实 Telegram Bot 增量自动推送与网页端一键测试推送 (`POST /api/telegram/test`)。
  */
 
+import crypto from 'node:crypto';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,7 +57,11 @@ export interface VpsServerOptions {
   distDir?: string;
   autoSchedule?: boolean;
   refreshIntervalMs?: number;
+  adminToken?: string;
   lifecycleToken?: string;
+  requireLifecycleToken?: boolean;
+  corsOrigin?: string;
+  probeCooldownMs?: number;
 }
 
 const MIME_TYPES: Record<string, string> = {
@@ -82,7 +87,7 @@ function createDefaultVpsState(): VpsPersistedState {
       botToken: process.env.TELEGRAM_BOT_TOKEN || '',
       chatId: process.env.TELEGRAM_CHAT_ID || '',
       autoPushNew: true,
-      siteUrl: process.env.WOOLRADAR_SITE_URL || 'http://fr2.switched.cloud:26777',
+      siteUrl: process.env.WOOLRADAR_SITE_URL || '',
     },
     pushedItemIds: [],
     updatedAt: new Date().toISOString(),
@@ -114,12 +119,37 @@ export function loadVpsStateFromFile(filePath: string): VpsPersistedState {
   }
 }
 
-export function saveVpsStateToFile(filePath: string, state: VpsPersistedState): void {
+function writeFileAtomic(filePath: string, content: string, mode?: number): void {
   const dir = path.dirname(filePath);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  fs.writeFileSync(filePath, JSON.stringify(state, null, 2) + '\n', 'utf8');
+  const tmpFile = `${filePath}.tmp.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}`;
+  fs.writeFileSync(tmpFile, content, mode !== undefined ? { encoding: 'utf8', mode } : 'utf8');
+  fs.renameSync(tmpFile, filePath);
+}
+
+function timingSafeEqualStr(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function isRequestAuthorized(req: http.IncomingMessage, expectedToken: string): boolean {
+  if (!expectedToken) return true;
+  const authHeader = String(req.headers.authorization || '').trim();
+  if (authHeader.startsWith('Bearer ')) {
+    const token = authHeader.slice('Bearer '.length).trim();
+    if (timingSafeEqualStr(token, expectedToken)) return true;
+  }
+  const adminHeader = String(req.headers['x-admin-token'] || '').trim();
+  if (adminHeader && timingSafeEqualStr(adminHeader, expectedToken)) return true;
+  return false;
+}
+
+export function saveVpsStateToFile(filePath: string, state: VpsPersistedState): void {
+  writeFileAtomic(filePath, JSON.stringify(state, null, 2) + '\n', 0o600);
 }
 
 function readJsonBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
@@ -151,14 +181,19 @@ function readJsonBody(req: http.IncomingMessage): Promise<Record<string, unknown
   });
 }
 
-function sendJson(res: http.ServerResponse, status: number, payload: unknown): void {
+function sendJson(
+  res: http.ServerResponse,
+  status: number,
+  payload: unknown,
+  corsOrigin = '*'
+): void {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': corsOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Token',
   });
   res.end(body);
 }
@@ -197,14 +232,31 @@ function triggerGitBackupIfEnabled(publicDataDir: string): void {
 export function createVpsHttpServer(options: VpsServerOptions = {}) {
   const stateFilePath = options.stateFilePath || path.resolve('data/vps-state.json');
   const publicDataDir = options.publicDataDir || path.resolve('public/data');
-  const distDir = options.distDir || path.resolve('dist');
+  const distDir = path.resolve(options.distDir || 'dist');
+  const corsOrigin = (options.corsOrigin ?? process.env.WOOLRADAR_CORS_ORIGIN ?? '*').trim() || '*';
+  const adminToken = (options.adminToken ?? process.env.WOOLRADAR_ADMIN_TOKEN ?? '').trim();
+  const requireLifecycleToken =
+    options.requireLifecycleToken ?? process.env.NODE_ENV === 'production';
+  const probeCooldownMs = options.probeCooldownMs ?? 30_000;
   const startedAt = Date.now();
 
   let state = loadVpsStateFromFile(stateFilePath);
   let probeCache: EndpointProbeResult[] = [];
   let lastProbeAt: string | null = null;
+  let lastProbeMs = 0;
+  let probeInFlight: Promise<EndpointProbeResult[]> | null = null;
   let lastRefreshAt: string | null = null;
   let isRefreshing = false;
+  let offersWriteQueue: Promise<void> = Promise.resolve();
+
+  const enqueueOffersOp = <T>(fn: () => Promise<T> | T): Promise<T> => {
+    const next = offersWriteQueue.then(fn, fn);
+    offersWriteQueue = next.then(() => undefined, () => undefined);
+    return next;
+  };
+
+  const replyJson = (res: http.ServerResponse, status: number, payload: unknown) =>
+    sendJson(res, status, payload, corsOrigin);
 
   const toPublicStatePayload = (s: VpsPersistedState) => ({
     claimed: s.claimed,
@@ -241,7 +293,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
     isRefreshing = true;
     try {
       const [fetchRes, probes] = await Promise.all([
-        runMultiSourceFetch(),
+        enqueueOffersOp(() => runMultiSourceFetch()),
         probeAllTargets(),
       ]);
       probeCache = probes;
@@ -305,7 +357,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
   const server = http.createServer(async (req, res) => {
     try {
       if (req.method === 'OPTIONS') {
-        sendJson(res, 200, { ok: true });
+        replyJson(res, 200, { ok: true });
         return;
       }
 
@@ -317,7 +369,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
       // 1. GET /api/health
       if (pathname === '/api/health' && req.method === 'GET') {
         const items = loadCurrentWoolItems(publicDataDir);
-        sendJson(res, 200, {
+        replyJson(res, 200, {
           ok: true,
           mode: 'vps-fullstack',
           uptimeSec: Math.floor((Date.now() - startedAt) / 1000),
@@ -334,12 +386,16 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
 
       // 2. GET /api/state
       if (pathname === '/api/state' && req.method === 'GET') {
-        sendJson(res, 200, toPublicStatePayload(state));
+        replyJson(res, 200, toPublicStatePayload(state));
         return;
       }
 
       // 3. POST /api/state
       if (pathname === '/api/state' && req.method === 'POST') {
+        if (!isRequestAuthorized(req, adminToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized admin token' });
+          return;
+        }
         const body = await readJsonBody(req);
         const merged = mergePersonalState(
           {
@@ -398,20 +454,33 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
           updatedAt: new Date().toISOString(),
         };
         saveVpsStateToFile(stateFilePath, state);
-        sendJson(res, 200, toPublicStatePayload(state));
+        replyJson(res, 200, toPublicStatePayload(state));
         return;
       }
 
       // 4. GET / POST /api/probe
       if (pathname === '/api/probe' && (req.method === 'GET' || req.method === 'POST')) {
         const force = req.method === 'POST' || parsedUrl.searchParams.get('force') === '1';
-        if (force || probeCache.length === 0) {
-          probeCache = await probeAllTargets();
-          lastProbeAt = new Date().toISOString();
+        if (force && !isRequestAuthorized(req, adminToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized admin token' });
+          return;
         }
-        sendJson(res, 200, {
+        const nowMs = Date.now();
+        const withinCooldown = probeCache.length > 0 && nowMs - lastProbeMs < probeCooldownMs;
+        if ((force && !withinCooldown) || probeCache.length === 0) {
+          if (!probeInFlight) {
+            probeInFlight = probeAllTargets().finally(() => {
+              probeInFlight = null;
+            });
+          }
+          probeCache = await probeInFlight;
+          lastProbeMs = Date.now();
+          lastProbeAt = new Date(lastProbeMs).toISOString();
+        }
+        replyJson(res, 200, {
           ok: true,
           checkedAt: lastProbeAt,
+          cached: force && withinCooldown,
           results: probeCache,
         });
         return;
@@ -419,8 +488,12 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
 
       // 5. POST /api/refresh
       if (pathname === '/api/refresh' && req.method === 'POST') {
+        if (!isRequestAuthorized(req, adminToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized admin token' });
+          return;
+        }
         const result = await executeRefreshAndAutoPush();
-        sendJson(res, 200, {
+        replyJson(res, 200, {
           ok: true,
           ...result,
         });
@@ -429,6 +502,10 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
 
       // 6. POST /api/telegram/test
       if (pathname === '/api/telegram/test' && req.method === 'POST') {
+        if (!isRequestAuthorized(req, adminToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized admin token' });
+          return;
+        }
         const body = await readJsonBody(req);
         const rawToken =
           typeof body.botToken === 'string' &&
@@ -446,7 +523,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
             : state.telegram.siteUrl;
 
         if (!rawToken || !chatId) {
-          sendJson(res, 400, {
+          replyJson(res, 400, {
             ok: false,
             error: '请先填写有效的 Telegram Bot Token 和 Chat ID',
           });
@@ -478,7 +555,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
         });
 
         const sendRes = await sendTelegramHtmlMessage(rawToken, chatId, html);
-        sendJson(res, sendRes.ok ? 200 : 502, {
+        replyJson(res, sendRes.ok ? 200 : 502, {
           ...sendRes,
           pushedCount: sampleItems.length,
           telegram: toPublicStatePayload(state).telegram,
@@ -490,17 +567,17 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
       if (pathname === '/api/offers' && req.method === 'GET') {
         const offersFile = path.join(publicDataDir, 'offers.json');
         if (!fs.existsSync(offersFile)) {
-          sendJson(res, 404, { ok: false, error: 'offers.json not found' });
+          replyJson(res, 404, { ok: false, error: 'offers.json not found' });
           return;
         }
         try {
           const doc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
-          sendJson(res, 200, {
+          replyJson(res, 200, {
             ...doc,
             offers: sortOffersByLifecycle(doc.offers ?? []),
           });
         } catch (err) {
-          sendJson(res, 500, { ok: false, error: String(err) });
+          replyJson(res, 500, { ok: false, error: String(err) });
         }
         return;
       }
@@ -508,31 +585,33 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
       // 6c. POST /api/lifecycle-events — 接收 Switchyard 匿名探测死亡回写，更新 offers.json 并降权排序
       if (pathname === '/api/lifecycle-events' && req.method === 'POST') {
         const expectedToken = (options.lifecycleToken ?? process.env.WOOLRADAR_LIFECYCLE_TOKEN ?? '').trim();
-        if (expectedToken) {
-          const authHeader = String(req.headers.authorization || '').trim();
-          if (authHeader !== `Bearer ${expectedToken}`) {
-            sendJson(res, 401, { ok: false, error: 'unauthorized lifecycle event token' });
-            return;
-          }
+        if (!expectedToken && requireLifecycleToken) {
+          replyJson(res, 503, { ok: false, error: 'lifecycle event token is not configured' });
+          return;
+        }
+        if (expectedToken && !isRequestAuthorized(req, expectedToken)) {
+          replyJson(res, 401, { ok: false, error: 'unauthorized lifecycle event token' });
+          return;
         }
         const rawBody = await readJsonBody(req);
         const validated = validateLifecycleEvent(rawBody);
         if (!validated.valid) {
-          sendJson(res, 400, { ok: false, error: validated.error });
+          replyJson(res, 400, { ok: false, error: validated.error });
           return;
         }
         const offersFile = path.join(publicDataDir, 'offers.json');
         if (!fs.existsSync(offersFile)) {
-          sendJson(res, 404, { ok: false, error: 'offers.json not found' });
+          replyJson(res, 404, { ok: false, error: 'offers.json not found' });
           return;
         }
-        const currentDoc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
-        const applied = applyLifecycleEvent(currentDoc, validated.event);
-        if (applied.updated) {
-          const tmpFile = `${offersFile}.tmp.${process.pid}.${Date.now()}`;
-          fs.writeFileSync(tmpFile, `${JSON.stringify(applied.doc, null, 2)}\n`, 'utf8');
-          fs.renameSync(tmpFile, offersFile);
-        }
+        const applied = await enqueueOffersOp(() => {
+          const currentDoc = JSON.parse(fs.readFileSync(offersFile, 'utf8')) as OfferRegistryDocument;
+          const resApply = applyLifecycleEvent(currentDoc, validated.event);
+          if (resApply.updated) {
+            writeFileAtomic(offersFile, `${JSON.stringify(resApply.doc, null, 2)}\n`);
+          }
+          return resApply;
+        });
         // Append audit record to data/lifecycle-events.jsonl
         const logDir = path.dirname(stateFilePath);
         if (!fs.existsSync(logDir)) {
@@ -544,7 +623,7 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
           matchedOfferIds: applied.matchedOfferIds,
         });
         fs.appendFileSync(path.join(logDir, 'lifecycle-events.jsonl'), `${logLine}\n`, 'utf8');
-        sendJson(res, 200, {
+        replyJson(res, 200, {
           ok: true,
           updated: applied.updated,
           matchedOfferIds: applied.matchedOfferIds,
@@ -567,12 +646,14 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
         }
       }
 
-      // 其余静态文件从 dist/ 读取
-      const safeRelPath = path
-        .normalize(pathname === '/' ? '/index.html' : pathname)
-        .replace(/^(\.\.(\/|\\|$))+/, '');
-      let targetFile = path.join(distDir, safeRelPath);
-      if (!fs.existsSync(targetFile) || !fs.statSync(targetFile).isFile()) {
+      // 其余静态文件从 dist/ 读取（防目录穿越）
+      const relPath = (pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, ''));
+      let targetFile = path.resolve(distDir, relPath);
+      if (
+        !targetFile.startsWith(distDir + path.sep) ||
+        !fs.existsSync(targetFile) ||
+        !fs.statSync(targetFile).isFile()
+      ) {
         targetFile = path.join(distDir, 'index.html');
       }
 
@@ -586,9 +667,9 @@ export function createVpsHttpServer(options: VpsServerOptions = {}) {
         return;
       }
 
-      sendJson(res, 404, { ok: false, error: 'Not Found' });
+      replyJson(res, 404, { ok: false, error: 'Not Found' });
     } catch (err) {
-      sendJson(res, 500, {
+      replyJson(res, 500, {
         ok: false,
         error: err instanceof Error ? err.message : String(err),
       });
@@ -619,7 +700,7 @@ if (
   server.listen(port, host, () => {
     // eslint-disable-next-line no-console
     console.log(
-      `[WoolRadar VPS] 全栈服务端已启动：http://${host}:${port} （外网访问：http://fr2.switched.cloud:${port}）`
+      `[WoolRadar VPS] 全栈服务端已启动：http://${host}:${port}${process.env.WOOLRADAR_SITE_URL ? ` （外网访问：${process.env.WOOLRADAR_SITE_URL}）` : ''}`
     );
     // 启动后立即执行一次后台多源抓取与端点存活探测
     executeRefreshAndAutoPush()

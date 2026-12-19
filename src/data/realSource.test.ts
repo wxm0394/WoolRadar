@@ -196,3 +196,17 @@ test('realSource: sources.json 正常时 channels 与 items 都有数据', async
     (globalThis as any).fetch = origFetch;
   }
 });
+
+test('realSource: refresh 仅触发单次 synced 批量事件而非 N 次 added 风暴', async () => {
+  const items = Array.from({ length: 50 }, () => makeWoolItem());
+  const { origFetch } = await mockFetchWith(items, 404);
+  try {
+    const source = new RealSource();
+    const events: string[] = [];
+    source.subscribe((e) => events.push(e.type));
+    await source.refresh();
+    assert.deepEqual(events, ['source_recovered', 'synced']);
+  } finally {
+    (globalThis as any).fetch = origFetch;
+  }
+});

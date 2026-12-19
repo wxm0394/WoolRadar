@@ -5,7 +5,7 @@
  * previously recorded non-active lifecycle states from Switchyard writebacks.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { WoolItem } from '../src/data/woolData';
 import type { EndpointProbeResult } from '../src/data/liveProbe';
@@ -65,7 +65,9 @@ export function buildAndWriteOffersJson(options?: {
   }
 
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
+  const tmpPath = `${outputPath}.tmp.${process.pid}.${Date.now()}`;
+  writeFileSync(tmpPath, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
+  renameSync(tmpPath, outputPath);
   return doc;
 }
 

@@ -67,7 +67,7 @@ export const PushSettingsView: React.FC<PushSettingsViewProps> = ({
   const [tgChatId, setTgChatId] = useState<string>(vpsTelegramMeta?.chatId ?? '');
   const [tgAutoPush, setTgAutoPush] = useState<boolean>(vpsTelegramMeta?.autoPushNew ?? true);
   const [tgSiteUrl, setTgSiteUrl] = useState<string>(
-    vpsTelegramMeta?.siteUrl ?? 'http://fr2.switched.cloud:26777'
+    vpsTelegramMeta?.siteUrl ?? (typeof window !== 'undefined' ? window.location.origin : '')
   );
   const [tgTestStatus, setTgTestStatus] = useState<{
     loading: boolean;
@@ -187,7 +187,7 @@ export const PushSettingsView: React.FC<PushSettingsViewProps> = ({
         message:
           err instanceof Error
             ? `连接 VPS 接口失败：${err.message}`
-            : '当前处于纯静态页面，请通过 VPS 端口 (:26777) 访问以启用真实推送',
+            : '当前处于纯静态页面，请通过已部署的 VPS 后端地址访问以启用真实推送',
       });
     }
   };
@@ -210,7 +210,7 @@ export const PushSettingsView: React.FC<PushSettingsViewProps> = ({
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  {vpsConnected ? '🟢 VPS 已连接 (:26777)' : '⚪ 静态预览模式'}
+                  {vpsConnected ? '🟢 VPS 已连接' : '⚪ 静态预览模式'}
                 </span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -283,7 +283,7 @@ export const PushSettingsView: React.FC<PushSettingsViewProps> = ({
                 value={tgSiteUrl}
                 onChange={(e) => setTgSiteUrl(e.target.value)}
                 aria-label="消息底部看板外网链接"
-                placeholder="消息底部看板链接（如 http://fr2.switched.cloud:26777）"
+                placeholder="消息底部看板链接（如 https://woolradar.example.com）"
                 className="w-full text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-slate-700 dark:text-slate-300"
               />
             </div>

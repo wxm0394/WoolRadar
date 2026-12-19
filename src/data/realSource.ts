@@ -162,43 +162,42 @@ export class RealSource implements WoolSource {
     const prevOk = this.status.ok;
 
     try {
-      // 1. 抓取 wool.json（必须）
-      const woolRes = await fetch(WOOL_JSON_URL, { cache: 'no-store' });
+      // 1. 并行抓取 wool.json（必须）与 sources.json / evidence.json（可选）
+      const [woolRes, sourcesRes, evidenceRes] = await Promise.all([
+        fetch(WOOL_JSON_URL, { cache: 'no-store' }),
+        fetch(SOURCES_JSON_URL, { cache: 'no-store' }).catch(() => null),
+        fetch(EVIDENCE_JSON_URL, { cache: 'no-store' }).catch(() => null),
+      ]);
       if (!woolRes.ok) throw new Error(`HTTP ${woolRes.status} ${woolRes.statusText}`);
       const woolData = (await woolRes.json()) as WoolJson;
 
       const rawItems = Array.isArray(woolData.items) ? woolData.items : [];
       const items = rawItems.filter(isWoolItem).map(normalizeItem);
 
-      // 2. 抓取 sources.json（可选，失败不影响 wool 条目显示）
       let sources: SourceInfo[] = [];
       let sourcesFetchedAt: string | null = null;
-      try {
-        const sourcesRes = await fetch(SOURCES_JSON_URL, { cache: 'no-store' });
-        if (sourcesRes.ok) {
+      if (sourcesRes && sourcesRes.ok) {
+        try {
           const sourcesData = (await sourcesRes.json()) as SourcesJson;
           sources = Array.isArray(sourcesData.sources)
             ? sourcesData.sources.filter(isSourceInfo)
             : [];
           sourcesFetchedAt = sourcesData.fetchedAt || null;
+        } catch {
+          sources = [];
         }
-      } catch {
-        // sources.json 不可用，channels 保持空，wool 条目仍正常显示
-        sources = [];
       }
 
-      // 3. 抓取 evidence.json（可选，失败只导致卡片不显示存证）
       let evidenceRecords: EvidenceRecord[] = [];
-      try {
-        const evidenceRes = await fetch(EVIDENCE_JSON_URL, { cache: 'no-store' });
-        if (evidenceRes.ok) {
+      if (evidenceRes && evidenceRes.ok) {
+        try {
           const evidenceData = (await evidenceRes.json()) as EvidenceJson;
           evidenceRecords = Array.isArray(evidenceData.records)
             ? evidenceData.records.filter(isEvidenceRecord)
             : [];
+        } catch {
+          evidenceRecords = [];
         }
-      } catch {
-        evidenceRecords = [];
       }
       const evidenceById = new Map(
         evidenceRecords.map((record) => [record.itemId, record])
@@ -229,7 +228,7 @@ export class RealSource implements WoolSource {
       if (!prevOk) {
         this.emit('source_recovered', undefined, 'src-real');
       }
-      this.emitItemsAdded();
+      this.emit('synced', undefined, 'src-real');
     } catch (e) {
       // 抓取失败：不展示旧数据冒充新数据，清空列表，错误上报至 UI
       this.items = [];
@@ -272,12 +271,6 @@ export class RealSource implements WoolSource {
       timestamp: Date.now(),
     };
     this.listeners.forEach((cb) => cb(event));
-  }
-
-  private emitItemsAdded(): void {
-    for (const it of this.items) {
-      this.emit('added', { ...it, isNew: true }, it.sourceId);
-    }
   }
 
   private notifyListeners(): void {
