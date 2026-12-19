@@ -12,6 +12,7 @@
     "test": "tsx --test src/data/*.test.ts src/components/*.test.tsx",
     "fetch:source": "tsx scripts/fetch-source.ts",
     "fetch:multi": "tsx scripts/fetch-source.ts --multi",
+    "build:offers": "tsx scripts/build-offers.ts",
     "verify:sources": "tsx scripts/verify-sources.ts",
     "start:vps": "tsx scripts/vps-server.ts"
   },

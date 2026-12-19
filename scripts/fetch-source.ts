@@ -18,6 +18,7 @@ import {
   obtainToClaimMethod,
 } from '../src/data/enrich';
 import { probeAllTargets, type EndpointProbeResult } from '../src/data/liveProbe';
+import { buildAndWriteOffersJson } from './build-offers';
 
 const CHANGES_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml';
 const NEWS_RSS_URL = 'https://free-llm-intel.aishort.top/feeds/llm-news-all.xml';
@@ -1252,6 +1253,10 @@ export async function runMultiSourceFetch(nowMs = Date.now()): Promise<MultiSour
       'utf8'
     );
   }
+
+  const offersDoc = buildAndWriteOffersJson({ nowIso: fetchedAt });
+  // eslint-disable-next-line no-console
+  console.log(`[fetch-source] updated public/data/offers.json (${offersDoc.count} offers / ${offersDoc.providers_count} providers)`);
 
   const addedIds = finalItems.map((i) => i.id).filter((id) => !previousIds.has(id));
   return {

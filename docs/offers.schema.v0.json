@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wxm0394.github.io/WoolRadar/docs/offers.schema.v0.json",
+  "title": "WoolRadar Offer Registry v0.1",
+  "description": "Machine-readable LLM supply offer contract bridging WoolRadar discovery and Switchyard route planning & lifecycle writeback. Never contains user API keys.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "source", "count", "providers_count", "offers"],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "providers_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/OfferRecord"
+      }
+    }
+  },
+  "$defs": {
+    "OfferRecord": {
+      "type": "object",
+      "required": [
+        "offer_id",
+        "provider_id",
+        "provider_name",
+        "model_id",
+        "base_url",
+        "api_format",
+        "quota",
+        "eligibility",
+        "terms_risk",
+        "verification",
+        "lifecycle_state",
+        "claim_url"
+      ],
+      "properties": {
+        "offer_id": {
+          "type": "string",
+          "description": "Deterministic identifier '<provider_id>:<model_id>'"
+        },
+        "provider_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Stable provider slug aligned with quotas.json and Switchyard route prefixes"
+        },
+        "provider_name": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "api_format": {
+          "type": "string",
+          "enum": ["openai_chat", "openai_responses", "anthropic_messages", "gemini_native"]
+        },
+        "quota": {
+          "type": "object",
+          "required": ["amount", "unit", "reset_cycle", "expires_at", "summary"],
+          "properties": {
+            "amount": {
+              "type": ["number", "null"]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "tokens",
+                "requests",
+                "usd_credit",
+                "rmb_credit",
+                "neurons",
+                "unlimited_rate_limited",
+                "unknown"
+              ]
+            },
+            "reset_cycle": {
+              "type": "string",
+              "enum": ["none", "one_time", "daily", "monthly", "per_minute", "rolling", "unknown"]
+            },
+            "expires_at": {
+              "type": ["string", "null"]
+            },
+            "rpm": {
+              "type": ["integer", "null"]
+            },
+            "rpd": {
+              "type": ["integer", "null"]
+            },
+            "tpd": {
+              "type": ["integer", "null"]
+            },
+            "summary": {
+              "type": "string"
+            }
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "required": [
+            "requires_real_name",
+            "requires_credit_card",
+            "requires_phone",
+            "new_user_only",
+            "summary"
+          ],
+          "properties": {
+            "requires_real_name": { "type": "boolean" },
+            "requires_credit_card": { "type": "boolean" },
+            "requires_phone": { "type": "boolean" },
+            "new_user_only": { "type": "boolean" },
+            "regions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "summary": { "type": "string" }
+          }
+        },
+        "terms_risk": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "terms_notes": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "object",
+          "required": ["status", "evidence_url", "checked_at"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["verified", "endpoint_only", "unverified", "revoked"]
+            },
+            "evidence_url": { "type": "string" },
+            "checked_at": { "type": "string" },
+            "probe_http_status": { "type": ["integer", "null"] },
+            "note": { "type": "string" }
+          }
+        },
+        "lifecycle_state": {
+          "type": "string",
+          "enum": ["active", "degraded", "exhausted", "provider_withdrawn", "expired", "dead"]
+        },
+        "lifecycle_reason": { "type": "string" },
+        "lifecycle_updated_at": { "type": "string" },
+        "claim_url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "source_wool_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "switchyard": {
+          "type": "object",
+          "required": ["provider_type", "route_prefix"],
+          "properties": {
+            "provider_type": {
+              "type": "string",
+              "enum": ["openai", "anthropic", "gemini"]
+            },
+            "route_prefix": { "type": "string" },
+            "suggested_aliases": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "key_env_hint": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
