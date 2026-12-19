@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T18:08:56.499Z",
+  "fetchedAt": "2026-12-19T06:14:32.415Z",
   "count": 88,
   "vendors": [
     {
@@ -18,11 +18,11 @@
       "name": "通义千问 (阿里云)",
       "homepage": "https://tongyi.aliyun.com/",
       "primaryUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "freeQuota": "新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽",
+      "freeQuota": "新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。",
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
       "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "zhipu_glm",
@@ -66,7 +66,7 @@
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
       "preconditions": "注册火山引擎账号并完成实名认证",
       "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "xiaomi_mimo",
@@ -99,7 +99,7 @@
       "validity": "模型免费额度 **3 个月**；代金券 **1 个月**",
       "preconditions": "百度智能云注册并完成实名认证",
       "promotions": "不定期发放算力代金券，以控制台活动页为准。",
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "sensetime_sensenova",
@@ -253,7 +253,7 @@
       "validity": "体验金以控制台到账信息为准；Mem360 为限时免费",
       "preconditions": "360 账号注册并完成实名认证",
       "promotions": "集成 360 搜索增强能力；模型与价格以 /open/models 页面实时列表为准。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "modelscope",
@@ -273,7 +273,7 @@
       "freeQuota": "开放平台列明公开模型按实际用量计费。公开定价和账单说明未公示普遍新客赠额。Builder Program 需单独申请。",
       "validity": "常驻",
       "preconditions": "注册 platform.stepfun.com 账号，个人账户需完成实名认证",
-      "reviewed": "2026-11-28"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "anthropic",
@@ -295,7 +295,7 @@
       "validity": "免费测试请求为注册后一次性体验；额度政策以官方定价页为准",
       "preconditions": "注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额",
       "promotions": "符合条件的 ChatGPT Pro 和 Business 付费订阅可关联 API 组织领取当期赠额，随续订发放，有效期至本账期结束。Batch、提示缓存等按 API 定价规则。",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "google_gemini",
@@ -306,7 +306,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "xai_grok",
@@ -416,7 +416,7 @@
       "validity": "**30 天**",
       "preconditions": "注册账号；$5 赠金需添加验证付款方式",
       "promotions": "Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "together_ai",
@@ -427,7 +427,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "fireworks_ai",
@@ -717,7 +717,7 @@
       "validity": "Startup Program 获批赠额自发放起 6 个月有效。普通账户试用期限未从现行官方资料确认。",
       "preconditions": "注册账号；Startup Program 需申请审核",
       "promotions": "Startup Program 需申请；获批后专用部署或训练最高 $25,000，Model APIs 最高 $2,500。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "modal",
@@ -728,7 +728,7 @@
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "modular_cloud",
@@ -879,7 +879,7 @@
       "validity": "Free 档 $0/月、credits 按月计；页面 JSON-LD 标注 “Kiro Free” price 0",
       "preconditions": "社交账号或 AWS Builder ID 登录（升级付费档时首次登录发放试用）",
       "promotions": "首次升级 Pro 可获得当月剩余时间免订阅费和 500 试用 Credits；试用 Credits 有效期 12 个月；与 Kiro Free 每月 50 Credits 分开计算。",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-19"
     },
     {
       "id": "zed",
