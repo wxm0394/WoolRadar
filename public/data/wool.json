@@ -1,32 +1,32 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-19T17:38:55.397Z",
-  "count": 140,
+  "fetchedAt": "2026-12-20T06:23:12.991Z",
+  "count": 141,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 4,
     "kindCount": {
       "deal": 70,
-      "price_change": 55,
+      "price_change": 56,
       "change": 15,
       "news": 0
     },
     "directionCount": {
       "positive": 65,
       "negative": 64,
-      "neutral": 11
+      "neutral": 12
     },
     "kindPct": {
       "deal": 50,
-      "price_change": 39,
+      "price_change": 40,
       "change": 11,
       "news": 0
     },
     "directionPct": {
       "positive": 46,
-      "negative": 46,
-      "neutral": 8
+      "negative": 45,
+      "neutral": 9
     }
   },
   "items": [
@@ -463,6 +463,43 @@
       "hasOfficialLink": true
     },
     {
+      "id": "fli-7878fca8",
+      "title": "额度变化 · Modal：官方页面确认 Starter 每月 $30 仅用于算力，不适用于 Model APIs；模型 API 从首次请求起计费。",
+      "reward": "官方页面确认 Starter 每月 $30 仅用于算力，不适用于 Model APIs；模型 API 从首次请求起计费。",
+      "estimatedValue": "$30",
+      "estimatedValueRmb": 216,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-20T00:00:00.000Z",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-modal",
+      "sourceName": "Modal",
+      "sourceUrl": "https://modal.com/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Modal",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#67-modal-serverless-ai-云平台",
+      "linkText": "定价页（$30/月免费额度）"
+    },
+    {
       "id": "fli-50f5498f",
       "title": "额度变化 · 通义千问 Qwen：新用户免费额度明确仅适用于华北 2（北京），其他地域调用按目标地域计费。",
       "reward": "新用户免费额度明确仅适用于华北 2（北京），其他地域调用按目标地域计费。",
@@ -664,7 +701,7 @@
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "createdAt": "2026-12-17T00:00:00.000Z",
       "updatedAt": "2026-12-17T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-moss-mosi",
       "sourceName": "复旦 MOSS (MOSI)",
@@ -701,7 +738,7 @@
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "createdAt": "2026-12-17T00:00:00.000Z",
       "updatedAt": "2026-12-17T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-stability-ai",
       "sourceName": "Stability AI",
@@ -738,7 +775,7 @@
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "createdAt": "2026-12-17T00:00:00.000Z",
       "updatedAt": "2026-12-17T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
@@ -775,7 +812,7 @@
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "createdAt": "2026-12-17T00:00:00.000Z",
       "updatedAt": "2026-12-17T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-nango",
       "sourceName": "Nango",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T17:38:55.397Z",
+  "fetchedAt": "2026-12-20T06:23:12.991Z",
   "count": 88,
   "vendors": [
     {
@@ -143,7 +143,7 @@
       "validity": "公开文档的 30 日有效期适用于购买的 Token 资源包；到账赠额按账户显示",
       "preconditions": "注册并登录开放平台（定价与资源包页需登录查看）",
       "promotions": "平台有“老带新”邀请活动入口，但奖励规则未在公开页面公示，以控制台内活动页为准。",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "siliconflow",
@@ -198,7 +198,7 @@
       "validity": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
       "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "qiniu",
@@ -438,7 +438,7 @@
       "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "deepinfra",
@@ -491,7 +491,7 @@
       "validity": "注册赠额用完即止；Reader 网页转 Markdown 另有免 Key 用量（20 RPM）",
       "preconditions": "GitHub 账号登录获取 API Key，免绑定信用卡",
       "promotions": "Reader 加 r.jina.ai 前缀即可提取任意网页清洁文本/Markdown。",
-      "reviewed": "2026-11-08"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "morph_labs",
@@ -502,7 +502,7 @@
       "validity": "免费层**按月重置**",
       "preconditions": "邮箱注册获取 API Key",
       "promotions": "面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "relace",
@@ -568,7 +568,7 @@
       "validity": "100 万请求为档内包含额度（是否按月重置官方页未载明）",
       "preconditions": "注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`）",
       "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "ncompass",
@@ -724,11 +724,11 @@
       "name": "Modal (Serverless AI 云平台)",
       "homepage": "https://modal.com/",
       "primaryUrl": "https://modal.com/docs",
-      "freeQuota": "**每月 $30 免费算力额度**，按月刷新、无需预付（官方定价页），支持 GitHub/Google/SSO 注册",
+      "freeQuota": "Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。",
       "validity": "**每月重置**",
       "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "modular_cloud",
@@ -835,7 +835,7 @@
       "validity": "新用户 Pro 试用 14 天、300 Credits 一次性提供；旧社区版月度补全是存量权益",
       "preconditions": "阿里云主账号登录",
       "promotions": "公告《Qoder CN（原灵码）计费模式和价格调整》见 developer.aliyun.com/article/1757168",
-      "reviewed": "2026-11-27"
+      "reviewed": "2026-12-20"
     },
     {
       "id": "comate",
