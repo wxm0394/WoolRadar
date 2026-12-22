@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-22T07:34:55.880Z",
+  "fetchedAt": "2026-12-22T19:55:41.611Z",
   "count": 141,
   "stats": {
     "unknownVendorCount": 0,
@@ -97,42 +97,6 @@
         "OpenRouter",
         "免费模型",
         "1024K 上下文"
-      ],
-      "kind": "deal",
-      "direction": "positive",
-      "hasOfficialLink": true
-    },
-    {
-      "id": "or-2886c3b6",
-      "title": "额度变化 · OpenRouter：新增免费模型 ScaleDown: Toolcall Fast (free)（98K 上下文）",
-      "reward": "ScaleDown: Toolcall Fast (free) 零费率调用（98K 上下文）",
-      "estimatedValue": "$0/1M tokens",
-      "estimatedValueRmb": 0,
-      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
-      "category": "AI 与大模型",
-      "claimMethod": "直接领取",
-      "obtainMode": "free",
-      "verificationStatus": "官方已核验",
-      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
-      "expiresAt": null,
-      "deadline": null,
-      "publishedAt": "2026-12-15T17:48:18.000Z",
-      "createdAt": "2026-12-15T17:48:18.000Z",
-      "updatedAt": "2026-12-15T17:48:18.000Z",
-      "isNew": false,
-      "isUpdated": false,
-      "sourceId": "src-openrouter-free",
-      "sourceName": "OpenRouter",
-      "sourceUrl": "https://openrouter.ai/scaledown/toolcall-fast:free",
-      "steps": [
-        "登录 OpenRouter 获取 API Key",
-        "调用模型 ID: scaledown/toolcall-fast:free"
-      ],
-      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
-      "tags": [
-        "OpenRouter",
-        "免费模型",
-        "98K 上下文"
       ],
       "kind": "deal",
       "direction": "positive",
@@ -277,6 +241,42 @@
         "OpenRouter",
         "免费模型",
         "256K 上下文"
+      ],
+      "kind": "deal",
+      "direction": "positive",
+      "hasOfficialLink": true
+    },
+    {
+      "id": "or-6c6547fc",
+      "title": "额度变化 · OpenRouter：新增免费模型 Particle AI: Particle-1 (free)（1024K 上下文）",
+      "reward": "Particle AI: Particle-1 (free) 零费率调用（1024K 上下文）",
+      "estimatedValue": "$0/1M tokens",
+      "estimatedValueRmb": 0,
+      "condition": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制",
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "官方已核验",
+      "verificationNote": "来自 OpenRouter 官方 /api/v1/models 实时零费率模型列表。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-10-28T17:18:13.000Z",
+      "createdAt": "2026-10-28T17:18:13.000Z",
+      "updatedAt": "2026-10-28T17:18:13.000Z",
+      "isNew": false,
+      "isUpdated": false,
+      "sourceId": "src-openrouter-free",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/particle-ai/particle-1:free",
+      "steps": [
+        "登录 OpenRouter 获取 API Key",
+        "调用模型 ID: particle-ai/particle-1:free"
+      ],
+      "riskNotes": "免费模型受速率限制且输入输出可能用于模型评估，请以 OpenRouter 页面说明为准。",
+      "tags": [
+        "OpenRouter",
+        "免费模型",
+        "1024K 上下文"
       ],
       "kind": "deal",
       "direction": "positive",
