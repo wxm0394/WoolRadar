@@ -1,31 +1,31 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-22T19:55:41.611Z",
-  "count": 141,
+  "fetchedAt": "2026-12-23T07:17:14.281Z",
+  "count": 146,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 4,
     "kindCount": {
-      "deal": 70,
-      "price_change": 56,
+      "deal": 72,
+      "price_change": 59,
       "change": 15,
       "news": 0
     },
     "directionCount": {
       "positive": 65,
-      "negative": 64,
-      "neutral": 12
+      "negative": 68,
+      "neutral": 13
     },
     "kindPct": {
-      "deal": 50,
+      "deal": 49,
       "price_change": 40,
-      "change": 11,
+      "change": 10,
       "news": 0
     },
     "directionPct": {
-      "positive": 46,
-      "negative": 45,
+      "positive": 45,
+      "negative": 47,
       "neutral": 9
     }
   },
@@ -463,6 +463,193 @@
       "hasOfficialLink": true
     },
     {
+      "id": "fli-37588142",
+      "title": "额度变化 · 腾讯混元 (TokenHub)：本次核查：TokenHub 官方新人体验包迁移，语言与多模态理解主账号共享 100 万 Tokens，领取活动截止 2026-12-31。",
+      "reward": "本次核查：TokenHub 官方新人体验包迁移，语言与多模态理解主账号共享 100 万 Tokens，领取活动截止 2026-12-31。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "注册认证",
+      "obtainMode": "conditional",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-tokenhub",
+      "sourceName": "腾讯混元 (TokenHub)",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130053",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "腾讯混元 (TokenHub)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "deadlineHint": "2026-12-31",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#8-腾讯混元-tokenhub",
+      "linkText": "新人免费体验包官方文档"
+    },
+    {
+      "id": "fli-599ba2da",
+      "title": "额度变化 · Anthropic Claude：本次核查：现行 Claude API 定价 FAQ 明确无免费档、自助试用或新用户免费 credits。",
+      "reward": "本次核查：现行 Claude API 定价 FAQ 明确无免费档、自助试用或新用户免费 credits。",
+      "estimatedValue": "$5",
+      "estimatedValueRmb": 36,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "注册认证",
+      "obtainMode": "trial",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-anthropic-claude",
+      "sourceName": "Anthropic Claude",
+      "sourceUrl": "https://claude.com/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Anthropic Claude",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#26-anthropic-claude",
+      "linkText": "定价中心"
+    },
+    {
+      "id": "fli-178d3421",
+      "title": "额度变化 · Groq Cloud (LPU 推理)：本次核查：Groq 官方免费速率表已调整，GPT-OSS/Qwen 主力模型降至 10 RPM / 100 RPD（实际组织限额以控制台为准）。",
+      "reward": "本次核查：Groq 官方免费速率表已调整，GPT-OSS/Qwen 主力模型降至 10 RPM / 100 RPD（实际组织限额以控制台为准）。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-groq-cloud-lpu",
+      "sourceName": "Groq Cloud (LPU 推理)",
+      "sourceUrl": "https://console.groq.com/docs/quickstart",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Groq Cloud (LPU 推理)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#31-groq-cloud-lpu-推理",
+      "linkText": "快速开始文档"
+    },
+    {
+      "id": "fli-4ff29ccc",
+      "title": "额度变化 · AI21 Labs：本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。",
+      "reward": "本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。",
+      "estimatedValue": "$10",
+      "estimatedValueRmb": 72,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "注册认证",
+      "obtainMode": "trial",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-ai21-labs",
+      "sourceName": "AI21 Labs",
+      "sourceUrl": "https://www.ai21.com/pricing/",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "AI21 Labs",
+        "官方动态"
+      ],
+      "kind": "deal",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "deadlineHint": "2026-08-09",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#44-ai21-labs",
+      "linkText": "定价页面"
+    },
+    {
+      "id": "fli-04d7831b",
+      "title": "额度变化 · Inference.net：本次核查：Inference Pass 属付费订阅，当前官方 DeepSeek V4.1 Flash 1214 使用量预估下调，未核实无需付款的免费权益。",
+      "reward": "本次核查：Inference Pass 属付费订阅，当前官方 DeepSeek V4.1 Flash 1214 使用量预估下调，未核实无需付款的免费权益。",
+      "estimatedValue": "$5",
+      "estimatedValueRmb": 36,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-inference-net",
+      "sourceName": "Inference.net",
+      "sourceUrl": "https://inference.net/subscription/",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Inference.net",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
+      "linkText": "官方定价"
+    },
+    {
       "id": "fli-7878fca8",
       "title": "额度变化 · Modal：官方页面确认 Starter 每月 $30 仅用于算力，不适用于 Model APIs；模型 API 从首次请求起计费。",
       "reward": "官方页面确认 Starter 每月 $30 仅用于算力，不适用于 Model APIs；模型 API 从首次请求起计费。",
@@ -479,7 +666,7 @@
       "publishedAt": "2026-12-20T00:00:00.000Z",
       "createdAt": "2026-12-20T00:00:00.000Z",
       "updatedAt": "2026-12-20T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-modal",
       "sourceName": "Modal",
@@ -631,7 +818,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
-      "sourceUrl": "https://inference.net/pricing/",
+      "sourceUrl": "https://inference.net/subscription/",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -645,7 +832,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
-      "linkText": "Pricing（免费档额度）"
+      "linkText": "官方定价"
     },
     {
       "id": "fli-43ecb43c",
@@ -779,7 +966,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
-      "sourceUrl": "https://inference.net/pricing/",
+      "sourceUrl": "https://inference.net/subscription/",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -793,7 +980,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
-      "linkText": "Pricing（免费档额度）"
+      "linkText": "官方定价"
     },
     {
       "id": "fli-6e06aa2a",
@@ -1149,7 +1336,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
-      "sourceUrl": "https://inference.net/pricing/",
+      "sourceUrl": "https://inference.net/subscription/",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -1163,7 +1350,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
-      "linkText": "Pricing（免费档额度）"
+      "linkText": "官方定价"
     },
     {
       "id": "fli-66e95164",
@@ -1371,7 +1558,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
-      "sourceUrl": "https://inference.net/pricing/",
+      "sourceUrl": "https://inference.net/subscription/",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -1385,7 +1572,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
-      "linkText": "Pricing（免费档额度）"
+      "linkText": "官方定价"
     },
     {
       "id": "fli-5abb3871",
@@ -1593,7 +1780,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-inference-net",
       "sourceName": "Inference.net",
-      "sourceUrl": "https://inference.net/pricing/",
+      "sourceUrl": "https://inference.net/subscription/",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -1607,7 +1794,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inferencenet",
-      "linkText": "Pricing（免费档额度）"
+      "linkText": "官方定价"
     },
     {
       "id": "fli-1ee70536",
@@ -4593,7 +4780,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-",
       "sourceName": "腾讯混元",
-      "sourceUrl": "https://cloud.tencent.com/document/product/1729/97731",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130053",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -4607,7 +4794,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#8-腾讯混元-tokenhub",
-      "linkText": "免费额度官方文档"
+      "linkText": "新人免费体验包官方文档"
     },
     {
       "id": "fli-307fae06",
