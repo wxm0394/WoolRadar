@@ -1,7 +1,7 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-23T19:37:06.089Z",
+  "fetchedAt": "2026-12-24T07:27:57.818Z",
   "count": 146,
   "stats": {
     "unknownVendorCount": 0,
@@ -947,8 +947,8 @@
     },
     {
       "id": "fli-7efbb7f6",
-      "title": "额度变化 · Inference.net：新增 $20/月起的 Inference Pass 订阅，提供按月或按周重置的常设额度；平台不再能概括为全付费且无免费额度。",
-      "reward": "新增 $20/月起的 Inference Pass 订阅，提供按月或按周重置的常设额度；平台不再能概括为全付费且无免费额度。",
+      "title": "额度变化 · Inference.net：新增 20 美元/月起的付费 Inference Pass：Starter 的订阅内用量按月重置，Pro 和 Fleet 按周重置；订阅内用量不属于免费额度。",
+      "reward": "新增 20 美元/月起的付费 Inference Pass：Starter 的订阅内用量按月重置，Pro 和 Fleet 按周重置；订阅内用量不属于免费额度。",
       "estimatedValue": null,
       "estimatedValueRmb": null,
       "condition": null,
