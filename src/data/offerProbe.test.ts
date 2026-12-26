@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   classifyInferenceProbeResponse,
+  mergeProbeDocuments,
   parseUpstreamCatalogModels,
   probeOffersBatch,
   probeSingleOfferWithKey,
+  type OfferProbeDocument,
+  type OfferProbeRecord,
 } from './offerProbe';
 import {
   buildOfferRegistry,
@@ -153,4 +156,50 @@ test('buildOfferRegistry consumes offerProbes, replays lifecycleEvents, and auto
   // Aged dead offer should be auto-delisted into retired_offers
   assert.equal(doc.offers.some((o) => o.offer_id === 'deepseek:deepseek-chat'), false);
   assert.equal(doc.retired_offers?.some((o) => o.offer_id === 'deepseek:deepseek-chat'), true);
+});
+
+test('mergeProbeDocuments preserves recent key-pinned evidence over catalog-only fresh runs', () => {
+  const rec = (over: Partial<OfferProbeRecord>): OfferProbeRecord => ({
+    offer_id: 'openrouter:foo:free',
+    provider_id: 'openrouter',
+    model_id: 'foo:free',
+    probed_at: '2026-12-26T04:37:50.000Z',
+    mode: 'catalog',
+    catalog_present: true,
+    inference_ok: null,
+    identity_ok: null,
+    http_status: 200,
+    latency_ms: null,
+    suggested_state: null,
+    reason: 'catalog only',
+    ...over,
+  });
+  const doc = (probedAt: string, results: OfferProbeRecord[]): OfferProbeDocument => ({
+    probed_at: probedAt,
+    count: results.length,
+    verified_count: results.filter((r) => r.inference_ok === true).length,
+    failed_count: 0,
+    results,
+  });
+
+  const keyPinned = rec({ mode: 'key_pinned', inference_ok: true, identity_ok: true, suggested_state: 'active', reason: 'verified' });
+  const existing = doc('2026-12-26T04:37:50.000Z', [keyPinned]);
+
+  // Keyless catalog run a day later must not wipe the verified record.
+  const merged = mergeProbeDocuments(doc('2026-12-27T01:15:00.000Z', [rec({ probed_at: '2026-12-27T01:15:00.000Z' })]), existing);
+  assert.equal(merged.verified_count, 1);
+  assert.equal(merged.results[0].mode, 'key_pinned');
+
+  // Fresh catalog proof the model is gone wins over preserved evidence.
+  const gone = mergeProbeDocuments(
+    doc('2026-12-27T01:15:00.000Z', [rec({ catalog_present: false, inference_ok: false, http_status: 404, suggested_state: 'provider_withdrawn' })]),
+    existing
+  );
+  assert.equal(gone.verified_count, 0);
+  assert.equal(gone.results[0].suggested_state, 'provider_withdrawn');
+
+  // Evidence older than the 7-day window expires.
+  const stale = mergeProbeDocuments(doc('2027-01-05T01:15:00.000Z', [rec({})]), existing);
+  assert.equal(stale.verified_count, 0);
+  assert.equal(stale.results[0].mode, 'catalog');
 });

@@ -1,10 +1,10 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-25T19:20:26.616Z",
+  "generated_at": "2026-12-26T04:39:35.535Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
   "count": 32,
-  "active_count": 29,
-  "verified_count": 0,
+  "active_count": 23,
+  "verified_count": 10,
   "providers_count": 13,
   "offers": [
     {
@@ -461,107 +461,24 @@
       "terms_risk": "medium",
       "terms_notes": "Experiment plan opts in to data training unless upgraded to paid plan.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-25T19:20:24.793Z",
-        "probe_http_status": 401,
-        "note": "HTTP 401 (639ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://console.mistral.ai/api-keys/",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "mistral",
-        "suggested_aliases": [
-          "coding",
-          "free"
-        ],
-        "key_env_hint": "MISTRAL_API_KEY"
-      }
-    },
-    {
-      "offer_id": "mistral:mistral-small-latest",
-      "provider_id": "mistral",
-      "provider_name": "Mistral AI",
-      "model_id": "mistral-small-latest",
-      "base_url": "https://api.mistral.ai/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": null,
-        "unit": "unlimited_rate_limited",
-        "reset_cycle": "per_minute",
-        "expires_at": null,
-        "rpm": 60,
-        "summary": "Free Experiment plan tier (rate-limited) | Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "summary": "邮箱注册并验证手机号"
-      },
-      "terms_risk": "medium",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-25T19:20:24.793Z",
-        "probe_http_status": 401,
-        "note": "HTTP 401 (639ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://console.mistral.ai/api-keys/",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "mistral",
-        "suggested_aliases": [
-          "fast",
-          "free"
-        ],
-        "key_env_hint": "MISTRAL_API_KEY"
-      }
-    },
-    {
-      "offer_id": "nvidia_nim:google/gemma-3-12b-it",
-      "provider_id": "nvidia_nim",
-      "provider_name": "NVIDIA NIM (API Catalog)",
-      "model_id": "google/gemma-3-12b-it",
-      "base_url": "https://integrate.api.nvidia.com/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": null,
-        "unit": "unlimited_rate_limited",
-        "reset_cycle": "per_minute",
-        "expires_at": null,
-        "rpm": 40,
-        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
-      },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "summary": "注册 NVIDIA 开发者账号"
-      },
-      "terms_risk": "low",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:50Z",
         "probe_http_status": 200,
-        "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=codestral-latest) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
-      "claim_url": "https://build.nvidia.com/",
+      "claim_url": "https://console.mistral.ai/api-keys/",
       "switchyard": {
         "provider_type": "openai",
-        "route_prefix": "nvidia_nim",
+        "route_prefix": "mistral",
         "suggested_aliases": [
           "coding",
           "free"
         ],
-        "key_env_hint": "NVIDIA_API_KEY"
-      }
+        "key_env_hint": "MISTRAL_API_KEY"
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:50Z"
     },
     {
       "offer_id": "nvidia_nim:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -587,11 +504,11 @@
       },
       "terms_risk": "low",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://build.nvidia.com/",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:51Z",
         "probe_http_status": 200,
-        "note": "Model present in live nvidia_nim /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://build.nvidia.com/",
@@ -603,7 +520,8 @@
           "free"
         ],
         "key_env_hint": "NVIDIA_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:51Z"
     },
     {
       "offer_id": "openrouter:~recursive/flint-latest:free",
@@ -631,11 +549,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/~recursive/flint-latest:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:51Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=recursive/flint-v1.1:free) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -649,53 +567,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:~z-ai/glm-latest:free",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter",
-      "model_id": "~z-ai/glm-latest:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "Z.ai: GLM Latest (free) 零费率调用（1024K 上下文）"
       },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
-        "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "source_wool_ids": [
-        "or-28dbc224"
-      ],
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      "lifecycle_updated_at": "2026-12-26T04:37:51Z"
     },
     {
       "offer_id": "openrouter:liquid/lfm-3-1.7b:free",
@@ -723,11 +596,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:52Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=liquid/lfm-3-1.7b:free) (after max_tokens=512 retry) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -741,53 +614,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "NVIDIA: Nemotron 3 Ultra (free) 零费率调用（977K 上下文）"
       },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
-        "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "source_wool_ids": [
-        "or-17af3c38"
-      ],
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      "lifecycle_updated_at": "2026-12-26T04:37:52Z"
     },
     {
       "offer_id": "openrouter:nvidia/nemotron-3.5-lightning:free",
@@ -815,11 +643,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:54Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=nvidia/nemotron-3.5-lightning:free) (after max_tokens=512 retry) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -833,7 +661,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:54Z"
     },
     {
       "offer_id": "openrouter:nvidia/nemotron-3.5-super-vl:free",
@@ -861,11 +690,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:56Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=nvidia/nemotron-3.5-super-vl:free) (after max_tokens=512 retry) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -879,7 +708,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:56Z"
     },
     {
       "offer_id": "openrouter:particle-ai/particle-1:free",
@@ -907,11 +737,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/particle-ai/particle-1:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:57Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=particle-ai/particle-1:free) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -925,7 +755,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:57Z"
     },
     {
       "offer_id": "openrouter:prime-intellect/intellect-4:free",
@@ -953,11 +784,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:58Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=prime-intellect/intellect-4:free) (after max_tokens=512 retry) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -971,7 +802,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:58Z"
     },
     {
       "offer_id": "openrouter:recursive/flint-v1.1:free",
@@ -999,11 +831,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/recursive/flint-v1.1:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:37:59Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=recursive/flint-v1.1:free) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1017,7 +849,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
+      },
+      "lifecycle_updated_at": "2026-12-26T04:37:59Z"
     },
     {
       "offer_id": "openrouter:scaledown/toolcall:free",
@@ -1045,11 +878,11 @@
       "terms_risk": "medium",
       "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
       "verification": {
-        "status": "endpoint_only",
+        "status": "verified",
         "evidence_url": "https://openrouter.ai/scaledown/toolcall:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
+        "checked_at": "2026-12-26T04:38:00Z",
         "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
+        "note": "HTTP 200 key-pinned probe OK (model=scaledown/toolcall:free) (after tools-array retry) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://openrouter.ai/keys",
@@ -1063,97 +896,8 @@
           "free"
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "openrouter:z-ai/glm-5.3:free",
-      "provider_id": "openrouter",
-      "provider_name": "OpenRouter",
-      "model_id": "z-ai/glm-5.3:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 50,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpm": 20,
-        "rpd": 50,
-        "summary": "Z.ai: GLM 5.3 (free) 零费率调用（1024K 上下文）"
       },
-      "eligibility": {
-        "requires_real_name": false,
-        "requires_credit_card": false,
-        "requires_phone": false,
-        "new_user_only": false,
-        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-25T19:20:26.616Z",
-        "probe_http_status": 200,
-        "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://openrouter.ai/keys",
-      "source_wool_ids": [
-        "or-1497eb9b"
-      ],
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "openrouter",
-        "suggested_aliases": [
-          "free"
-        ],
-        "key_env_hint": "OPENROUTER_API_KEY"
-      }
-    },
-    {
-      "offer_id": "siliconflow:Qwen/Qwen2.5-7B-Instruct",
-      "provider_id": "siliconflow",
-      "provider_name": "硅基流动 (SiliconFlow)",
-      "model_id": "Qwen/Qwen2.5-7B-Instruct",
-      "base_url": "https://api.siliconflow.cn/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": null,
-        "unit": "unlimited_rate_limited",
-        "reset_cycle": "per_minute",
-        "expires_at": null,
-        "summary": "Permanent free 7B-9B models + signup credits | 注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准"
-      },
-      "eligibility": {
-        "requires_real_name": true,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "regions": [
-          "CN"
-        ],
-        "summary": "手机号注册（免费模型无需付费即可调用）"
-      },
-      "terms_risk": "low",
-      "verification": {
-        "status": "endpoint_only",
-        "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-25T19:20:24.793Z",
-        "probe_http_status": 401,
-        "note": "HTTP 401 (1368ms)"
-      },
-      "lifecycle_state": "active",
-      "claim_url": "https://cloud.siliconflow.cn/account/ak",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "siliconflow",
-        "suggested_aliases": [
-          "fast",
-          "free"
-        ],
-        "key_env_hint": "SILICONFLOW_API_KEY"
-      }
+      "lifecycle_updated_at": "2026-12-26T04:38:00Z"
     },
     {
       "offer_id": "siliconflow:THUDM/glm-4-9b-chat",
@@ -1183,9 +927,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-25T19:20:24.793Z",
-        "probe_http_status": 401,
-        "note": "HTTP 401 (1368ms)"
+        "checked_at": "2026-12-26T04:38:20Z",
+        "probe_http_status": 403,
+        "note": "HTTP 403: probe credentials rejected (offer status unchanged) (Switchyard key-pinned probe)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1289,6 +1033,192 @@
       }
     },
     {
+      "offer_id": "mistral:mistral-small-latest",
+      "provider_id": "mistral",
+      "provider_name": "Mistral AI",
+      "model_id": "mistral-small-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": null,
+        "unit": "unlimited_rate_limited",
+        "reset_cycle": "per_minute",
+        "expires_at": null,
+        "rpm": 60,
+        "summary": "Free Experiment plan tier (rate-limited) | Free mode 有月度 Vibe / Studio 体验预算；API 调用需开通计费。Moderation 2 与 Labs 的个别零价端点按价表使用。"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "summary": "邮箱注册并验证手机号"
+      },
+      "terms_risk": "medium",
+      "verification": {
+        "status": "endpoint_only",
+        "evidence_url": "https://console.mistral.ai/api-keys/",
+        "checked_at": "2026-12-26T04:37:50Z",
+        "probe_http_status": 429,
+        "note": "HTTP 429: rate limited (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "degraded",
+      "claim_url": "https://console.mistral.ai/api-keys/",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "mistral",
+        "suggested_aliases": [
+          "fast",
+          "free"
+        ],
+        "key_env_hint": "MISTRAL_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:37:50Z"
+    },
+    {
+      "offer_id": "openrouter:~z-ai/glm-latest:free",
+      "provider_id": "openrouter",
+      "provider_name": "OpenRouter",
+      "model_id": "~z-ai/glm-latest:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 50,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpm": 20,
+        "rpd": 50,
+        "summary": "Z.ai: GLM Latest (free) 零费率调用（1024K 上下文）"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": false,
+        "new_user_only": false,
+        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
+      "verification": {
+        "status": "endpoint_only",
+        "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
+        "checked_at": "2026-12-26T04:37:52Z",
+        "probe_http_status": 429,
+        "note": "HTTP 429: rate limited (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "degraded",
+      "claim_url": "https://openrouter.ai/keys",
+      "source_wool_ids": [
+        "or-28dbc224"
+      ],
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "openrouter",
+        "suggested_aliases": [
+          "free"
+        ],
+        "key_env_hint": "OPENROUTER_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:37:52Z"
+    },
+    {
+      "offer_id": "openrouter:z-ai/glm-5.3:free",
+      "provider_id": "openrouter",
+      "provider_name": "OpenRouter",
+      "model_id": "z-ai/glm-5.3:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 50,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpm": 20,
+        "rpd": 50,
+        "summary": "Z.ai: GLM 5.3 (free) 零费率调用（1024K 上下文）"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": false,
+        "new_user_only": false,
+        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
+      "verification": {
+        "status": "endpoint_only",
+        "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
+        "checked_at": "2026-12-26T04:38:18Z",
+        "probe_http_status": 429,
+        "note": "HTTP 429: rate limited (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "degraded",
+      "claim_url": "https://openrouter.ai/keys",
+      "source_wool_ids": [
+        "or-1497eb9b"
+      ],
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "openrouter",
+        "suggested_aliases": [
+          "free"
+        ],
+        "key_env_hint": "OPENROUTER_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:38:18Z"
+    },
+    {
+      "offer_id": "siliconflow:Qwen/Qwen2.5-7B-Instruct",
+      "provider_id": "siliconflow",
+      "provider_name": "硅基流动 (SiliconFlow)",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": null,
+        "unit": "unlimited_rate_limited",
+        "reset_cycle": "per_minute",
+        "expires_at": null,
+        "summary": "Permanent free 7B-9B models + signup credits | 注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准"
+      },
+      "eligibility": {
+        "requires_real_name": true,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "regions": [
+          "CN"
+        ],
+        "summary": "手机号注册（免费模型无需付费即可调用）"
+      },
+      "terms_risk": "low",
+      "verification": {
+        "status": "endpoint_only",
+        "evidence_url": "https://www.siliconflow.cn/",
+        "checked_at": "2026-12-26T04:38:19Z",
+        "probe_http_status": 402,
+        "note": "HTTP 402: quota exhausted (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "exhausted",
+      "claim_url": "https://cloud.siliconflow.cn/account/ak",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "siliconflow",
+        "suggested_aliases": [
+          "fast",
+          "free"
+        ],
+        "key_env_hint": "SILICONFLOW_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 402: quota exhausted (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:38:19Z"
+    },
+    {
       "offer_id": "modelscope:Qwen/Qwen2.5-Coder-32B-Instruct",
       "provider_id": "modelscope",
       "provider_name": "ModelScope 魔搭社区",
@@ -1337,6 +1267,50 @@
       }
     },
     {
+      "offer_id": "nvidia_nim:google/gemma-3-12b-it",
+      "provider_id": "nvidia_nim",
+      "provider_name": "NVIDIA NIM (API Catalog)",
+      "model_id": "google/gemma-3-12b-it",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": null,
+        "unit": "unlimited_rate_limited",
+        "reset_cycle": "per_minute",
+        "expires_at": null,
+        "rpm": 40,
+        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "summary": "注册 NVIDIA 开发者账号"
+      },
+      "terms_risk": "low",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://build.nvidia.com/",
+        "checked_at": "2026-12-26T04:37:50Z",
+        "probe_http_status": 404,
+        "note": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'SQxZVq8ZmPA1E87Qjankj7R5CjZmkaGjlZAhqu7oTdM'\"} (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "claim_url": "https://build.nvidia.com/",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "nvidia_nim",
+        "suggested_aliases": [
+          "coding",
+          "free"
+        ],
+        "key_env_hint": "NVIDIA_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'SQxZVq8ZmPA1E87Qjankj7R5CjZmkaGjlZAhqu7oTdM'\"} (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:37:50Z"
+    },
+    {
       "offer_id": "openrouter:deepseek/deepseek-r1:free",
       "provider_id": "openrouter",
       "provider_name": "OpenRouter (模型统一网关)",
@@ -1381,6 +1355,54 @@
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
       }
+    },
+    {
+      "offer_id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider_id": "openrouter",
+      "provider_name": "OpenRouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 50,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpm": 20,
+        "rpd": 50,
+        "summary": "NVIDIA: Nemotron 3 Ultra (free) 零费率调用（977K 上下文）"
+      },
+      "eligibility": {
+        "requires_real_name": false,
+        "requires_credit_card": false,
+        "requires_phone": false,
+        "new_user_only": false,
+        "summary": "注册 OpenRouter 账号并遵守免费层 RPM/RPD 速率限制"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Auto-discovered from OpenRouter /api/v1/models zero-cost catalog.",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "checked_at": "2026-12-26T04:37:53Z",
+        "probe_http_status": 404,
+        "note": "HTTP 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"detail\\\":\\\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'sxpm0VR-knE2_K2__i14ZbzmXEludXpJbFGRvrvc08w'\\\"}\",\"provider_name\":\"Nvidia\",\"is_byok\":false}},\"user_i (Switchyard key-pinned probe)"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "claim_url": "https://openrouter.ai/keys",
+      "source_wool_ids": [
+        "or-17af3c38"
+      ],
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "openrouter",
+        "suggested_aliases": [
+          "free"
+        ],
+        "key_env_hint": "OPENROUTER_API_KEY"
+      },
+      "lifecycle_reason": "HTTP 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"detail\\\":\\\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'sxpm0VR-knE2_K2__i14ZbzmXEludXpJbFGRvrvc08w'\\\"}\",\"provider_name\":\"Nvidia\",\"is_byok\":false}},\"user_i (Switchyard key-pinned probe)",
+      "lifecycle_updated_at": "2026-12-26T04:37:53Z"
     },
     {
       "offer_id": "openrouter:qwen/qwen3-coder:free",

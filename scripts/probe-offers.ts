@@ -9,9 +9,9 @@
  * 4. Writes `public/data/offer-probes.json` atomically and rebuilds `public/data/offers.json`
  */
 
-import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { probeOffersBatch, type OfferProbeDocument } from '../src/data/offerProbe';
+import { mergeProbeDocuments, probeOffersBatch, type OfferProbeDocument } from '../src/data/offerProbe';
 import { buildAndWriteOffersJson, OFFER_PROBES_JSON_PATH } from './build-offers';
 
 function writeJsonAtomic(filePath: string, data: unknown): void {
@@ -30,8 +30,20 @@ export async function runOfferProbesAndRebuild(options?: {
   // Step 1: Build candidate offers snapshot
   const candidateDoc = buildAndWriteOffersJson();
 
-  // Step 2: Probe candidate offers (public catalog + any configured provider keys)
-  const probeDoc = await probeOffersBatch(candidateDoc.offers, options?.env ?? process.env);
+  // Step 2: Probe candidate offers (public catalog + any configured provider keys).
+  // Preserve recent key-pinned evidence already published (produced out of band
+  // by Switchyard, where the provider keys live) so a keyless catalog run does
+  // not wipe verified_count back to 0.
+  const freshDoc = await probeOffersBatch(candidateDoc.offers, options?.env ?? process.env);
+  let existingDoc: OfferProbeDocument | null = null;
+  if (existsSync(probesOutputPath)) {
+    try {
+      existingDoc = JSON.parse(readFileSync(probesOutputPath, 'utf8')) as OfferProbeDocument;
+    } catch {
+      existingDoc = null;
+    }
+  }
+  const probeDoc = mergeProbeDocuments(freshDoc, existingDoc);
   writeJsonAtomic(probesOutputPath, probeDoc);
 
   // Step 3: Rebuild offers.json with fresh probe results + lifecycle replay + demotion/delist

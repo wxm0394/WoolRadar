@@ -464,3 +464,64 @@ export async function probeOffersBatch(
     results,
   };
 }
+
+/**
+ * Merges a fresh probe batch with the previously published probe document,
+ * preserving key-pinned inference evidence the fresh batch could not produce.
+ *
+ * Provider keys live in Switchyard, so key-pinned records arrive out of band
+ * (Switchyard POST /api/gateway/offers/probe) while the scheduled catalog
+ * probe runs keyless. Without this merge, every catalog run would wipe the
+ * verified evidence back to verified_count=0. A preserved record is kept only
+ * while it is at most `maxAgeDays` old relative to the fresh batch, and never
+ * overrides fresher evidence: a fresh key-pinned record wins, and a fresh
+ * catalog record proving the model is gone (catalog_present=false) wins.
+ */
+export function mergeProbeDocuments(
+  fresh: OfferProbeDocument,
+  existing: OfferProbeDocument | null | undefined,
+  maxAgeDays = 7
+): OfferProbeDocument {
+  if (!existing || !Array.isArray(existing.results) || existing.results.length === 0) {
+    return fresh;
+  }
+  const freshMs = Date.parse(fresh.probed_at);
+  const maxAgeMs = maxAgeDays * 24 * 60 * 60 * 1000;
+  const freshById = new Map(fresh.results.map((r) => [r.offer_id, r]));
+  const preserved: OfferProbeRecord[] = [];
+
+  for (const prev of existing.results) {
+    if (prev.mode !== 'key_pinned' || prev.inference_ok === null) continue;
+    // Only decisive evidence is preserved. Transient states (429 degraded,
+    // quota exhausted) expire with the next catalog run instead of pinning an
+    // offer degraded for the whole preservation window on one snapshot.
+    const decisive =
+      prev.inference_ok === true ||
+      prev.suggested_state === 'dead' ||
+      prev.suggested_state === 'provider_withdrawn';
+    if (!decisive) continue;
+    const prevMs = Date.parse(prev.probed_at);
+    if (!Number.isFinite(prevMs) || !Number.isFinite(freshMs)) continue;
+    if (freshMs - prevMs > maxAgeMs) continue;
+    const cur = freshById.get(prev.offer_id);
+    if (cur && (cur.mode === 'key_pinned' || cur.catalog_present === false)) continue;
+    preserved.push(prev);
+    freshById.set(prev.offer_id, prev);
+  }
+  if (preserved.length === 0) return fresh;
+
+  const preservedIds = new Set(preserved.map((r) => r.offer_id));
+  const results = [
+    ...fresh.results.filter((r) => !preservedIds.has(r.offer_id)),
+    ...preserved.sort((a, b) => a.offer_id.localeCompare(b.offer_id)),
+  ];
+  return {
+    probed_at: fresh.probed_at,
+    count: results.length,
+    verified_count: results.filter((r) => r.inference_ok === true).length,
+    failed_count: results.filter(
+      (r) => r.suggested_state === 'dead' || r.suggested_state === 'provider_withdrawn'
+    ).length,
+    results,
+  };
+}
