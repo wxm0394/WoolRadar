@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-25T19:20:24.757Z",
-  "count": 87,
+  "fetchedAt": "2026-12-26T07:18:38.405Z",
+  "count": 88,
   "vendors": [
     {
       "id": "deepseek",
@@ -11,7 +11,7 @@
       "validity": "以账户内余额标注为准",
       "preconditions": "注册平台账号；按量计费，并发限制随账户充值等级（Tier）提升",
       "promotions": "实行**峰谷定价**（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。**周边 API 计费**：Search API（文字）与 Fetch API 每 1,000 次成功请求 5 元（自 2026 年 11 月 18 日起调用模型触发的服务端搜索与网页抓取工具本身不再计费，结果按模型 Token 用量计费）；文件解析与 OCR 每 1,000 页 1.5 元；**语音 API 限时 5 折**：语音合成（TTS）1.5 元/万字符（刊例 3 元）、语音识别（ASR）0.39 元/小时音频（刊例 0.78 元）。费用优先扣减赠送余额。",
-      "reviewed": "2026-12-16"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "aliyun_qwen",
@@ -22,7 +22,7 @@
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
       "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "zhipu_glm",
@@ -131,8 +131,8 @@
       "freeQuota": "官方活动列有注册后领取的 Spark-X2.6 专项 10 亿 Tokens。公开规则未确认通用注册余额或周期刷新。",
       "validity": "官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。",
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
-      "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
-      "reviewed": "2026-12-18"
+      "promotions": "年终活动的注册权益仍列出新用户免费领 10 亿 Spark-X2.6 Tokens；另列 1 亿 Tokens 的 ¥2.9 抢购入口，实付满额礼包与 Token Plan 折扣亦有付费条件。",
+      "reviewed": "2026-12-26"
     },
     {
       "id": "longcat_meituan",
@@ -154,7 +154,17 @@
       "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
       "preconditions": "手机号注册（免费模型无需付费即可调用）",
       "promotions": "官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-26"
+    },
+    {
+      "id": "ant_dtmaas",
+      "name": "蚂蚁数科 Ling",
+      "homepage": "https://maas.antdigital.com/",
+      "primaryUrl": "https://maas.antdigital.com/pricing",
+      "freeQuota": "Token Plan for Agent 官方定价卡：**新客 ¥0 领 1,000 Credits，新客限 1 次**。文本、代码、图像、视频、语音及向量等套餐内模型共用，不是每个模型单独赠送。",
+      "validity": "新客赠额有效期未在免费卡明确公示，以领取后控制台为准；`lingsante-3.1-flash` 免费期截至北京时间 2027-01-04 10:00。",
+      "preconditions": "注册、登录后领取免费版；新客限一次。实名、绑卡或具体支付验证要求须以账户开通流程为准，尚未证实免绑卡。",
+      "reviewed": "2026-12-26"
     },
     {
       "id": "streamlake",
@@ -195,10 +205,10 @@
       "homepage": "https://platform.moss.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "MOSS-MOVA-1.1 于 12 月 22 日上线并限时免费；暂未公示截止日期。VL 和 Live 1.1 限免已结束。",
+      "validity": "MOSS-MOVA-1.1 自 12 月 22 日上线限时免费，官方公告将于 2026-12-28 15:00 开始计费。VL 和 Live 1.1 限免已结束。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "MOSS-MOVA-1.1 发布后限时免费。",
-      "reviewed": "2026-12-25"
+      "promotions": "MOSS-MOVA-1.1 当前限时免费，2026-12-28 15:00 开始计费。",
+      "reviewed": "2026-12-26"
     },
     {
       "id": "qiniu",
@@ -209,7 +219,7 @@
       "validity": "2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型",
       "preconditions": "七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计）",
       "promotions": "1024 程序员节限时活动（2026-10-24 00:00 起，至 2026-12-31 23:59）",
-      "reviewed": "2026-12-25"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "ppio",
@@ -284,7 +294,7 @@
       "validity": "网页免费版有用量限制；API 无新用户赠额。",
       "preconditions": "网页端注册账号即可；API 需绑定付款方式；**免费版不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”）",
       "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。",
-      "reviewed": "2026-12-11"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "openai",
@@ -372,7 +382,7 @@
       "validity": "**每日 UTC 0 点重置**",
       "preconditions": "注册 Cloudflare 账号即可使用，免绑卡",
       "promotions": "与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。",
-      "reviewed": "2026-12-25"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "cohere",
@@ -427,7 +437,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "fireworks_ai",
@@ -565,10 +575,10 @@
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/subscription/",
       "freeQuota": "未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。",
-      "validity": "不适用；付费 Starter 按月重置，Pro/Fleet 按周重置。",
+      "validity": "不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。",
       "preconditions": "注册账号并按量付费或购买订阅；具体付款方式以官网为准。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
-      "reviewed": "2026-12-25"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "ncompass",
@@ -791,7 +801,7 @@
       "freeQuota": "Serverless Free $0/月：**5GB 存储 + 每月 2.5M vCU** + 最多 5 个 collection",
       "validity": "官方写 per month included；未标结束日期",
       "preconditions": "注册 cloud.zilliz.com 账号即可",
-      "reviewed": "2026-12-18"
+      "reviewed": "2026-12-26"
     },
     {
       "id": "qoder",
