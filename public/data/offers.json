@@ -1,11 +1,11 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-26T07:18:42.361Z",
+  "generated_at": "2026-12-26T18:06:42.239Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
-  "count": 32,
+  "count": 31,
   "active_count": 23,
   "verified_count": 10,
-  "providers_count": 13,
+  "providers_count": 12,
   "offers": [
     {
       "offer_id": "aliyun_qwen:qwen-plus",
@@ -78,9 +78,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (568ms)"
+        "note": "HTTP 403 (676ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -121,9 +121,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (568ms)"
+        "note": "HTTP 403 (676ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -248,9 +248,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (446ms)"
+        "note": "HTTP 200 (539ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -291,9 +291,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (446ms)"
+        "note": "HTTP 200 (539ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -335,9 +335,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (496ms)"
+        "note": "HTTP 401 (769ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -379,9 +379,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (496ms)"
+        "note": "HTTP 401 (769ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -927,9 +927,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1512ms)"
+        "note": "HTTP 401 (1501ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1058,9 +1058,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (522ms)"
+        "note": "HTTP 401 (590ms)"
       },
       "lifecycle_state": "degraded",
       "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
@@ -1104,7 +1104,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-26T07:18:42.361Z",
+        "checked_at": "2026-12-26T18:06:42.239Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1152,7 +1152,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-26T07:18:42.361Z",
+        "checked_at": "2026-12-26T18:06:42.239Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1200,9 +1200,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-26T07:18:38.436Z",
+        "checked_at": "2026-12-26T18:06:37.777Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1512ms)"
+        "note": "HTTP 401 (1501ms)"
       },
       "lifecycle_state": "exhausted",
       "lifecycle_reason": "HTTP 402: quota exhausted (Switchyard key-pinned probe)",
@@ -1216,54 +1216,6 @@
           "free"
         ],
         "key_env_hint": "SILICONFLOW_API_KEY"
-      }
-    },
-    {
-      "offer_id": "modelscope:Qwen/Qwen2.5-Coder-32B-Instruct",
-      "provider_id": "modelscope",
-      "provider_name": "ModelScope 魔搭社区",
-      "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
-      "base_url": "https://api-inference.modelscope.cn/v1",
-      "api_format": "openai_chat",
-      "quota": {
-        "amount": 2000,
-        "unit": "requests",
-        "reset_cycle": "daily",
-        "expires_at": null,
-        "rpd": 2000,
-        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC …"
-      },
-      "eligibility": {
-        "requires_real_name": true,
-        "requires_credit_card": false,
-        "requires_phone": true,
-        "new_user_only": false,
-        "regions": [
-          "CN"
-        ],
-        "summary": "需绑定阿里云账号并完成实名"
-      },
-      "terms_risk": "medium",
-      "terms_notes": "Hosted free inference models can be withdrawn without advance notice.",
-      "verification": {
-        "status": "revoked",
-        "evidence_url": "https://modelscope.cn/docs/magicube/intro",
-        "checked_at": "2026-12-19T15:00:00.000Z",
-        "probe_http_status": 404,
-        "note": "Upstream ModelScope provider withdrawn from free inference"
-      },
-      "lifecycle_state": "provider_withdrawn",
-      "lifecycle_reason": "Upstream ModelScope provider withdrawn from free inference",
-      "lifecycle_updated_at": "2026-12-19T15:00:00.000Z",
-      "claim_url": "https://modelscope.cn/my/myaccesstoken",
-      "switchyard": {
-        "provider_type": "openai",
-        "route_prefix": "modelscope",
-        "suggested_aliases": [
-          "coding",
-          "free"
-        ],
-        "key_env_hint": "MODELSCOPE_API_KEY"
       }
     },
     {
@@ -1338,13 +1290,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-26T07:18:42.361Z",
+        "checked_at": "2026-12-26T18:06:42.239Z",
         "probe_http_status": 404,
         "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-26T07:18:42.361Z",
+      "lifecycle_updated_at": "2026-12-26T18:06:42.239Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1432,13 +1384,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-26T07:18:42.361Z",
+        "checked_at": "2026-12-26T18:06:42.239Z",
         "probe_http_status": 404,
         "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-26T07:18:42.361Z",
+      "lifecycle_updated_at": "2026-12-26T18:06:42.239Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1449,6 +1401,56 @@
         ],
         "key_env_hint": "OPENROUTER_API_KEY"
       }
+    }
+  ],
+  "retired_offers": [
+    {
+      "offer_id": "modelscope:Qwen/Qwen2.5-Coder-32B-Instruct",
+      "provider_id": "modelscope",
+      "provider_name": "ModelScope 魔搭社区",
+      "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "api_format": "openai_chat",
+      "quota": {
+        "amount": 2000,
+        "unit": "requests",
+        "reset_cycle": "daily",
+        "expires_at": null,
+        "rpd": 2000,
+        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC …"
+      },
+      "eligibility": {
+        "requires_real_name": true,
+        "requires_credit_card": false,
+        "requires_phone": true,
+        "new_user_only": false,
+        "regions": [
+          "CN"
+        ],
+        "summary": "需绑定阿里云账号并完成实名"
+      },
+      "terms_risk": "medium",
+      "terms_notes": "Hosted free inference models can be withdrawn without advance notice.",
+      "verification": {
+        "status": "revoked",
+        "evidence_url": "https://modelscope.cn/docs/magicube/intro",
+        "checked_at": "2026-12-19T15:00:00.000Z",
+        "probe_http_status": 404,
+        "note": "Upstream ModelScope provider withdrawn from free inference"
+      },
+      "lifecycle_state": "provider_withdrawn",
+      "claim_url": "https://modelscope.cn/my/myaccesstoken",
+      "switchyard": {
+        "provider_type": "openai",
+        "route_prefix": "modelscope",
+        "suggested_aliases": [
+          "coding",
+          "free"
+        ],
+        "key_env_hint": "MODELSCOPE_API_KEY"
+      },
+      "lifecycle_reason": "Upstream ModelScope provider withdrawn from free inference",
+      "lifecycle_updated_at": "2026-12-19T15:00:00.000Z"
     }
   ]
 }

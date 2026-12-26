@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T07:18:38.405Z",
+  "checkedAt": "2026-12-26T18:06:37.731Z",
   "count": 8,
   "results": [
     {
@@ -8,9 +8,9 @@
       "url": "https://openrouter.ai/api/v1/models",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 411,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 200 (411ms)"
+      "latencyMs": 458,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 200 (458ms)"
     },
     {
       "id": "probe-mistral",
@@ -18,9 +18,9 @@
       "url": "https://api.mistral.ai/v1/models",
       "status": "online",
       "httpStatus": 401,
-      "latencyMs": 522,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 401 (522ms)"
+      "latencyMs": 590,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 401 (590ms)"
     },
     {
       "id": "probe-groq",
@@ -28,9 +28,9 @@
       "url": "https://api.groq.com/openai/v1/models",
       "status": "online",
       "httpStatus": 401,
-      "latencyMs": 496,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 401 (496ms)"
+      "latencyMs": 769,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 401 (769ms)"
     },
     {
       "id": "probe-gemini",
@@ -38,9 +38,9 @@
       "url": "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 446,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 200 (446ms)"
+      "latencyMs": 539,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 200 (539ms)"
     },
     {
       "id": "probe-siliconflow",
@@ -48,9 +48,9 @@
       "url": "https://api.siliconflow.cn/v1/models",
       "status": "online",
       "httpStatus": 401,
-      "latencyMs": 1512,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 401 (1512ms)"
+      "latencyMs": 1501,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 401 (1501ms)"
     },
     {
       "id": "probe-cerebras",
@@ -58,9 +58,9 @@
       "url": "https://api.cerebras.ai/v1/models",
       "status": "online",
       "httpStatus": 403,
-      "latencyMs": 568,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 403 (568ms)"
+      "latencyMs": 676,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 403 (676ms)"
     },
     {
       "id": "probe-nvidia",
@@ -68,9 +68,9 @@
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 602,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 200 (602ms)"
+      "latencyMs": 754,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 200 (754ms)"
     },
     {
       "id": "probe-epic",
@@ -78,9 +78,9 @@
       "url": "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 698,
-      "checkedAt": "2026-12-26T07:18:38.436Z",
-      "note": "HTTP 200 (698ms)"
+      "latencyMs": 704,
+      "checkedAt": "2026-12-26T18:06:37.777Z",
+      "note": "HTTP 200 (704ms)"
     }
   ]
 }
