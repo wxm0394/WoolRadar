@@ -7,7 +7,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import type { WoolItem } from '../src/data/woolData';
 import type { EndpointProbeResult } from '../src/data/liveProbe';
 import type { OfferProbeRecord } from '../src/data/offerProbe';
@@ -22,6 +22,7 @@ import {
 } from '../src/data/offerRegistry';
 
 export const OFFERS_JSON_PATH = 'public/data/offers.json';
+const OFFERS_SCHEMA_PATH = resolve(import.meta.dirname, '../../bridge-contracts/schema/offers.schema.json');
 export const OFFER_PROBES_JSON_PATH = 'public/data/offer-probes.json';
 export const LIFECYCLE_EVENTS_JSONL_PATH = 'data/lifecycle-events.jsonl';
 
@@ -58,6 +59,37 @@ function readLifecycleEventsJsonl(filePaths: string[]): OfferLifecycleEvent[] {
     }
   }
   return events;
+}
+
+function validateOffersSchema(doc: unknown): string[] {
+  const schema = JSON.parse(readFileSync(OFFERS_SCHEMA_PATH, 'utf8')) as {
+    required?: string[];
+    properties?: Record<string, { const?: unknown; type?: string }>;
+  };
+  const errors: string[] = [];
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    return ['Root document must be an object'];
+  }
+  const record = doc as Record<string, unknown>;
+  for (const field of schema.required ?? []) {
+    if (!(field in record)) errors.push(`missing required field: ${field}`);
+  }
+  for (const [field, definition] of Object.entries(schema.properties ?? {})) {
+    if (!(field in record)) continue;
+    if (definition.const !== undefined && record[field] !== definition.const) {
+      errors.push(`${field} must equal ${JSON.stringify(definition.const)}`);
+    }
+    if (definition.type === 'string' && typeof record[field] !== 'string') {
+      errors.push(`${field} must be a string`);
+    }
+    if (definition.type === 'integer' && (!Number.isInteger(record[field]) || (record[field] as number) < 0)) {
+      errors.push(`${field} must be a non-negative integer`);
+    }
+    if (field === 'offers' && !Array.isArray(record[field])) {
+      errors.push('offers must be an array');
+    }
+  }
+  return errors;
 }
 
 export function buildAndWriteOffersJson(options?: {
@@ -105,8 +137,10 @@ export function buildAndWriteOffersJson(options?: {
   });
 
   const check = validateOfferRegistry(doc);
-  if (!check.valid) {
-    throw new Error(`offers.json validation failed:\n- ${check.errors.join('\n- ')}`);
+  const schemaErrors = validateOffersSchema(doc);
+  if (!check.valid || schemaErrors.length > 0) {
+    const errors = [...check.errors, ...schemaErrors.map((error) => `schema: ${error}`)];
+    throw new Error(`offers.json validation failed:\n- ${errors.join('\n- ')}`);
   }
 
   mkdirSync(dirname(outputPath), { recursive: true });

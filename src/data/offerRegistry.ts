@@ -1,132 +1,37 @@
 import type { WoolItem } from './woolData';
 import type { EndpointProbeResult } from './liveProbe';
 import type { OfferProbeRecord } from './offerProbe';
+import type {
+  LifecycleState as GeneratedLifecycleState,
+  LifecycleEvent,
+  OfferEligibility as GeneratedOfferEligibility,
+  OfferQuota as GeneratedOfferQuota,
+  OfferRecord as GeneratedOfferRecord,
+  OfferRegistryDocument as GeneratedOfferRegistryDocument,
+  OfferVerification as GeneratedOfferVerification,
+  SwitchyardHint as GeneratedSwitchyardHint,
+} from '../../../bridge-contracts/gen/ts/types';
 
 export const OFFER_REGISTRY_SCHEMA_VERSION = '0.1' as const;
 
-export type ApiFormat =
-  | 'openai_chat'
-  | 'openai_responses'
-  | 'anthropic_messages'
-  | 'gemini_native';
-
-export type QuotaUnit =
-  | 'tokens'
-  | 'requests'
-  | 'usd_credit'
-  | 'rmb_credit'
-  | 'neurons'
-  | 'unlimited_rate_limited'
-  | 'unknown';
-
-export type ResetCycle =
-  | 'none'
-  | 'one_time'
-  | 'daily'
-  | 'monthly'
-  | 'per_minute'
-  | 'rolling'
-  | 'unknown';
-
-export type TermsRisk = 'low' | 'medium' | 'high';
-
-export type OfferVerificationStatus =
-  | 'verified'
-  | 'endpoint_only'
-  | 'unverified'
-  | 'revoked';
-
-export type LifecycleState =
-  | 'active'
-  | 'degraded'
-  | 'exhausted'
-  | 'provider_withdrawn'
-  | 'expired'
-  | 'dead';
-
-export interface OfferQuota {
-  amount: number | null;
-  unit: QuotaUnit;
-  reset_cycle: ResetCycle;
-  expires_at: string | null;
-  rpm?: number | null;
-  rpd?: number | null;
-  tpd?: number | null;
-  summary: string;
-}
-
-export interface OfferEligibility {
-  requires_real_name: boolean;
-  requires_credit_card: boolean;
-  requires_phone: boolean;
-  new_user_only: boolean;
-  regions?: string[];
-  summary: string;
-}
-
-export interface OfferVerification {
-  status: OfferVerificationStatus;
-  evidence_url: string;
-  checked_at: string;
-  probe_http_status?: number | null;
-  note?: string;
-}
-
-export interface OfferSwitchyardHint {
-  provider_type: 'openai' | 'anthropic' | 'gemini';
-  route_prefix: string;
-  suggested_aliases?: string[];
-  key_env_hint?: string;
-}
-
-export interface OfferRecord {
-  offer_id: string;
-  provider_id: string;
-  provider_name: string;
-  model_id: string;
-  base_url: string;
-  api_format: ApiFormat;
-  quota: OfferQuota;
-  eligibility: OfferEligibility;
-  terms_risk: TermsRisk;
-  terms_notes?: string;
-  verification: OfferVerification;
-  lifecycle_state: LifecycleState;
-  lifecycle_reason?: string;
-  lifecycle_updated_at?: string;
-  claim_url: string;
-  source_wool_ids?: string[];
-  switchyard?: OfferSwitchyardHint;
-}
-
-export interface OfferRegistryDocument {
-  schema_version: typeof OFFER_REGISTRY_SCHEMA_VERSION;
-  generated_at: string;
-  source: string;
-  count: number;
-  active_count?: number;
-  verified_count?: number;
-  providers_count: number;
-  offers: OfferRecord[];
+// Published contract types come from bridge-contracts. WoolRadar keeps only the
+// internal retired_offers extension and source/build input types locally.
+export type ApiFormat = GeneratedOfferRecord['api_format'];
+export type QuotaUnit = GeneratedOfferQuota['unit'];
+export type ResetCycle = GeneratedOfferQuota['reset_cycle'];
+export type TermsRisk = GeneratedOfferRecord['terms_risk'];
+export type OfferVerificationStatus = GeneratedOfferVerification['status'];
+export type LifecycleState = GeneratedLifecycleState;
+export type OfferQuota = GeneratedOfferQuota;
+export type OfferEligibility = GeneratedOfferEligibility;
+export type OfferVerification = GeneratedOfferVerification;
+export type OfferSwitchyardHint = GeneratedSwitchyardHint;
+export type OfferRecord = GeneratedOfferRecord;
+export type OfferRegistryDocument = GeneratedOfferRegistryDocument & {
   retired_offers?: OfferRecord[];
-}
-
-export type LifecycleEventType =
-  | 'exhausted'
-  | 'provider_withdrawn'
-  | 'identity_mismatch'
-  | 'rate_limited'
-  | 'expired'
-  | 'recovered';
-
-export interface OfferLifecycleEvent {
-  provider_id: string;
-  model_id: string;
-  event: LifecycleEventType;
-  observed_at: string;
-  http_status?: number;
-  reason: string;
-}
+};
+export type LifecycleEventType = NonNullable<LifecycleEvent['event']>;
+export type OfferLifecycleEvent = LifecycleEvent;
 
 export interface QuotaVendorEntry {
   id: string;
@@ -1024,7 +929,7 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
         status: verificationStatus,
         evidence_url: evidenceUrl,
         checked_at: checkedAt,
-        probe_http_status: probe?.httpStatus ?? null,
+        ...(probe?.httpStatus != null ? { probe_http_status: probe.httpStatus } : {}),
         note: probe?.note || (vendor?.reviewed ? `Reviewed ${vendor.reviewed}` : undefined),
       },
       lifecycle_state: prev && prev.lifecycle_state !== 'active' ? prev.lifecycle_state : 'active',
@@ -1086,7 +991,7 @@ export function buildOfferRegistry(input: BuildOfferRegistryInput): OfferRegistr
             : 'unverified',
         evidence_url: item.sourceUrl || 'https://openrouter.ai/api/v1/models',
         checked_at: item.updatedAt || orProbe?.checkedAt || nowIso,
-        probe_http_status: orProbe?.httpStatus ?? null,
+        ...(orProbe?.httpStatus != null ? { probe_http_status: orProbe.httpStatus } : {}),
         note: item.verificationNote || orProbe?.note,
       },
       lifecycle_state: isRevoked

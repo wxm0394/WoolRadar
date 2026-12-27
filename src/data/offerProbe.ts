@@ -12,29 +12,13 @@
  */
 
 import type { LifecycleState, OfferRecord } from './offerRegistry';
+import type {
+  ProbeRecord as GeneratedProbeRecord,
+  ProbeEvidenceDocument as GeneratedProbeEvidenceDocument,
+} from '../../../bridge-contracts/gen/ts/types';
 
-export interface OfferProbeRecord {
-  offer_id: string;
-  provider_id: string;
-  model_id: string;
-  probed_at: string;
-  mode: 'catalog' | 'key_pinned';
-  catalog_present: boolean | null;
-  inference_ok: boolean | null;
-  identity_ok: boolean | null;
-  http_status: number | null;
-  latency_ms: number | null;
-  suggested_state: LifecycleState | null;
-  reason: string;
-}
-
-export interface OfferProbeDocument {
-  probed_at: string;
-  count: number;
-  verified_count: number;
-  failed_count: number;
-  results: OfferProbeRecord[];
-}
+export type OfferProbeRecord = GeneratedProbeRecord;
+export type OfferProbeDocument = GeneratedProbeEvidenceDocument;
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
