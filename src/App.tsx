@@ -469,23 +469,23 @@ export default function App() {
     });
   }, [newsFeedItems, searchQuery]);
 
-  // Summary metrics（按当前时间实时计算）
+  // Summary metrics（按当前时间实时计算；与列表/总数同口径，基于去重后条目）
   const expiringSoonItems = useMemo(
     () =>
-      allItems.filter(
+      deduplicatedItems.filter(
         (i) => getDeadlineState(getItemExpiresAt(i), nowIso) === 'expiring_soon'
       ),
-    [allItems, nowIso]
+    [deduplicatedItems, nowIso]
   );
 
   const officialVerifiedActiveItems = useMemo(
     () =>
-      allItems.filter(
+      deduplicatedItems.filter(
         (i) =>
           i.verificationStatus === '官方已核验' &&
           getDeadlineState(getItemExpiresAt(i), nowIso) !== 'expired'
       ),
-    [allItems, nowIso]
+    [deduplicatedItems, nowIso]
   );
 
   const activeSourceObj = useMemo(

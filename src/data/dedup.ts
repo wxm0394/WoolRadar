@@ -57,9 +57,21 @@ function extractLatinKey(text: string): string {
   return [...new Set(words)].slice(0, 4).join(' ');
 }
 
-function extractCjkKey(text: string): string {
+// 标题模板里的通用中文词：剥掉英文实体后只剩这类词时，CJK 键没有区分度，
+// 会把不同条目误合并（如 12 条「新增免费模型 X」剥完同为「模型」）。
+const GENERIC_CJK_RE =
+  /(?:模型|额度|变化|新增|上线|厂商|新闻|上下文|免费|领取|活动|优惠|折扣|价格|套餐|订阅|会员|用户|服务|平台|工具|应用|版本|更新|发布|推出|支持|功能|积分|奖励|礼包|福利|羊毛|限时|限免|白嫖|喜加一|教程|攻略|公告|推荐)/g;
+
+function extractCjkKey(text: string, strict = false): string {
   const withoutLatin = text.replace(/[A-Za-z][A-Za-z0-9:'!.-]*/g, ' ');
-  const cleaned = withoutLatin.replace(/[^\u4e00-\u9fff\u3400-\u4dbf0-9]+/g, '').trim();
+  let cleaned = withoutLatin.replace(/[^\u4e00-\u9fff\u3400-\u4dbf0-9]+/g, '').trim();
+  if (strict) {
+    // 非《》标题：先去掉通用词，剩余汉字不足 4 个则不用 CJK 键，
+    // 避免模板化标题靠通用词误合并；《》内与别名中文名是具体实体，不走 strict。
+    cleaned = cleaned.replace(GENERIC_CJK_RE, '');
+    const cjkCount = (cleaned.match(CJK_RE) ?? []).length;
+    return cjkCount >= 4 ? cleaned.slice(0, 32) : '';
+  }
   const cjkCount = (cleaned.match(CJK_RE) ?? []).length;
   return cjkCount >= 2 ? cleaned.slice(0, 32) : '';
 }
@@ -133,7 +145,7 @@ export function extractMergeKeys(rawTitle: string): string[] {
     .replace(CN_FILLER_RE, ' ');
 
   addKey(extractLatinKey(stripped));
-  addKey(extractCjkKey(stripped));
+  addKey(extractCjkKey(stripped, true));
   return keys;
 }
 
@@ -209,8 +221,17 @@ export function clusterWoolItems(items: WoolItem[]): WoolItem[] {
       merged.push(group[0]);
       continue;
     }
-    // 优先选有官方直达链接或核验状态更高的条目作为主卡片
+    // 优先选核验状态更高、其次有官方直达链接的条目作为主卡片
+    const verifyRank = (item: WoolItem): number =>
+      item.verificationStatus === '官方已核验'
+        ? 2
+        : item.verificationStatus === '社区线索'
+          ? 1
+          : 0;
     const sorted = [...group].sort((a, b) => {
+      if (verifyRank(b) !== verifyRank(a)) {
+        return verifyRank(b) - verifyRank(a);
+      }
       if (Boolean(b.hasOfficialLink) !== Boolean(a.hasOfficialLink)) {
         return b.hasOfficialLink ? 1 : -1;
       }
