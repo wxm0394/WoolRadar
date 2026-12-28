@@ -15,7 +15,7 @@ import type { LifecycleState, OfferRecord } from './offerRegistry';
 import type {
   ProbeRecord as GeneratedProbeRecord,
   ProbeEvidenceDocument as GeneratedProbeEvidenceDocument,
-} from '../../../bridge-contracts/gen/ts/types';
+} from './bridge-contracts/types';
 
 export type OfferProbeRecord = GeneratedProbeRecord;
 export type OfferProbeDocument = GeneratedProbeEvidenceDocument;
