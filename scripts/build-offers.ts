@@ -22,7 +22,7 @@ import {
 } from '../src/data/offerRegistry';
 
 export const OFFERS_JSON_PATH = 'public/data/offers.json';
-const OFFERS_SCHEMA_PATH = resolve(import.meta.dirname, '../../bridge-contracts/schema/offers.schema.json');
+const OFFERS_SCHEMA_PATH = resolve(import.meta.dirname, '../src/data/bridge-contracts/offers.schema.json');
 export const OFFER_PROBES_JSON_PATH = 'public/data/offer-probes.json';
 export const LIFECYCLE_EVENTS_JSONL_PATH = 'data/lifecycle-events.jsonl';
 

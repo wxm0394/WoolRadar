@@ -10,7 +10,7 @@ import type {
   OfferRegistryDocument as GeneratedOfferRegistryDocument,
   OfferVerification as GeneratedOfferVerification,
   SwitchyardHint as GeneratedSwitchyardHint,
-} from '../../../bridge-contracts/gen/ts/types';
+} from './bridge-contracts/types';
 
 export const OFFER_REGISTRY_SCHEMA_VERSION = '0.1' as const;
 
