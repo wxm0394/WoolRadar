@@ -1,32 +1,32 @@
 {
   "source": "free-llm-intel 公开订阅",
   "sourceUrl": "https://free-llm-intel.aishort.top/",
-  "fetchedAt": "2026-12-27T07:18:17.003Z",
-  "count": 167,
+  "fetchedAt": "2026-12-28T23:23:56.232Z",
+  "count": 175,
   "stats": {
     "unknownVendorCount": 0,
     "noOfficialLinkCount": 6,
     "kindCount": {
       "deal": 77,
-      "price_change": 72,
-      "change": 18,
+      "price_change": 78,
+      "change": 20,
       "news": 0
     },
     "directionCount": {
-      "positive": 74,
-      "negative": 74,
-      "neutral": 19
+      "positive": 76,
+      "negative": 76,
+      "neutral": 23
     },
     "kindPct": {
-      "deal": 46,
-      "price_change": 43,
+      "deal": 44,
+      "price_change": 45,
       "change": 11,
       "news": 0
     },
     "directionPct": {
-      "positive": 44,
-      "negative": 44,
-      "neutral": 11
+      "positive": 43,
+      "negative": 43,
+      "neutral": 13
     }
   },
   "items": [
@@ -463,6 +463,302 @@
       "hasOfficialLink": true
     },
     {
+      "id": "fli-446bf9b8",
+      "title": "额度变化 · Jina AI：1000万免费 Token 限官网人工创建 Key，机器人、脚本、AI Agent、控制台创建及达到每日免费 Key 上限均不发放",
+      "reward": "1000万免费 Token 限官网人工创建 Key，机器人、脚本、AI Agent、控制台创建及达到每日免费 Key 上限均不发放",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "支付与银行卡券",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-jina-ai",
+      "sourceName": "Jina AI",
+      "sourceUrl": "https://jina.ai/api-dashboard/pricing/",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Jina AI",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#46-jina-ai-reader--embeddings--reranker",
+      "linkText": "API 定价"
+    },
+    {
+      "id": "fli-486f6e9a",
+      "title": "额度变化 · 火山引擎 (火山方舟 / 豆包)：新 Agent Plan 邀请活动为付费套餐优惠，不增加免费 API 额度；旧 Coding Plan 活动已结束。",
+      "reward": "新 Agent Plan 邀请活动为付费套餐优惠，不增加免费 API 额度；旧 Coding Plan 活动已结束。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "注册认证",
+      "obtainMode": "conditional",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-",
+      "sourceName": "火山引擎 (火山方舟 / 豆包)",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "火山引擎 (火山方舟 / 豆包)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#6-火山引擎-火山方舟--豆包",
+      "linkText": "Agent Plan 活动及公告"
+    },
+    {
+      "id": "fli-44500cad",
+      "title": "额度变化 · 通义千问 (阿里云)：阿里云云大使产品返佣机制独立于千问 AI 平台的免费额度，不能跨产品套用。",
+      "reward": "阿里云云大使产品返佣机制独立于千问 AI 平台的免费额度，不能跨产品套用。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-",
+      "sourceName": "通义千问 (阿里云)",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "通义千问 (阿里云)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#2-通义千问-阿里云",
+      "linkText": "免费额度官方文档"
+    },
+    {
+      "id": "fli-6e4ffb71",
+      "title": "额度变化 · Kimi (月之暗面)：官方帮助中心明确首充测试券自发放日起三个月有效，适用范围仅 K3/K3.1 Pro。",
+      "reward": "官方帮助中心明确首充测试券自发放日起三个月有效，适用范围仅 K3/K3.1 Pro。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-kimi",
+      "sourceName": "Kimi (月之暗面)",
+      "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Kimi (月之暗面)",
+        "官方动态"
+      ],
+      "kind": "change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#4-kimi-月之暗面",
+      "linkText": "K3 定价"
+    },
+    {
+      "id": "fli-2c89d3d8",
+      "title": "额度变化 · Fireworks AI：补齐当期官方训练活动及明确截止日期，不包含推理。",
+      "reward": "补齐当期官方训练活动及明确截止日期，不包含推理。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-fireworks-ai",
+      "sourceName": "Fireworks AI",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Fireworks AI",
+        "官方动态"
+      ],
+      "kind": "change",
+      "direction": "neutral",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#41-fireworks-ai",
+      "linkText": "定价说明"
+    },
+    {
+      "id": "fli-0f00e9ed",
+      "title": "额度变化 · PPIO 派欧云 (分布式大模型算力)：逐篇核对官方文档索引中的 52 篇指南：6 个合作渠道宣传 50 元券，领取页均只显示通用 5 元；1 篇 Trae 教程宣传 15 元邀请码券，当前资格待核。",
+      "reward": "逐篇核对官方文档索引中的 52 篇指南：6 个合作渠道宣传 50 元券，领取页均只显示通用 5 元；1 篇 Trae 教程宣传 15 元邀请码券，当前资格待核。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "兑换码激活",
+      "obtainMode": "conditional",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-ppio",
+      "sourceName": "PPIO 派欧云 (分布式大模型算力)",
+      "sourceUrl": "https://ppio.com/ai-computing/llm-api",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "PPIO 派欧云 (分布式大模型算力)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "positive",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#21-ppio-派欧云-分布式大模型算力",
+      "linkText": "大模型 API 定价与模型清单"
+    },
+    {
+      "id": "fli-327dad76",
+      "title": "额度变化 · Morph Labs：现行公开定价明确首充赠额，但已不能确认原每月免费 200 次的适用资格；不推断取消。",
+      "reward": "现行公开定价明确首充赠额，但已不能确认原每月免费 200 次的适用资格；不推断取消。",
+      "estimatedValue": "$5",
+      "estimatedValueRmb": 36,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "注册认证",
+      "obtainMode": "conditional",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-morph-labs",
+      "sourceName": "Morph Labs",
+      "sourceUrl": "https://www.morphllm.com/pricing",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "Morph Labs",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "negative",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
+      "linkText": "官方定价页"
+    },
+    {
+      "id": "fli-0f024991",
+      "title": "额度变化 · 复旦 MOSS (MOSI)：MOSS-MOVA-1.1 公告计费时间已过，模型页仍标 0 积分，新费率待核实；不再列入当前免费权益。",
+      "reward": "MOSS-MOVA-1.1 公告计费时间已过，模型页仍标 0 积分，新费率待核实；不再列入当前免费权益。",
+      "estimatedValue": null,
+      "estimatedValueRmb": null,
+      "condition": null,
+      "category": "AI 与大模型",
+      "claimMethod": "直接领取",
+      "obtainMode": "free",
+      "verificationStatus": "未核验",
+      "verificationNote": "来自 free-llm-intel 公开 RSS 订阅，未独立核验，以官方页面为准；未生成兑换码。",
+      "expiresAt": null,
+      "deadline": null,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z",
+      "isNew": true,
+      "isUpdated": false,
+      "sourceId": "src-fli-moss-mosi",
+      "sourceName": "复旦 MOSS (MOSI)",
+      "sourceUrl": "https://platform.moss.cn/docs/models",
+      "steps": [
+        "打开官方链接阅读原文",
+        "在官方页面确认免费额度或活动规则"
+      ],
+      "riskNotes": "来自第三方订阅，标题已汉化，未经官方确认，请以厂商官方页面为准。",
+      "tags": [
+        "复旦 MOSS (MOSI)",
+        "官方动态"
+      ],
+      "kind": "price_change",
+      "direction": "positive",
+      "hasOfficialLink": true,
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#19-复旦-moss-mosi",
+      "linkText": "模型列表（官方全文，含计费标准）"
+    },
+    {
       "id": "fli-68697356",
       "title": "额度变化 · Cloudflare Workers AI：明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。",
       "reward": "明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。",
@@ -570,7 +866,7 @@
       "kind": "price_change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#80-github-copilot-free",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#81-github-copilot-free",
       "linkText": "定价页（含 Free 层 FAQ）"
     },
     {
@@ -631,7 +927,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-infini-ai-genstudio",
       "sourceName": "Infini AI / GenStudio",
-      "sourceUrl": "https://github.com/rockbenben/free-llm-intel#61-无问芯穹-infini-ai-genstudio",
+      "sourceUrl": "https://github.com/rockbenben/free-llm-intel#62-无问芯穹-infini-ai-genstudio",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -644,7 +940,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": false,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#61-无问芯穹-infini-ai-genstudio"
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#62-无问芯穹-infini-ai-genstudio"
     },
     {
       "id": "fli-274f9747",
@@ -717,7 +1013,7 @@
       "kind": "change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#81-kiro-aws-背景-agentic-ide",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#82-kiro-aws-背景-agentic-ide",
       "linkText": "定价页（Kiro Free）"
     },
     {
@@ -903,7 +1199,7 @@
       "kind": "price_change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -1035,7 +1331,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-deepinfra",
       "sourceName": "DeepInfra",
@@ -1072,7 +1368,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-novita-ai",
       "sourceName": "Novita AI",
@@ -1089,7 +1385,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#57-novita-ai",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#58-novita-ai",
       "linkText": "模型 API 定价表"
     },
     {
@@ -1109,7 +1405,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-openrouter",
       "sourceName": "OpenRouter",
@@ -1146,7 +1442,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-parallel-web-api",
       "sourceName": "Parallel Web API",
@@ -1163,7 +1459,7 @@
       "kind": "price_change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#58-parallel-web-api-数据--搜索-api",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#59-parallel-web-api-数据--搜索-api",
       "linkText": "定价页"
     },
     {
@@ -1183,7 +1479,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-stepfun",
       "sourceName": "阶跃星辰 StepFun",
@@ -1220,7 +1516,7 @@
       "publishedAt": "2026-12-25T00:00:00.000Z",
       "createdAt": "2026-12-25T00:00:00.000Z",
       "updatedAt": "2026-12-25T00:00:00.000Z",
-      "isNew": true,
+      "isNew": false,
       "isUpdated": false,
       "sourceId": "src-fli-morph-labs",
       "sourceName": "Morph Labs",
@@ -1238,7 +1534,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-37588142",
@@ -1424,7 +1720,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -1461,7 +1757,7 @@
       "kind": "price_change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#68-modal-serverless-ai-云平台",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#69-modal-serverless-ai-云平台",
       "linkText": "定价页（$30/月免费额度）"
     },
     {
@@ -1535,7 +1831,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#81-kiro-aws-背景-agentic-ide",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#82-kiro-aws-背景-agentic-ide",
       "linkText": "定价页（Kiro Free）"
     },
     {
@@ -1609,7 +1905,7 @@
       "kind": "price_change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -1646,7 +1942,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#85-dify-云版-sandbox",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#86-dify-云版-sandbox",
       "linkText": "定价页"
     },
     {
@@ -1757,7 +2053,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -1794,7 +2090,7 @@
       "kind": "deal",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#86-nango-第三方集成--api-连接",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#87-nango-第三方集成--api-连接",
       "linkText": "定价页"
     },
     {
@@ -2127,7 +2423,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -2201,7 +2497,7 @@
       "kind": "change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inceptionlabs",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inceptionlabs",
       "linkText": "文档 Quick Start（免费额度说明）"
     },
     {
@@ -2349,7 +2645,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -2373,7 +2669,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-lightning-ai",
       "sourceName": "Lightning AI",
-      "sourceUrl": "https://www.lightning.ai/pricing",
+      "sourceUrl": "https://lightning.ai/pricing",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -2386,7 +2682,7 @@
       "kind": "deal",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#72-lightning-ai-gpu-云--studio",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#73-lightning-ai-gpu-云--studio",
       "linkText": "定价页（含 Free 档与价目表）"
     },
     {
@@ -2571,7 +2867,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inferencenet",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#54-inferencenet",
       "linkText": "官方定价"
     },
     {
@@ -2609,7 +2905,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-3dd01634",
@@ -2646,7 +2942,7 @@
       "kind": "deal",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#82-zed-编辑器--ai-托管额度",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#83-zed-编辑器--ai-托管额度",
       "linkText": "定价页（Personal 免费档）"
     },
     {
@@ -2907,7 +3203,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-7b3e542d",
@@ -2943,7 +3239,7 @@
       "kind": "change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#81-kiro-aws-背景-agentic-ide",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#82-kiro-aws-背景-agentic-ide",
       "linkText": "定价页（Kiro Free）"
     },
     {
@@ -2980,7 +3276,7 @@
       "kind": "price_change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#58-parallel-web-api-数据--搜索-api",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#59-parallel-web-api-数据--搜索-api",
       "linkText": "定价页"
     },
     {
@@ -3004,7 +3300,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-ai-glm",
       "sourceName": "智谱 AI GLM",
-      "sourceUrl": "https://bigmodel.cn/pricing",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -3018,7 +3314,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#3-智谱-glm",
-      "linkText": "定价中心（新用户资源包与免费模型标注）"
+      "linkText": "官方 API 定价（包括免费模型）"
     },
     {
       "id": "fli-249cc3d2",
@@ -3055,7 +3351,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-18ff6322",
@@ -3165,7 +3461,7 @@
       "kind": "price_change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#73-kernel-托管云浏览器",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#74-kernel-托管云浏览器",
       "linkText": "定价页"
     },
     {
@@ -3277,7 +3573,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-47342f20",
@@ -3461,7 +3757,7 @@
       "kind": "deal",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#77-trae-字节跳动-ai-ide--中国版为主",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#78-trae-字节跳动-ai-ide--中国版为主",
       "linkText": "中国版定价页（免费版 500 积分/月）"
     },
     {
@@ -3559,7 +3855,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-token-hub",
       "sourceName": "云知声 Token Hub",
-      "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
+      "sourceUrl": "https://maas.unisound.com/docs/token-plan/overview",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -3573,7 +3869,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#17-云知声-token-hub",
-      "linkText": "快速入门（新人礼包说明）"
+      "linkText": "U Plan 免费权益与额度"
     },
     {
       "id": "fli-37d451f0",
@@ -3609,7 +3905,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#86-nango-第三方集成--api-连接",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#87-nango-第三方集成--api-连接",
       "linkText": "定价页"
     },
     {
@@ -3758,7 +4054,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "deadlineHint": "2026-11-19",
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#75-qoder-agentic-coding-platform--国际版",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#76-qoder-agentic-coding-platform--国际版",
       "linkText": "定价与额度文档（含免费层表）"
     },
     {
@@ -3832,7 +4128,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#64-google-gemini-enterprise-agent-platform",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#65-google-gemini-enterprise-agent-platform",
       "linkText": "Gemini platform 定价"
     },
     {
@@ -3870,7 +4166,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-4b6b0b16",
@@ -3943,7 +4239,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#58-parallel-web-api-数据--搜索-api",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#59-parallel-web-api-数据--搜索-api",
       "linkText": "定价页"
     },
     {
@@ -4240,7 +4536,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-1e49e439",
@@ -4276,7 +4572,7 @@
       "kind": "price_change",
       "direction": "negative",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#80-github-copilot-free",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#81-github-copilot-free",
       "linkText": "定价页（含 Free 层 FAQ）"
     },
     {
@@ -4449,7 +4745,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-token-hub",
       "sourceName": "云知声 Token Hub",
-      "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
+      "sourceUrl": "https://maas.unisound.com/docs/token-plan/overview",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -4463,7 +4759,7 @@
       "direction": "negative",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#17-云知声-token-hub",
-      "linkText": "快速入门（新人礼包说明）"
+      "linkText": "U Plan 免费权益与额度"
     },
     {
       "id": "fli-2af4dd92",
@@ -4598,7 +4894,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-token-hub",
       "sourceName": "云知声 Token Hub",
-      "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
+      "sourceUrl": "https://maas.unisound.com/docs/token-plan/overview",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -4612,7 +4908,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#17-云知声-token-hub",
-      "linkText": "快速入门（新人礼包说明）"
+      "linkText": "U Plan 免费权益与额度"
     },
     {
       "id": "fli-7dbe8e2f",
@@ -4759,7 +5055,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inceptionlabs",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inceptionlabs",
       "linkText": "文档 Quick Start（免费额度说明）"
     },
     {
@@ -5423,7 +5719,7 @@
       "kind": "change",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#75-qoder-agentic-coding-platform--国际版",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#76-qoder-agentic-coding-platform--国际版",
       "linkText": "定价与额度文档（含免费层表）"
     },
     {
@@ -5460,7 +5756,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#79-文心快码-comate-百度智能云",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#80-文心快码-comate-百度智能云",
       "linkText": "产品定价文档（个人版免费层）"
     },
     {
@@ -5497,7 +5793,7 @@
       "kind": "deal",
       "direction": "positive",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#82-zed-编辑器--ai-托管额度",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#83-zed-编辑器--ai-托管额度",
       "linkText": "定价页（Personal 免费档）"
     },
     {
@@ -5668,7 +5964,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-token-hub",
       "sourceName": "云知声 Token Hub",
-      "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
+      "sourceUrl": "https://maas.unisound.com/docs/token-plan/overview",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -5682,7 +5978,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#17-云知声-token-hub",
-      "linkText": "快速入门（新人礼包说明）"
+      "linkText": "U Plan 免费权益与额度"
     },
     {
       "id": "fli-0c4d1e1a",
@@ -5718,7 +6014,7 @@
       "kind": "price_change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#52-inceptionlabs",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#53-inceptionlabs",
       "linkText": "文档 Quick Start（免费额度说明）"
     },
     {
@@ -5903,7 +6199,7 @@
       "kind": "change",
       "direction": "neutral",
       "hasOfficialLink": true,
-      "intelSource": "https://github.com/rockbenben/free-llm-intel#62-amazon-bedrock-aws-free-tier",
+      "intelSource": "https://github.com/rockbenben/free-llm-intel#63-amazon-bedrock-aws-free-tier",
       "linkText": "AWS Free Tier 官方页"
     },
     {
@@ -6016,7 +6312,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#47-morph-labs",
-      "linkText": "定价页（免费层说明）"
+      "linkText": "官方定价页"
     },
     {
       "id": "fli-4c380412",
@@ -6114,7 +6410,7 @@
       "isUpdated": false,
       "sourceId": "src-fli-token-hub",
       "sourceName": "云知声 Token Hub",
-      "sourceUrl": "https://maas.unisound.com/docs/guide/quickstart",
+      "sourceUrl": "https://maas.unisound.com/docs/token-plan/overview",
       "steps": [
         "打开官方链接阅读原文",
         "在官方页面确认免费额度或活动规则"
@@ -6128,7 +6424,7 @@
       "direction": "positive",
       "hasOfficialLink": true,
       "intelSource": "https://github.com/rockbenben/free-llm-intel#17-云知声-token-hub",
-      "linkText": "快速入门（新人礼包说明）"
+      "linkText": "U Plan 免费权益与额度"
     },
     {
       "id": "fli-30203944",

@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-27T07:18:17.003Z",
-  "count": 88,
+  "fetchedAt": "2026-12-28T23:23:56.232Z",
+  "count": 89,
   "vendors": [
     {
       "id": "deepseek",
@@ -17,11 +17,11 @@
       "id": "aliyun_qwen",
       "name": "通义千问 (阿里云)",
       "homepage": "https://platform.qianwenai.com/home",
-      "primaryUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "primaryUrl": "https://help.aliyun.com/zh/document_detail/125318.html",
       "freeQuota": "新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。",
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
-      "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
+      "promotions": "阿里云云大使是独立的付费推广计划，并非千问 AI 平台注册赠额；其他福利须有对应产品的官方条款。",
       "reviewed": "2026-12-27"
     },
     {
@@ -29,19 +29,19 @@
       "name": "智谱 GLM",
       "homepage": "https://bigmodel.cn/",
       "primaryUrl": "https://bigmodel.cn/",
-      "freeQuota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。",
+      "freeQuota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方价格表的历史 4.x 模型区明确列有多个输入、输出均免费的 Flash 模型；实际可用性仍以模型目录及独立下线公告为准。",
       "validity": "免费模型长期 0 元但**会换代**：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效",
       "preconditions": "注册并完成实名认证",
-      "promotions": "官方定价页原文：邀好友实名注册得 Tokens，**最高可领取总计 2 亿 Tokens 资源包**（活动规则与奖励以活动页公示为准）。",
+      "promotions": "活动专区公开宣传邀请好友注册认证最高可得 2 亿 Tokens 资源包，详细资格待核。GLM Coding「拼好模」是独立付费订阅优惠：受邀者首单 9 折，邀请人满 3 个有效付费好友后发放首单实付金额 10% 赠金，非无门槛免费 API。",
       "reviewed": "2026-12-01"
     },
     {
       "id": "moonshot_kimi",
       "name": "Kimi (月之暗面)",
       "homepage": "https://www.moonshot.cn/",
-      "primaryUrl": "https://platform.kimi.com/console/api-keys",
-      "freeQuota": "国内用户**完成首次充值后可领取 15 元代金券**（官方问答明确：“国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准。个人充值仍需先完成个人认证。",
-      "validity": "以券面标注为准（官方文档未载明有效期）",
+      "primaryUrl": "https://www.kimi.com/help/kimi-api/api-free-trial",
+      "freeQuota": "国内用户完成个人或企业实名认证，并在首次充值后领取 15 元代金券；注册或认证本身不送券。",
+      "validity": "自代金券发放日起 3 个月，到期失效。",
       "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
       "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
       "reviewed": "2026-12-27"
@@ -61,11 +61,11 @@
       "id": "volcengine_doubao",
       "name": "火山引擎 (火山方舟 / 豆包)",
       "homepage": "https://www.volcengine.com/product/doubao",
-      "primaryUrl": "https://www.volcengine.com/product/ark",
-      "freeQuota": "豆包模型分别提供 **50 万 tokens** 免费推理额度；另提供 Managed Agents 免费运行时长包",
+      "primaryUrl": "https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh",
+      "freeQuota": "适用豆包模型的安心体验模式列有 50 万 tokens 免费推理额度，按模型独立计算；实际适用模型及余额以开通管理页为准。Managed Agents 首次开通另赠 30 小时运行时长和 500 次 web_search 调用。",
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
-      "preconditions": "注册火山引擎账号并完成实名认证",
-      "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
+      "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
+      "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
       "reviewed": "2026-12-27"
     },
     {
@@ -84,10 +84,10 @@
       "name": "腾讯混元 (TokenHub)",
       "homepage": "https://hunyuan.tencent.com/",
       "primaryUrl": "https://cloud.tencent.com/document/product/1823/130053",
-      "freeQuota": "TokenHub 新人免费体验包活动截至 2026-12-31；每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens 免费体验额度，主账号共享。",
-      "validity": "语言和多模态理解模型额度自领取起 1 年；领取活动截至 2026-12-31。",
+      "freeQuota": "TokenHub 新人体验包领取活动截至 2026-12-31，每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens，主账号共享。",
+      "validity": "已领取的语言和多模态理解模型额度自领取起有效 1 年。新客领取活动截至 2026-12-31。",
       "preconditions": "腾讯云注册、实名认证并开通 TokenHub；具体付款方式要求以账户为准。",
-      "promotions": "活动截至 2026-12-31，支持模型广场、开通管理领取或首次调用自动领取。",
+      "promotions": "新人体验包领取活动截至 2026-12-31，支持模型广场、开通管理领取或首次调用自动领取。",
       "reviewed": "2026-11-29"
     },
     {
@@ -142,7 +142,7 @@
       "freeQuota": "公开 FAQ 与更新日志未确认新账户自动获赠或定期刷新额度。定价入口会跳转到美团登录，当前账户福利需在登录后核对。",
       "validity": "公开文档的 30 日有效期适用于购买的 Token 资源包；到账赠额按账户显示",
       "preconditions": "注册并登录开放平台（定价与资源包页需登录查看）",
-      "promotions": "平台有“老带新”邀请活动入口，但奖励规则未在公开页面公示，以控制台内活动页为准。",
+      "promotions": "公开文档仅确认按量计费和 Token 资源包规则；账号邀请活动须登录核对，不据此确认免费赠额。",
       "reviewed": "2026-12-27"
     },
     {
@@ -150,10 +150,10 @@
       "name": "硅基流动 (SiliconFlow)",
       "homepage": "https://www.siliconflow.cn/",
       "primaryUrl": "https://www.siliconflow.cn/",
-      "freeQuota": "注册即送 **14 元** 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准",
-      "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
-      "preconditions": "手机号注册（免费模型无需付费即可调用）",
-      "promotions": "官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。",
+      "freeQuota": "国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。",
+      "validity": "指定免费模型以价目表为准；已获得的推荐官活动代金券自获得日起 180 天有效，领取截止日不等于券失效日。",
+      "preconditions": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。",
+      "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
       "reviewed": "2026-12-27"
     },
     {
@@ -162,7 +162,7 @@
       "homepage": "https://maas.antdigital.com/",
       "primaryUrl": "https://maas.antdigital.com/pricing",
       "freeQuota": "Token Plan for Agent 官方定价卡：**新客 ¥0 领 1,000 Credits，新客限 1 次**。文本、代码、图像、视频、语音及向量等套餐内模型共用，不是每个模型单独赠送。",
-      "validity": "新客赠额有效期未在免费卡明确公示，以领取后控制台为准；`lingsante-3.1-flash` 免费期截至北京时间 2027-01-04 10:00。",
+      "validity": "新客赠额有效期以领取后控制台为准。LingSante-3.1-Flash 免费期截至北京时间 2027-01-04 10:00。",
       "preconditions": "注册、登录后领取免费版；新客限一次。实名、绑卡或具体支付验证要求须以账户开通流程为准，尚未证实免绑卡。",
       "reviewed": "2026-12-26"
     },
@@ -173,7 +173,7 @@
       "primaryUrl": "https://www.streamlake.com/",
       "freeQuota": "免费资源包**分批发放**（初识礼包/探索礼包/首金礼包）：官方免费资源包文档原文“注册并开通服务，即可分批获得一定额度的免费调用模型推理服务的次数”“免费额度仅限基础模型推理使用”“具体发放额度以活动说明为准”",
       "validity": "各资源包有效期以活动说明为准（官方文档无“永久免费”表述）",
-      "preconditions": "注册 StreamLake 账号并开通服务",
+      "preconditions": "注册并完成实名认证后开通 StreamLake 服务。",
       "promotions": "免费额度不可抵扣批量推理（Batch）调用；快手旗下代码与推理模型平台。",
       "reviewed": "2026-12-27"
     },
@@ -181,12 +181,12 @@
       "id": "unisound_shanhai",
       "name": "云知声 Token Hub",
       "homepage": "https://maas.unisound.com/",
-      "primaryUrl": "https://maas.unisound.com/docs/guide/quickstart",
-      "freeQuota": "原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要",
-      "validity": "以账户内资源包标注为准（官方文档未标注有效期）",
+      "primaryUrl": "https://maas.unisound.com/docs/token-plan/overview",
+      "freeQuota": "U Plan Free 档免费领取：每周 2,500 积分与每 5 小时 500 积分，按模型系数扣减；具体套餐有效期及再次免费领取资格以账户订阅概要为准。",
+      "validity": "套餐有效期间，每 7 天刷新周积分，首次消费起 5 小时刷新动态窗口；不跨窗口结转，赠送模型权益在当前套餐周期内用完即止。",
       "preconditions": "注册并完成实名认证（无需企业审核）",
       "promotions": "页面顶部横幅标注：U Plan 正式上线，Free 档免费领，套餐升级限时 7 折，低至 41.3 元/月；U2-Flash、U2-Med 超耐用，ASR、TTS、OCR 模型权益免费送。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "mthreads_coding",
@@ -204,10 +204,9 @@
       "name": "复旦 MOSS (MOSI)",
       "homepage": "https://platform.moss.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
-      "freeQuota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "MOSS-MOVA-1.1 自 12 月 22 日上线限时免费，官方公告将于 2026-12-28 15:00 开始计费。VL 和 Live 1.1 限免已结束。",
+      "freeQuota": "未见账户级注册赠金；当前免费额度未核实。",
+      "validity": "MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "MOSS-MOVA-1.1 当前限时免费，2026-12-28 15:00 开始计费。",
       "reviewed": "2026-12-27"
     },
     {
@@ -215,21 +214,21 @@
       "name": "七牛云 Conatus",
       "homepage": "https://www.qiniu.com/ai",
       "primaryUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
-      "freeQuota": "活动期每日免费 Token 额度：已实名认证用户每日 **1 亿 Token**；任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 **10 亿 Token**；每日 00:00 重置、当日未用不结转；按输入+输出 Token 计量（缓存命中输入也计入）；不扣减账户余额、资源包、订阅额度或积分",
-      "validity": "2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型",
-      "preconditions": "七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计）",
-      "promotions": "1024 程序员节限时活动（2026-10-24 00:00 起，至 2026-12-31 23:59）",
-      "reviewed": "2026-12-27"
+      "freeQuota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
+      "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。",
+      "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。",
+      "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
+      "reviewed": "2026-12-28"
     },
     {
       "id": "ppio",
       "name": "PPIO 派欧云 (分布式大模型算力)",
       "homepage": "https://ppio.com/",
-      "primaryUrl": "https://ppio.com/ai-computing/llm-api",
-      "freeQuota": "**无公开注册赠金**：现行官方产品页、快速开始、计费文档与公告索引均无新用户赠金记载（历史“注册送约 5 元/500 万 tokens”无法复核）",
-      "validity": "不适用（无公开赠送政策）",
-      "preconditions": "注册账号并绑定手机号；按量付费",
-      "promotions": "提供 Token Plan 订阅套餐（ppio.com/token-plan）；“初创扶持最高 10 万元”在官方页面无记载，不予采信。",
+      "primaryUrl": "https://ppio.com/docs/third-party/kilo-code.md",
+      "freeQuota": "未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。",
+      "validity": "合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。",
+      "preconditions": "手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。",
+      "promotions": "提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。",
       "reviewed": "2026-12-17"
     },
     {
@@ -237,9 +236,9 @@
       "name": "中国电信 (天翼云 / 息壤智算)",
       "homepage": "https://www.ctyun.cn/",
       "primaryUrl": "https://www.ctyun.cn/act/trial/central",
-      "freeQuota": "注册并完成实名认证，**最高可得 2000 元试用体验金**（天翼云试用中心官方原文）；有效期以试用中心规则为准",
-      "validity": "试用体验金与 tokens 有效期以试用中心规则为准",
-      "preconditions": "实名认证天翼云账号",
+      "freeQuota": "星辰 TokenHub 部分模型可一次领取免费量包；同模型已领过体验量包不能重复领取；具体模型额度、有效期以控制台为准。旧最高 2,000 元云体验金的当前领取条件未复核。",
+      "validity": "一次领取；具体到期以量包为准。",
+      "preconditions": "实名天翼云账号并开通相应服务；企业/个人可领取资格以控制台为准。",
       "promotions": "Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。",
       "reviewed": "2026-12-27"
     },
@@ -248,7 +247,7 @@
       "name": "中国移动 九天 (MoMA)",
       "homepage": "https://ecloud.10086.cn/",
       "primaryUrl": "https://www1.10086.cn/aboutus/news/groupnews/index_detail_55572.html",
-      "freeQuota": "中国移动集团公告确认 MoMA 提供聚合模型服务，未披露新客或周期免费 API 额度。九天门户和帮助中心对未登录访问均返回 HTTP 401，无法核实账户权益。",
+      "freeQuota": "中国移动集团公告曾披露新认证用户可领取 2,500 万 Token；官方门户当前未登录无法核实实际领取、适用模型、有效期，暂不列已证实可领额度。",
       "validity": "需登录控制台核实",
       "preconditions": "注册中国移动/移动云账号并完成实名认证",
       "promotions": "面向行业开发者的赋能计划以官方公告为准。",
@@ -270,10 +269,10 @@
       "name": "ModelScope 魔搭社区",
       "homepage": "https://modelscope.cn",
       "primaryUrl": "https://modelscope.cn/docs/magicube/intro",
-      "freeQuota": "魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。",
+      "freeQuota": "每日登录免费领取 200 积分（魔粒）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。",
       "validity": "魔粒分短期（生效时长 24 小时）与长期（生效时长 90 天），过期时间自发放时刻起算；使用时效期内发放与此前攒下的魔粒等价，系统自动优先扣减最临近过期的。API-Inference 按次扣减魔粒（平均）：轻量 0.5 魔粒/次、主流 1 魔粒/次、旗舰 2 魔粒/次。",
       "preconditions": "需绑定阿里云账号并完成实名",
-      "reviewed": "2026-11-28"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "stepfun",
@@ -281,7 +280,7 @@
       "homepage": "https://platform.stepfun.com",
       "primaryUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details",
       "freeQuota": "开放平台列明公开模型按实际用量计费。公开定价和账单说明未公示普遍新客赠额。Builder Program 需单独申请。",
-      "validity": "常驻",
+      "validity": "无已确认的普遍适用免费额度。",
       "preconditions": "注册 platform.stepfun.com 账号，个人账户需完成实名认证",
       "reviewed": "2026-12-27"
     },
@@ -312,9 +311,9 @@
       "name": "Google Gemini (Google AI Studio)",
       "homepage": "https://aistudio.google.com/welcome",
       "primaryUrl": "https://aistudio.google.com/apikey",
-      "freeQuota": "**AI Studio 免费层（Free Tier）长期存在**（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：**2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**；付费层需关联结算账户并预付最低 **$5**",
+      "freeQuota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。",
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
-      "preconditions": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进",
+      "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
       "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
       "reviewed": "2026-12-27"
     },
@@ -389,31 +388,31 @@
       "name": "Cohere",
       "homepage": "https://cohere.com/",
       "primaryUrl": "https://dashboard.cohere.com/api-keys",
-      "freeQuota": "**Trial Key 免费**：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但**禁止用于生产或商业用途**（“not permitted to be used for production or commercial purposes”），生产 key 按量计费",
-      "validity": "每月 1 日重置 1,000 次",
-      "preconditions": "邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试",
+      "freeQuota": "免费评估密钥每月最多 1,000 次 API 调用，仅供非商业开发测试。邮箱注册，免信用卡。",
+      "validity": "按月重置；无公开固定结束日期。",
+      "preconditions": "邮箱注册即可，免信用卡；仅供非商业开发测试。",
       "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "nvidia_nim",
       "name": "NVIDIA NIM (API Catalog)",
       "homepage": "https://build.nvidia.com/",
       "primaryUrl": "https://build.nvidia.com/",
-      "freeQuota": "Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。",
-      "validity": "按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限",
+      "freeQuota": "NVIDIA Developer Program 常设免费 NIM 端点，仅供开发、测试和评估。",
+      "validity": "按免费开发者计划及端点条款使用，未公布固定结束日期。",
       "preconditions": "注册 NVIDIA 开发者账号",
-      "promotions": "支持一键导出 NIM Docker 容器镜像本地部署；企业试用另见官方条款。",
-      "reviewed": "2026-12-12"
+      "promotions": "支持一键导出 NIM Docker 容器镜像本地部署；NVIDIA AI Enterprise 90 天评估是独立企业试用，另见官方条款。",
+      "reviewed": "2026-12-28"
     },
     {
       "id": "meta_llama",
       "name": "Meta Llama (开源权重)",
       "homepage": "https://ai.meta.com/",
       "primaryUrl": "https://dev.meta.ai/",
-      "freeQuota": "权重本身**免费免版税**（自托管零授权费）；许可限制：上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权",
+      "freeQuota": "权重本身**免费免版税**（自托管零授权费）；许可限制：上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Meta 托管 Model API 提供 Muse 系列，按量付费，未核实通用免费层。",
       "validity": "永久有效（遵守许可条款）",
-      "preconditions": "遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权",
+      "preconditions": "遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Model API 另需符合官方账号地区资格和付款条件。",
       "promotions": "主流推理平台（Groq、Cerebras、Cloudflare、Together、DeepInfra 等）均托管 Llama 4。",
       "reviewed": "2026-12-17"
     },
@@ -444,10 +443,10 @@
       "name": "Fireworks AI",
       "homepage": "https://fireworks.ai/",
       "primaryUrl": "https://app.fireworks.ai/settings/users/api-keys",
-      "freeQuota": "原新账号 $1 试用赠额已取消。",
-      "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
+      "freeQuota": "无已核实的免费推理额度。",
+      "validity": "免费训练活动截止 2027-01-07。",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
-      "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
+      "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
       "reviewed": "2026-12-27"
     },
     {
@@ -459,7 +458,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "nebius",
@@ -488,8 +487,8 @@
       "name": "AI21 Labs",
       "homepage": "https://www.ai21.com/",
       "primaryUrl": "https://www.ai21.com/",
-      "freeQuota": "旧定价页仍显示 $10/7 天试用，但对应 Jamba API 已下线；新平台免费额度未核实。",
-      "validity": "旧 Jamba API 2026-08-09 下线；新平台权益待核。",
+      "freeQuota": "现行平台的公开免费额度尚未核实。",
+      "validity": "无已核实的免费推理权益。",
       "reviewed": "2026-12-10"
     },
     {
@@ -497,19 +496,19 @@
       "name": "Jina AI (Reader / Embeddings / Reranker)",
       "homepage": "https://jina.ai/",
       "primaryUrl": "https://jina.ai/api-dashboard/pricing/",
-      "freeQuota": "新用户 API Key 含一次性 **10M tokens 免费额度**（官方定价页），免费赠额限非商用；额度用尽后可购买 token 包",
+      "freeQuota": "新用户在 jina.ai/api-key 官网亲自创建 API Key，符合条件含一次性 **10M tokens 免费额度**，限非商用；机器人、脚本、AI Agent 或控制台创建的 Key 不赠额，达到当日免费 Key 上限时新 Key 也无额度；用尽后可购买 token 包。",
       "validity": "注册赠额用完即止；Reader 网页转 Markdown 另有免 Key 用量（20 RPM）",
-      "preconditions": "GitHub 账号登录获取 API Key，免绑定信用卡",
+      "preconditions": "通过 jina.ai/api-key 亲自创建 Key；仅人工创建且当日免费 Key 名额未用尽时含赠额，dashboard、机器人和脚本/AI agent 创建的 Key 不赠额；Reader 的免 Key 入口独立。",
       "promotions": "Reader 加 r.jina.ai 前缀即可提取任意网页清洁文本/Markdown。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "morph_labs",
       "name": "Morph Labs",
       "homepage": "https://www.morphllm.com/",
       "primaryUrl": "https://www.morphllm.com/pricing",
-      "freeQuota": "免费层 **每月 200 次请求**，邮箱注册取 Key、按月重置；付费按量充值 **$10 起**，新用户首次充值额外送 **$5**。并无随工具附带的每月 $10 免费算力额度。",
-      "validity": "免费层**按月重置**",
+      "freeQuota": "现行公开定价按量充值 $10 起，首次充值赠 $5。旧每月 200 次免费请求的当前可用性与适用范围待核实。",
+      "validity": "首充赠额有效期以账号实际条款为准；旧免费层是否仍按月重置待核。",
       "preconditions": "邮箱注册获取 API Key",
       "promotions": "面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。",
       "reviewed": "2026-12-25"
@@ -555,18 +554,27 @@
       "freeQuota": "主页标示最高可获 **$500 Credits**（原文：\"Get started with up to $500 credit\"）；定价页注册即送 **$100 Anyscale Credits**（原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）",
       "validity": "官方 pricing 页**未载明** $100 额度的有效期",
       "preconditions": "注册 Anyscale 账号，**需工作邮箱（work email）**；pricing 页未公示绑卡要求",
-      "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。",
+      "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触。",
       "reviewed": "2026-12-10"
+    },
+    {
+      "id": "munito_ai",
+      "name": "Munito AI",
+      "homepage": "https://munito.ai/",
+      "primaryUrl": "https://docs.munito.ai/pricing",
+      "freeQuota": "Free 档经手机号验证后在闲置容量上推理；DeepSeek-V4.1-Flash-1214 每组织每日 100 万 tokens（含输入、缓存读取及输出）。",
+      "validity": "常设 Free 档每日 UTC 00:00 重置，零余额可继续使用免费档；官方未公布固定截止日。",
+      "preconditions": "注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。",
+      "reviewed": "2026-12-28"
     },
     {
       "id": "inception_labs",
       "name": "InceptionLabs",
       "homepage": "https://www.inceptionlabs.ai/",
       "primaryUrl": "https://docs.inceptionlabs.ai/get-started",
-      "freeQuota": "新账号送 **1 亿 free tokens**（官方文档原文：\"Every new account includes **100 million free tokens** — **no payment details required**\"），超出后再到 Billing 添加付款方式",
-      "validity": "Mercury API 正在逐步关停下线，服务保持完全可用至 2026 年 12 月 28 日，该日期后将无法访问服务及数据",
+      "freeQuota": "详见官方页面",
+      "validity": "常驻",
       "preconditions": "注册 Inception Platform 账号；**免费额度阶段无需信用卡**",
-      "promotions": "Mercury 3 上线促销（50% off at launch），Mercury 3、Mercury Voice、Mercury Decide 提供半价定价优惠。",
       "reviewed": "2026-12-12"
     },
     {
@@ -574,9 +582,9 @@
       "name": "Inference.net",
       "homepage": "https://inference.net/",
       "primaryUrl": "https://inference.net/subscription/",
-      "freeQuota": "未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。",
-      "validity": "不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。",
-      "preconditions": "注册账号并按量付费或购买订阅；具体付款方式以官网为准。",
+      "freeQuota": "控制台有 Credits banner 且团队符合资格时，经手机号验证可免费领取 $5（不购买、不可重复、额度不设到期）；每手机号仅一次。另有首次符合资格付款赠 $5，需先付费。",
+      "validity": "手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。",
+      "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
       "reviewed": "2026-12-26"
     },
@@ -647,10 +655,10 @@
       "name": "Typhoon (OpenTyphoon)",
       "homepage": "https://opentyphoon.ai",
       "primaryUrl": "https://docs.opentyphoon.ai/en/",
-      "freeQuota": "官方提供免费的 research showcase API，非账户级注册赠金。",
+      "freeQuota": "官方提供常设免费的 research showcase API：文本模型 5 RPS / 200 RPM，仅供研究评估。",
       "validity": "research showcase 当前免费；beta 服务，官方未承诺永久可用或 SLA。",
       "preconditions": "在 Typhoon Playground 注册并创建 API Key",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "infini_ai",
@@ -668,9 +676,9 @@
       "name": "Amazon Bedrock (AWS Free Tier)",
       "homepage": "https://aws.amazon.com/bedrock/",
       "primaryUrl": "https://aws.amazon.com/free/",
-      "freeQuota": "新 AWS 免费套餐账户开户即得 **$100** 服务抵扣金，探索关键服务最多再得 **$100**，6 个月内合计最高 **$200**（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣",
+      "freeQuota": "新 AWS Free Plan 新账号获 $100 云抵扣金，完成探索任务最多再得 $100，最长 6 个月；通常无需付款方式，风控可能要求验证。不是长期免费 LLM 层。",
       "validity": "探索额度 **6 个月**；Always Free 永久",
-      "preconditions": "注册 AWS 账号并绑定信用卡；控制台开通 Model Access",
+      "preconditions": "新版 AWS Free Plan 多数新用户无需信用卡，部分风控要求支付方式；Bedrock 模型需账户权限，部分第三方模型涉及 Marketplace 订阅或地区限制。",
       "promotions": "**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣。",
       "reviewed": "2026-12-27"
     },
@@ -712,9 +720,9 @@
       "name": "IBM watsonx.ai (Free Toolbox)",
       "homepage": "https://www.ibm.com/products/watsonx",
       "primaryUrl": "https://www.ibm.com/products/watsonx",
-      "freeQuota": "Free Toolbox / Lite 用于试用；官方注册指引提供新 IBM Cloud 账号 30 天免费试用。",
-      "validity": "新 IBM Cloud 账号的免费试用为 30 天；定价页的月度上限用于说明可用量",
-      "preconditions": "注册 IBM Cloud 账号（Lite 免费层免信用卡）",
+      "freeQuota": "Runtime Lite 每月最多 300,000 tokens 免费评估（输入输出合计），另有 20 CUH 和 100 文档页上限。",
+      "validity": "Lite 每月重置；闲置 30 天可能删除服务实例。",
+      "preconditions": "普通新 IBM Cloud 账号需信用卡验证；开通 watsonx.ai Runtime Lite 后使用 IAM token 调用。",
       "promotions": "Granite 开源模型免许可费，面向受监管行业提供治理与版权保障。",
       "reviewed": "2026-12-06"
     },
@@ -736,7 +744,7 @@
       "primaryUrl": "https://modal.com/docs",
       "freeQuota": "Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。",
       "validity": "**每月重置**",
-      "preconditions": "支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求）",
+      "preconditions": "GitHub/Google/SSO 注册；GPU 使用需有效付款方式，$30/月算力仅抵扣 Functions/Sandboxes。",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
       "reviewed": "2026-12-27"
     },
@@ -745,9 +753,9 @@
       "name": "Modular (原 BentoCloud/BentoML)",
       "homepage": "https://www.modular.com/",
       "primaryUrl": "https://www.modular.com/pricing",
-      "freeQuota": "**无公开注册赠金**（历史“$10 注册赠金”无法在当前官方页复核，BentoML 已被 Modular 收购）；免费项见左栏",
-      "validity": "自托管社区版免费许可；托管调用按实时价表计费",
-      "preconditions": "官网注册（云托管）；开源自托管无需账号",
+      "freeQuota": "新组织自动获 Free credits，可免卡调用共享推理端点；额度数字、有效期及续期未公开，不保证长期刷新。",
+      "validity": "新组织赠额的有效期及重复领取规则未公布；社区版自托管免费许可。",
+      "preconditions": "以工作邮箱注册 Modular Cloud，创建 API Key；充值才需要绑卡。",
       "promotions": "BentoML/MAX 开源生态，Python 代码一键打包为生产推理服务。",
       "reviewed": "2026-12-27"
     },
@@ -777,8 +785,8 @@
       "id": "lightning_ai",
       "name": "Lightning AI (GPU 云 / Studio)",
       "homepage": "https://lightning.ai",
-      "primaryUrl": "https://www.lightning.ai/pricing",
-      "freeQuota": "Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储",
+      "primaryUrl": "https://lightning.ai/pricing",
+      "freeQuota": "Free 档确认有 1 个免费活跃 CPU Studio（每 4 小时需重启）、10GB 免费存储；Billing 文档提示符合资格的用户可获促销 credits，金额与续期、实际 GPU/API 用途待核。",
       "validity": "常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启",
       "preconditions": "注册账号即可，Free 档明写 No credit card、No commitments；注册环节含手机号验证",
       "reviewed": "2026-12-27"
@@ -798,9 +806,9 @@
       "name": "Zilliz Cloud (托管 Milvus 向量库)",
       "homepage": "https://zilliz.com",
       "primaryUrl": "https://zilliz.com/pricing",
-      "freeQuota": "Serverless Free $0/月：**5GB 存储 + 每月 2.5M vCU** + 最多 5 个 collection",
+      "freeQuota": "独立 Free Cluster：5GB 存储、每月 2.5M vCU、最多 5 collections、每组织 1 个。非 Serverless 按量档，非 LLM 模型 API。",
       "validity": "官方写 per month included；未标结束日期",
-      "preconditions": "注册 cloud.zilliz.com 账号即可",
+      "preconditions": "Google/GitHub 或邮箱注册；工作邮箱合格用户另有 $100/30 日试用金，个人邮箱不享有；Free Cluster 免卡。",
       "reviewed": "2026-12-27"
     },
     {
@@ -819,9 +827,9 @@
       "name": "腾讯云 WorkBuddy Code (原 CodeBuddy)",
       "homepage": "https://www.codebuddy.cn/",
       "primaryUrl": "https://www.codebuddy.cn/pricing/",
-      "freeQuota": "**国内站体验版限时免费（¥0/月）**：每月 **500 积分**、Auto 模型调度**限免覆盖全模型**、代码实时补全 5000 次**限免无限次**、自动任务 3 个**限免 99 个**；**国际版（codebuddy.ai）Free $0/月**：每月 **100 积分** + **每日活跃奖励 30 积分/天（限时免费）**、5,000 次补全（限免无限次）、3 个自动任务（限免 99 个），**新用户注册即领 250 欢迎积分**；WorkBuddy 国际版：**新用户免费赠送试用积分（两周有效）**，**免费用户每日有基础积分重置**（腾讯云官网说明）",
-      "validity": "国内站体验版积分按月发放；国际版 Free 积分按月 + 每日活跃奖励按日领；WorkBuddy 新用户试用积分两周有效、每日基础积分按日重置",
-      "preconditions": "国内站 codebuddy.cn 腾讯系账号登录；WorkBuddy 国际版 GitHub OAuth 注册，登录后自动建号并发试用积分",
+      "freeQuota": "国内体验版每月 500 积分，代码补全 5,000 次/月、自动任务 3 个（限时增强以官网为准）。国际版 Free 每月 100 基础积分；客户端手动签到每日 25，月内累计 3/7/14 天分别额外 50/50/100，当月清零。旧每日活跃奖励不再发放，250 新人积分是否仍有待核。",
+      "validity": "国内和国际基础积分按月发放；国际手动签到积分当月有效，次月 1 日清零。",
+      "preconditions": "国内支持微信、手机号及适用邮箱登录；国际版按 WorkBuddy 国际账号登录，地区账号体系分别适用。",
       "promotions": "付费档连续包年 5.6 折；标准版 ¥70/月（原 ¥99）、高级版 ¥140（原 ¥199）限免期价格以页面为准",
       "reviewed": "2026-12-12"
     },
@@ -830,10 +838,10 @@
       "name": "Trae (字节跳动 AI IDE · 中国版为主)",
       "homepage": "https://www.trae.cn/",
       "primaryUrl": "https://www.trae.cn/pricing",
-      "freeQuota": "国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版仍为每月 500 积分体系",
+      "freeQuota": "国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版免费用户每月登录领 500 积分（当月有效），新账号另有一次性 1,000 积分，31 天有效；每日签到奖励属限时活动。",
       "validity": "国际版 Free 档的基本 AI 用量是一次性额度，用完不按月刷新（doesn't reset monthly）；代码补全额度为 5,000 次/月；付费档额度在每个订阅周期开始时刷新",
-      "preconditions": "中国版手机号 / 抖音等国内账号注册；企业版选型走火山引擎",
-      "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%；早先的 Lite $3 及首月 $0 促销已下线",
+      "preconditions": "中国版个人账号并入豆包/飞书账号体系，手机号验证码登录，旧抖音登录方式不再支持；国际账号独立。",
+      "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。",
       "reviewed": "2026-11-22"
     },
     {
@@ -841,9 +849,9 @@
       "name": "通义灵码 / Qoder CN (阿里云)",
       "homepage": "https://lingma.aliyun.com/",
       "primaryUrl": "https://help.aliyun.com/zh/lingma/billing-description",
-      "freeQuota": "**个人体验版（Free）免费**：官方计费文档原文「有限的体验额度，含为期 2 周的试用及 300 Credits」；存量「个人社区版」为免费、每月有限的补全次数及体验资源额度（仅限阿里云主账号）",
+      "freeQuota": "Qoder CN 个人体验版含有限补全与 14 天试用 300 Credits；试用积分耗尽后仍可使用受日/月限制的免费基础模型。旧社区版存量资格为独立规则。",
       "validity": "新用户 Pro 试用 14 天、300 Credits 一次性提供；旧社区版月度补全是存量权益",
-      "preconditions": "阿里云主账号登录",
+      "preconditions": "中国版阿里云主账号及手机号绑定；子账号无个人赠送 Credits。",
       "promotions": "公告《Qoder CN（原灵码）计费模式和价格调整》见 developer.aliyun.com/article/1757168",
       "reviewed": "2026-12-27"
     },
@@ -863,9 +871,9 @@
       "name": "GitHub Copilot Free",
       "homepage": "https://github.com/features/copilot",
       "primaryUrl": "https://github.com/features/copilot/plans",
-      "freeQuota": "**长期免费层**：每月 2,000 次代码补全（2,000 completions per month），受限的聊天与 Agent 用量（Limited chat and agent usage），支持访问 Haiku 4.5、GPT-5 mini 等入门级模型（entry level models）及 Copilot CLI",
+      "freeQuota": "Copilot Free 每月 2,000 次代码补全，有限 GitHub AI Credits 和 Agent 用量；仅 Auto 自动选模型，实际额度以账户为准。",
       "validity": "按月重置",
-      "preconditions": "GitHub 账号，无需付款方式",
+      "preconditions": "GitHub 个人账号；无组织/企业 Copilot 权限才适用免费计划，开通资格以账户为准。",
       "promotions": "**已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。",
       "reviewed": "2026-12-27"
     },
@@ -905,7 +913,7 @@
       "id": "crewai",
       "name": "CrewAI (多 Agent 编排)",
       "homepage": "https://www.crewai.com",
-      "primaryUrl": "https://www.crewai.com/pricing",
+      "primaryUrl": "https://crewai.com/pricing",
       "freeQuota": "Basic 免费：$0、**每月 50 次 workflow executions**，含可视化编辑器与 AI copilot、GitHub 集成",
       "validity": "按月发放；官方定价页未标注免费档结束日期",
       "preconditions": "注册 app.crewai.com 账号即可",
@@ -946,8 +954,8 @@
       "name": "v0 by Vercel (生成式前端)",
       "homepage": "https://v0.app",
       "primaryUrl": "https://v0.app/pricing",
-      "freeQuota": "Free $0/月：**每天 7 条消息（7 message/day limit，按天重置）**，含 v0 访问、部署到 Vercel、Design Mode、GitHub 同步",
-      "validity": "常设免费计划，官方未标试用期或结束日期；额度用尽无当日重置通道，需等次日或升级",
+      "freeQuota": "新用户 Free 当前一次性 $5 赠额；存量 Free 保留 $5/月。每日最多 7 条消息只是上限，额度用完即暂停。",
+      "validity": "新用户赠额不续期；已有 Free 账户按月 $5，具体到期日看账单。",
       "preconditions": "注册 Vercel/v0 账号即可；官方定价页未写需要邀请或企业资质，是否需绑卡官方未说明",
       "reviewed": "2026-12-27"
     }

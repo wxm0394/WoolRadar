@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-27T07:18:21.662Z",
+  "generated_at": "2026-12-28T23:23:59.977Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
   "count": 31,
   "active_count": 23,
@@ -35,9 +35,8 @@
       "terms_notes": "Expires 90 days after activation; non-Beijing endpoints bill immediately.",
       "verification": {
         "status": "unverified",
-        "evidence_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+        "evidence_url": "https://help.aliyun.com/zh/document_detail/125318.html",
         "checked_at": "2026-12-27T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-27"
       },
       "lifecycle_state": "active",
@@ -78,9 +77,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (840ms)"
+        "note": "HTTP 403 (676ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -121,9 +120,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (840ms)"
+        "note": "HTTP 403 (676ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -164,7 +163,6 @@
         "status": "unverified",
         "evidence_url": "https://developers.cloudflare.com/workers-ai/",
         "checked_at": "2026-12-27T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-27"
       },
       "lifecycle_state": "active",
@@ -205,7 +203,6 @@
         "status": "unverified",
         "evidence_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
         "checked_at": "2026-12-26T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-26"
       },
       "lifecycle_state": "active",
@@ -234,23 +231,23 @@
         "expires_at": null,
         "rpm": 10,
         "rpd": 250,
-        "summary": "Google AI Studio free tier (OpenAI-compatible & native Gemini endpoints) | AI Studio 免费层（Free Tier）长期存在（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Stud…"
+        "summary": "Google AI Studio free tier (OpenAI-compatible & native Gemini endpoints) | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。"
       },
       "eligibility": {
         "requires_real_name": false,
         "requires_credit_card": false,
         "requires_phone": false,
         "new_user_only": false,
-        "summary": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进"
+        "summary": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。"
       },
       "terms_risk": "medium",
       "terms_notes": "Free-tier AI Studio data may be used by Google to improve products; disable or use paid tier for confidential code.",
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (707ms)"
+        "note": "HTTP 200 (596ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -278,22 +275,22 @@
         "expires_at": null,
         "rpm": 30,
         "rpd": 14400,
-        "summary": "High-RPD free tier for Gemma open weights on AI Studio | AI Studio 免费层（Free Tier）长期存在（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Stud…"
+        "summary": "High-RPD free tier for Gemma open weights on AI Studio | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。"
       },
       "eligibility": {
         "requires_real_name": false,
         "requires_credit_card": false,
         "requires_phone": false,
         "new_user_only": false,
-        "summary": "仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进"
+        "summary": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。"
       },
       "terms_risk": "medium",
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (707ms)"
+        "note": "HTTP 200 (596ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -335,9 +332,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (708ms)"
+        "note": "HTTP 401 (566ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -379,9 +376,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (708ms)"
+        "note": "HTTP 401 (566ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -421,7 +418,6 @@
         "status": "unverified",
         "evidence_url": "https://huggingface.co/",
         "checked_at": "2026-12-27T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-27"
       },
       "lifecycle_state": "active",
@@ -493,7 +489,7 @@
         "reset_cycle": "per_minute",
         "expires_at": null,
         "rpm": 40,
-        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
+        "summary": "NVIDIA Developer Program free API catalog prototyping tier | NVIDIA Developer Program 常设免费 NIM 端点，仅供开发、测试和评估。"
       },
       "eligibility": {
         "requires_real_name": false,
@@ -911,7 +907,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "per_minute",
         "expires_at": null,
-        "summary": "Permanent free 9B model | 注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准"
+        "summary": "Permanent free 9B model | 国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -921,15 +917,15 @@
         "regions": [
           "CN"
         ],
-        "summary": "手机号注册（免费模型无需付费即可调用）"
+        "summary": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。"
       },
       "terms_risk": "low",
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1401ms)"
+        "note": "HTTP 401 (1066ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -955,7 +951,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "none",
         "expires_at": null,
-        "summary": "Long-term 0-cost multimodal Flash model | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。"
+        "summary": "Long-term 0-cost multimodal Flash model | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方价格表的历史 4.x 模型区明确列有多个输入、输出均免费的 Flash 模型；实际可用性仍以模型目录及独立下线公告为准。"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -972,7 +968,6 @@
         "status": "unverified",
         "evidence_url": "https://bigmodel.cn/",
         "checked_at": "2026-12-01T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-01"
       },
       "lifecycle_state": "active",
@@ -999,7 +994,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "none",
         "expires_at": null,
-        "summary": "Long-term 0-cost Flash model + 20M signup token resource pack | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。"
+        "summary": "Long-term 0-cost Flash model + 20M signup token resource pack | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方价格表的历史 4.x 模型区明确列有多个输入、输出均免费的 Flash 模型；实际可用性仍以模型目录及独立下线公告为准。"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -1017,7 +1012,6 @@
         "status": "unverified",
         "evidence_url": "https://bigmodel.cn/",
         "checked_at": "2026-12-01T00:00:00.000Z",
-        "probe_http_status": null,
         "note": "Reviewed 2026-12-01"
       },
       "lifecycle_state": "active",
@@ -1058,9 +1052,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (798ms)"
+        "note": "HTTP 401 (692ms)"
       },
       "lifecycle_state": "degraded",
       "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
@@ -1104,7 +1098,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-27T07:18:21.662Z",
+        "checked_at": "2026-12-28T23:23:59.977Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1152,7 +1146,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-27T07:18:21.662Z",
+        "checked_at": "2026-12-28T23:23:59.977Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1184,7 +1178,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "per_minute",
         "expires_at": null,
-        "summary": "Permanent free 7B-9B models + signup credits | 注册即送 14 元 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准"
+        "summary": "Permanent free 7B-9B models + signup credits | 国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -1194,15 +1188,15 @@
         "regions": [
           "CN"
         ],
-        "summary": "手机号注册（免费模型无需付费即可调用）"
+        "summary": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。"
       },
       "terms_risk": "low",
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-27T07:18:17.029Z",
+        "checked_at": "2026-12-28T23:23:56.263Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1401ms)"
+        "note": "HTTP 401 (1066ms)"
       },
       "lifecycle_state": "exhausted",
       "lifecycle_reason": "HTTP 402: quota exhausted (Switchyard key-pinned probe)",
@@ -1231,7 +1225,7 @@
         "reset_cycle": "per_minute",
         "expires_at": null,
         "rpm": 40,
-        "summary": "NVIDIA Developer Program free API catalog prototyping tier | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。"
+        "summary": "NVIDIA Developer Program free API catalog prototyping tier | NVIDIA Developer Program 常设免费 NIM 端点，仅供开发、测试和评估。"
       },
       "eligibility": {
         "requires_real_name": false,
@@ -1290,13 +1284,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-27T07:18:21.662Z",
+        "checked_at": "2026-12-28T23:23:59.977Z",
         "probe_http_status": 404,
         "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-27T07:18:21.662Z",
+      "lifecycle_updated_at": "2026-12-28T23:23:59.977Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1384,13 +1378,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-27T07:18:21.662Z",
+        "checked_at": "2026-12-28T23:23:59.977Z",
         "probe_http_status": 404,
         "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-27T07:18:21.662Z",
+      "lifecycle_updated_at": "2026-12-28T23:23:59.977Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1417,7 +1411,7 @@
         "reset_cycle": "daily",
         "expires_at": null,
         "rpd": 2000,
-        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC …"
+        "summary": "Daily free API-Inference quota (subject to model availability & per-model caps) | 每日登录免费领取 200 积分（魔粒）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10…"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -1435,8 +1429,8 @@
         "status": "revoked",
         "evidence_url": "https://modelscope.cn/docs/magicube/intro",
         "checked_at": "2026-12-19T15:00:00.000Z",
-        "probe_http_status": 404,
-        "note": "Upstream ModelScope provider withdrawn from free inference"
+        "note": "Upstream ModelScope provider withdrawn from free inference",
+        "probe_http_status": 404
       },
       "lifecycle_state": "provider_withdrawn",
       "claim_url": "https://modelscope.cn/my/myaccesstoken",
