@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T23:23:56.232Z",
+  "fetchedAt": "2026-12-29T08:21:52.904Z",
   "count": 89,
   "vendors": [
     {
@@ -44,7 +44,7 @@
       "validity": "自代金券发放日起 3 个月，到期失效。",
       "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
       "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "minimax",
@@ -66,7 +66,7 @@
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
       "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
       "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "xiaomi_mimo",
@@ -154,7 +154,7 @@
       "validity": "指定免费模型以价目表为准；已获得的推荐官活动代金券自获得日起 180 天有效，领取截止日不等于券失效日。",
       "preconditions": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。",
       "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "ant_dtmaas",
@@ -205,9 +205,9 @@
       "homepage": "https://platform.moss.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "未见账户级注册赠金；当前免费额度未核实。",
-      "validity": "MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。",
+      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "qiniu",
@@ -292,8 +292,8 @@
       "freeQuota": "Claude API 没有免费档、自助试用或新用户免费额度；起步需购买 $5 Credits，合格付费订阅附送 API credits，企业评估联系销售。网页端 Claude Free 不等于 API 免费。",
       "validity": "网页免费版有用量限制；API 无新用户赠额。",
       "preconditions": "网页端注册账号即可；API 需绑定付款方式；**免费版不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”）",
-      "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。",
-      "reviewed": "2026-12-26"
+      "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。教育计划（Education plan）面向高校机构整体采购，向学生、教职员工提供折扣访问与专用 API credits；额度金额、获取条款未公开。",
+      "reviewed": "2026-12-29"
     },
     {
       "id": "openai",
@@ -311,11 +311,11 @@
       "name": "Google Gemini (Google AI Studio)",
       "homepage": "https://aistudio.google.com/welcome",
       "primaryUrl": "https://aistudio.google.com/apikey",
-      "freeQuota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。",
+      "freeQuota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户。",
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
-      "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
-      "reviewed": "2026-12-27"
+      "promotions": "付费层 Prepay 标准最低充值通常 $5（或本币等值金额），首次可能更高；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
+      "reviewed": "2026-12-29"
     },
     {
       "id": "xai_grok",
@@ -447,7 +447,7 @@
       "validity": "免费训练活动截止 2027-01-07。",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "deepinfra",
@@ -458,7 +458,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。",
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "nebius",
@@ -511,7 +511,7 @@
       "validity": "首充赠额有效期以账号实际条款为准；旧免费层是否仍按月重置待核。",
       "preconditions": "邮箱注册获取 API Key",
       "promotions": "面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。",
-      "reviewed": "2026-12-25"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "relace",
@@ -586,7 +586,7 @@
       "validity": "手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。",
       "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "ncompass",
@@ -628,7 +628,7 @@
       "freeQuota": "Apodex 1.1 Mini 曾上线限免，现行目录未确认仍可免费调用。LLM API 按使用量计费；符合资格的账号可依活动条款用试用额度抵扣，具体以账号可用额度为准。",
       "validity": "历史上线活动；当前免费资格未确认",
       "preconditions": "注册账号并创建 API Key；以模型目录和账户计费条件为准",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "id": "parallel_ai",

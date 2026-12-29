@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-28T23:23:59.977Z",
+  "generated_at": "2026-12-29T08:21:55.024Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
   "count": 31,
   "active_count": 23,
@@ -77,9 +77,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (676ms)"
+        "note": "HTTP 403 (817ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -120,9 +120,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (676ms)"
+        "note": "HTTP 403 (817ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -231,7 +231,7 @@
         "expires_at": null,
         "rpm": 10,
         "rpd": 250,
-        "summary": "Google AI Studio free tier (OpenAI-compatible & native Gemini endpoints) | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。"
+        "summary": "Google AI Studio free tier (OpenAI-compatible & native Gemini endpoints) | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户。"
       },
       "eligibility": {
         "requires_real_name": false,
@@ -245,9 +245,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (596ms)"
+        "note": "HTTP 200 (683ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -275,7 +275,7 @@
         "expires_at": null,
         "rpm": 30,
         "rpd": 14400,
-        "summary": "High-RPD free tier for Gemma open weights on AI Studio | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。"
+        "summary": "High-RPD free tier for Gemma open weights on AI Studio | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户。"
       },
       "eligibility": {
         "requires_real_name": false,
@@ -288,9 +288,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (596ms)"
+        "note": "HTTP 200 (683ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -332,9 +332,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (566ms)"
+        "note": "HTTP 401 (720ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -376,9 +376,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (566ms)"
+        "note": "HTTP 401 (720ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -923,9 +923,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1066ms)"
+        "note": "HTTP 401 (1540ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1052,9 +1052,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (692ms)"
+        "note": "HTTP 401 (920ms)"
       },
       "lifecycle_state": "degraded",
       "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
@@ -1098,7 +1098,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-28T23:23:59.977Z",
+        "checked_at": "2026-12-29T08:21:55.024Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1146,7 +1146,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-28T23:23:59.977Z",
+        "checked_at": "2026-12-29T08:21:55.024Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1194,9 +1194,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-28T23:23:56.263Z",
+        "checked_at": "2026-12-29T08:21:52.937Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1066ms)"
+        "note": "HTTP 401 (1540ms)"
       },
       "lifecycle_state": "exhausted",
       "lifecycle_reason": "HTTP 402: quota exhausted (Switchyard key-pinned probe)",
@@ -1284,13 +1284,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-28T23:23:59.977Z",
+        "checked_at": "2026-12-29T08:21:55.024Z",
         "probe_http_status": 404,
         "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-28T23:23:59.977Z",
+      "lifecycle_updated_at": "2026-12-29T08:21:55.024Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1378,13 +1378,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-28T23:23:59.977Z",
+        "checked_at": "2026-12-29T08:21:55.024Z",
         "probe_http_status": 404,
         "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-28T23:23:59.977Z",
+      "lifecycle_updated_at": "2026-12-29T08:21:55.024Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
