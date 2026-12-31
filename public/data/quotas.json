@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T20:16:10.444Z",
+  "fetchedAt": "2026-12-31T07:58:20.928Z",
   "count": 89,
   "vendors": [
     {
@@ -66,7 +66,7 @@
       "validity": "Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准",
       "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
       "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "xiaomi_mimo",
@@ -205,20 +205,20 @@
       "homepage": "https://platform.moss.cn/",
       "primaryUrl": "https://platform.moss.cn/docs/models",
       "freeQuota": "未见账户级注册赠金；当前免费额度未核实。",
-      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。",
+      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.05/秒、768p ¥0.10/秒；不作为当前免费权益。",
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "qiniu",
       "name": "七牛云 Conatus",
       "homepage": "https://www.qiniu.com/ai",
       "primaryUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
-      "freeQuota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
-      "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。",
-      "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。",
-      "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
-      "reviewed": "2026-12-30"
+      "freeQuota": "Conatus 活动截至 2027-01-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
+      "validity": "Conatus 活动截至 2027-01-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。",
+      "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2027-01-31）。",
+      "promotions": "Conatus 1024 程序员节限时活动截至 2027-01-31。",
+      "reviewed": "2026-12-31"
     },
     {
       "id": "ppio",
@@ -240,7 +240,7 @@
       "validity": "一次领取；具体到期以量包为准。",
       "preconditions": "实名天翼云账号并开通相应服务；企业/个人可领取资格以控制台为准。",
       "promotions": "Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "china_mobile_moma",
@@ -315,7 +315,7 @@
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
       "promotions": "付费层 Prepay 标准最低充值通常 $5（或本币等值金额），首次可能更高；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "xai_grok",
@@ -436,7 +436,7 @@
       "validity": "预付余额不过期；无免费额度",
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
       "promotions": "无",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "fireworks_ai",
@@ -447,7 +447,7 @@
       "validity": "免费训练活动截止 2027-01-07。",
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
       "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "deepinfra",
@@ -458,7 +458,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。Qwen4-35B-A3B 当前定价页显示 20% off（每百万 tokens：输入 $0.048、缓存输入 $0.0024、输出 $0.288），未公示优惠结束日，仍按量付费。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "nebius",
@@ -586,7 +586,7 @@
       "validity": "手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。",
       "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "ncompass",
@@ -628,7 +628,7 @@
       "freeQuota": "Apodex 1.1 Mini 曾上线限免，现行目录未确认仍可免费调用。LLM API 按使用量计费；符合资格的账号可依活动条款用试用额度抵扣，具体以账号可用额度为准。",
       "validity": "历史上线活动；当前免费资格未确认",
       "preconditions": "注册账号并创建 API Key；以模型目录和账户计费条件为准",
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "parallel_ai",
@@ -669,7 +669,7 @@
       "validity": "官方将所列网页体验及嵌入/重排用量列在免费与暂不计费场景；收费变更以官方公告为准",
       "preconditions": "手机号注册；API 推理需充值",
       "promotions": "跨国产 GPU（昇腾、沐曦、天数智芯、摩尔线程等）统一调度的推理云。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "aws_bedrock",
@@ -746,7 +746,7 @@
       "validity": "**每月重置**",
       "preconditions": "GitHub/Google/SSO 注册；GPU 使用需有效付款方式，$30/月算力仅抵扣 Functions/Sandboxes。",
       "promotions": "按秒计费、可缩容到零，适合个人开发者托管私有推理端点。",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "modular_cloud",
@@ -927,7 +927,7 @@
       "freeQuota": "Sandbox 免费：**200 AI credits total（basic models，一次性）**、**500 app runs / month**、5 Apps、1 Member、50 知识库文档、50 MB 知识库向量存储、1,000 次总量触发事件（不重置）",
       "validity": "**Sandbox 的 200 条不带「/ month」**（同页 Professional 写 5,000 message credits / month、Team 写 10,000 / month）——按官方措辞是一次性体验额度，不是月度额度",
       "preconditions": "注册 cloud.dify.ai 账号即可",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-31"
     },
     {
       "id": "nango",
