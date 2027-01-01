@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-31T20:33:38.263Z",
+  "generated_at": "2027-01-01T08:24:23.855Z",
   "source": "WoolRadar Offer Registry (quotas.json + wool.json + probes.json + offer-probes.json)",
   "count": 31,
   "active_count": 23,
@@ -77,9 +77,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (935ms)"
+        "note": "HTTP 403 (262ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -120,9 +120,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.cerebras.ai/",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 403,
-        "note": "HTTP 403 (935ms)"
+        "note": "HTTP 403 (262ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.cerebras.ai/",
@@ -245,9 +245,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (738ms)"
+        "note": "HTTP 200 (239ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -288,9 +288,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://aistudio.google.com/apikey",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 200,
-        "note": "HTTP 200 (738ms)"
+        "note": "HTTP 200 (239ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://aistudio.google.com/apikey",
@@ -332,9 +332,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (775ms)"
+        "note": "HTTP 401 (211ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -376,9 +376,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.groq.com/keys",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (775ms)"
+        "note": "HTTP 401 (211ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://console.groq.com/keys",
@@ -907,7 +907,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "per_minute",
         "expires_at": null,
-        "summary": "Permanent free 9B model | 国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。"
+        "summary": "Permanent free 9B model | 详见官方页面"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -923,9 +923,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1550ms)"
+        "note": "HTTP 401 (913ms)"
       },
       "lifecycle_state": "active",
       "claim_url": "https://cloud.siliconflow.cn/account/ak",
@@ -1052,9 +1052,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://console.mistral.ai/api-keys/",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (808ms)"
+        "note": "HTTP 401 (356ms)"
       },
       "lifecycle_state": "degraded",
       "lifecycle_reason": "HTTP 429: rate limited (Switchyard key-pinned probe)",
@@ -1098,7 +1098,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-        "checked_at": "2026-12-31T20:33:38.263Z",
+        "checked_at": "2027-01-01T08:24:23.855Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1146,7 +1146,7 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "checked_at": "2026-12-31T20:33:38.263Z",
+        "checked_at": "2027-01-01T08:24:23.855Z",
         "probe_http_status": 200,
         "note": "Model present in live openrouter /models catalog (key-pinned probe pending)"
       },
@@ -1178,7 +1178,7 @@
         "unit": "unlimited_rate_limited",
         "reset_cycle": "per_minute",
         "expires_at": null,
-        "summary": "Permanent free 7B-9B models + signup credits | 国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。"
+        "summary": "Permanent free 7B-9B models + signup credits | 详见官方页面"
       },
       "eligibility": {
         "requires_real_name": true,
@@ -1194,9 +1194,9 @@
       "verification": {
         "status": "endpoint_only",
         "evidence_url": "https://www.siliconflow.cn/",
-        "checked_at": "2026-12-31T20:33:36.303Z",
+        "checked_at": "2027-01-01T08:24:22.568Z",
         "probe_http_status": 401,
-        "note": "HTTP 401 (1550ms)"
+        "note": "HTTP 401 (913ms)"
       },
       "lifecycle_state": "exhausted",
       "lifecycle_reason": "HTTP 402: quota exhausted (Switchyard key-pinned probe)",
@@ -1284,13 +1284,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-31T20:33:38.263Z",
+        "checked_at": "2027-01-01T08:24:23.855Z",
         "probe_http_status": 404,
         "note": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model deepseek/deepseek-r1:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-31T20:33:38.263Z",
+      "lifecycle_updated_at": "2027-01-01T08:24:23.855Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
@@ -1378,13 +1378,13 @@
       "verification": {
         "status": "revoked",
         "evidence_url": "https://openrouter.ai/keys",
-        "checked_at": "2026-12-31T20:33:38.263Z",
+        "checked_at": "2027-01-01T08:24:23.855Z",
         "probe_http_status": 404,
         "note": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog"
       },
       "lifecycle_state": "provider_withdrawn",
       "lifecycle_reason": "Model qwen/qwen3-coder:free absent from live openrouter /models catalog",
-      "lifecycle_updated_at": "2026-12-31T20:33:38.263Z",
+      "lifecycle_updated_at": "2027-01-01T08:24:23.855Z",
       "claim_url": "https://openrouter.ai/keys",
       "switchyard": {
         "provider_type": "openai",
