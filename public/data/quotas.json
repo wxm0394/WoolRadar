@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T20:53:01.508Z",
+  "fetchedAt": "2027-01-02T07:46:19.212Z",
   "count": 89,
   "vendors": [
     {
@@ -73,11 +73,11 @@
       "name": "小米 MiMo",
       "homepage": "https://mimo.xiaomi.com/",
       "primaryUrl": "https://mimo.xiaomi.com/",
-      "freeQuota": "中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 **¥5 API 体验金**。每账号限一次，自到账起 **40 天**有效，可抵扣按量计费模型 API。",
-      "validity": "注册赠金 **40 天**有效（自到账日起、先到期先扣）；TTS 系列与缓存写入为「**限时免费**」，官方未公布截止日",
-      "preconditions": "¥5 注册权益仅限中国大陆账号，须首次完成实名认证。仅注册不发放。充值及购买套餐按平台认证规则。",
+      "freeQuota": "**旧中国大陆首次实名认证 ¥5 API 体验金的现行领取资格待核实**（当前官网原注册链接未展示该条款）；独立邀请活动合资格大陆新用户（注册 3 天内，前 30 次绑定）绑定邀请码后双方各得 ¥10 API 体验金，到账后 40 天有效。",
+      "validity": "已发放的邀请赠金自到账起 40 天有效（先到期先扣）；TTS 系列与缓存写入为「限时免费」，官方未公布截止日。旧首次实名 ¥5 赠金能否新领待核。",
+      "preconditions": "邀请活动注册赠金限中国大陆账号，需在注册 3 天内绑定邀请人邀请码并满足活动规则。旧首次实名认证 ¥5 是否仍发放未确认；充值及购买套餐按平台认证规则。",
       "promotions": "Refer & Earn 长期活动：注册激励仅中国大陆账号且前 30 次绑定；首笔付费 Token Plan 订阅在绑定 30 天内完成可按符合条件的档位获赠金和折扣。另有 MiMo Claw 限时特惠 ¥14.9 / 月。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2027-01-02"
     },
     {
       "id": "tencent_hunyuan",
@@ -456,7 +456,7 @@
       "validity": "以官方定价页为准",
       "preconditions": "支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付）",
       "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。Qwen4-35B-A3B 当前定价页显示 20% off（每百万 tokens：输入 $0.048、缓存输入 $0.0024、输出 $0.288），未公示优惠结束日，仍按量付费。",
-      "reviewed": "2027-01-01"
+      "reviewed": "2027-01-02"
     },
     {
       "id": "nebius",
@@ -509,7 +509,7 @@
       "validity": "首充赠额有效期以账号实际条款为准；旧免费层是否仍按月重置待核。",
       "preconditions": "邮箱注册获取 API Key",
       "promotions": "面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2027-01-02"
     },
     {
       "id": "relace",
@@ -563,7 +563,7 @@
       "freeQuota": "Free 档经手机号验证后在闲置容量上推理；DeepSeek-V4.1-Flash-1214 每组织每日 100 万 tokens（含输入、缓存读取及输出）。",
       "validity": "常设 Free 档每日 UTC 00:00 重置，零余额可继续使用免费档；官方未公布固定截止日。",
       "preconditions": "注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。",
-      "reviewed": "2026-12-30"
+      "reviewed": "2027-01-02"
     },
     {
       "id": "inception_labs",
@@ -584,7 +584,7 @@
       "validity": "手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。",
       "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
-      "reviewed": "2027-01-01"
+      "reviewed": "2027-01-02"
     },
     {
       "id": "ncompass",
